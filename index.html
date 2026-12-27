@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rangla Dhaba</title>
-<meta name="description" content="Build a Punjabi platter, set the spice, and watch the bill add itself up. A playful demo with no real payment.">
+<meta name="description" content="Fill a big Punjabi thali, set the spice, and watch the bill add itself up. A playful demo with no real payment.">
 <script>
 /* ==================================================================
    THE MENU: change names, descriptions and prices here!
@@ -17,57 +17,79 @@
      name   what people see on the card and on the bill
      about  a few simple words about the dish
      price  dollars, like 3.50
+     nonveg true = it has meat, chicken or fish
      spicy  true = the spice buttons work on it
      serve  how it arrives: 'ladle' or 'drop'
      pour   the color of the sauce running off the ladle
      hot    true = gentle steam rises from it
-   For each step, butter: true means extra butter can go on top.
+   For each step:
+     spots   how many dishes of this kind fit on the thali (1 or 2)
+     tabs    true = the menu shows "Veg" and "Non-veg" tabs
+     butter  true = extra butter can go on top
    ================================================================== */
 const BUTTER_PRICE = 1;
 const SPICE_LEVELS = ['Mild', 'Medium', 'Hot', 'Extra Hot'];
 
 const MENU = [
-  { step: 'bread', title: 'Bread', pick: 'Pick your bread', butter: true, items: [
-    { id: 'tandoori',   name: 'Tandoori roti',    about: 'whole wheat flatbread',      price: 2,    serve: 'drop', hot: true },
-    { id: 'butternaan', name: 'Butter naan',      about: 'soft, buttery flatbread',    price: 3,    serve: 'drop', hot: true },
-    { id: 'garlicnaan', name: 'Garlic naan',      about: 'soft bread with garlic',     price: 3.50, serve: 'drop', hot: true },
-    { id: 'makki',      name: 'Corn roti',        about: 'golden cornmeal flatbread',  price: 3,    serve: 'drop', hot: true },
-    { id: 'kulcha',     name: 'Amritsari kulcha', about: 'crispy potato-stuffed bread', price: 5,   serve: 'drop', hot: true },
+  { step: 'appetizer', title: 'Appetizers', one: 'Appetizer', pick: 'Pick your appetizers', spots: 2, tabs: true, items: [
+    { id: 'samosa', name: 'Samosa', about: 'crispy potato pastries', price: 4, spicy: true, serve: 'drop', hot: true },
+    { id: 'paneertikka', name: 'Paneer tikka', about: 'grilled cheese and peppers', price: 9, spicy: true, serve: 'drop', hot: true },
+    { id: 'soyachaap', name: 'Soya chaap', about: 'grilled soy bites on a stick', price: 9, spicy: true, serve: 'drop', hot: true },
+    { id: 'vegpakora', name: 'Veg pakora', about: 'crunchy vegetable fritters', price: 5, spicy: true, serve: 'drop', hot: true },
+    { id: 'alootikki', name: 'Aloo tikki', about: 'potato patties with yogurt', price: 5, spicy: true, serve: 'drop', hot: true },
+    { id: 'chickentikka', name: 'Chicken tikka', about: 'smoky boneless chicken', price: 10, nonveg: true, spicy: true, serve: 'drop', hot: true },
+    { id: 'tandoorichicken', name: 'Tandoori chicken', about: 'roasted chicken legs', price: 11, nonveg: true, spicy: true, serve: 'drop', hot: true },
+    { id: 'fish', name: 'Amritsari fish', about: 'crispy fried fish', price: 11, nonveg: true, spicy: true, serve: 'drop', hot: true },
+    { id: 'seekh', name: 'Seekh kebab', about: 'grilled ground lamb rolls', price: 10, nonveg: true, spicy: true, serve: 'drop', hot: true },
   ]},
-  { step: 'main', title: 'Main', pick: 'Pick your main', butter: true, items: [
-    { id: 'butterchicken', name: 'Butter chicken',   about: 'chicken in creamy tomato sauce', price: 12, spicy: true, serve: 'ladle', pour: '#dd5a18', hot: true },
-    { id: 'saag',          name: 'Saag',             about: 'slow-cooked mustard greens',     price: 10, spicy: true, serve: 'ladle', pour: '#3c6a1e', hot: true },
-    { id: 'paneertikka',   name: 'Paneer tikka',     about: 'grilled cheese cubes and peppers', price: 11, spicy: true, serve: 'drop', hot: true },
-    { id: 'soyachaap',     name: 'Spicy soya chaap', about: 'chewy soy bites in red sauce',   price: 10, spicy: true, serve: 'ladle', pour: '#b92f14', hot: true },
-    { id: 'kadhi',         name: 'Kadhi pakora',     about: 'fritters in tangy yogurt curry', price: 9,  spicy: true, serve: 'ladle', pour: '#efb01f', hot: true },
+  { step: 'curry', title: 'Curries', one: 'Curry', pick: 'Pick your curries', spots: 2, tabs: true, butter: true, items: [
+    { id: 'palakpaneer', name: 'Palak paneer', about: 'cheese cubes in smooth spinach', price: 10, spicy: true, serve: 'ladle', pour: '#5a962a', hot: true },
+    { id: 'shahipaneer', name: 'Shahi paneer', about: 'cheese in rich cashew cream', price: 11, spicy: true, serve: 'ladle', pour: '#f0a450', hot: true },
+    { id: 'saag', name: 'Saag', about: 'slow-cooked mustard greens', price: 10, spicy: true, serve: 'ladle', pour: '#3c6a1e', hot: true },
+    { id: 'kadhi', name: 'Kadhi pakora', about: 'fritters in tangy yogurt curry', price: 9, spicy: true, serve: 'ladle', pour: '#efb01f', hot: true },
+    { id: 'aloogobi', name: 'Aloo gobi', about: 'potatoes and cauliflower', price: 9, spicy: true, serve: 'drop', hot: true },
+    { id: 'butterchicken', name: 'Butter chicken', about: 'chicken in creamy tomato sauce', price: 12, nonveg: true, spicy: true, serve: 'ladle', pour: '#dd5a18', hot: true },
+    { id: 'chickencurry', name: 'Chicken curry', about: 'home-style onion gravy', price: 11, nonveg: true, spicy: true, serve: 'ladle', pour: '#b4691a', hot: true },
+    { id: 'roganjosh', name: 'Lamb rogan josh', about: 'tender lamb in deep red gravy', price: 14, nonveg: true, spicy: true, serve: 'ladle', pour: '#8c1a0c', hot: true },
+    { id: 'keema', name: 'Keema matar', about: 'ground lamb with green peas', price: 13, nonveg: true, spicy: true, serve: 'drop', hot: true },
   ]},
-  { step: 'lentils', title: 'Lentils', pick: 'Lentils and beans', butter: true, items: [
-    { id: 'makhani',   name: 'Dal makhani',     about: 'creamy black lentils',        price: 8, spicy: true, serve: 'ladle', pour: '#5e2513', hot: true },
-    { id: 'chole',     name: 'Chole',           about: 'chickpeas in spiced gravy',   price: 7, spicy: true, serve: 'ladle', pour: '#96501f', hot: true },
-    { id: 'rajma',     name: 'Rajma',           about: 'red kidney bean curry',       price: 7, spicy: true, serve: 'ladle', pour: '#98290f', hot: true },
-    { id: 'yellowdal', name: 'Yellow dal',      about: 'light lentils with cumin',    price: 6, spicy: true, serve: 'ladle', pour: '#f0b826', hot: true },
-    { id: 'blackeyed', name: 'Black-eyed peas', about: 'tender peas in onion gravy',  price: 7, spicy: true, serve: 'ladle', pour: '#a0581f', hot: true },
+  { step: 'dal', title: 'Dal', one: 'Dal', pick: 'Dals and beans', butter: true, items: [
+    { id: 'makhani', name: 'Dal makhani', about: 'creamy black lentils', price: 8, spicy: true, serve: 'ladle', pour: '#5e2513', hot: true },
+    { id: 'yellowdal', name: 'Yellow dal', about: 'light lentils with cumin', price: 6, spicy: true, serve: 'ladle', pour: '#f0b826', hot: true },
+    { id: 'chole', name: 'Chole', about: 'chickpeas in spiced gravy', price: 7, spicy: true, serve: 'ladle', pour: '#96501f', hot: true },
+    { id: 'rajma', name: 'Rajma', about: 'red kidney bean curry', price: 7, spicy: true, serve: 'ladle', pour: '#98290f', hot: true },
   ]},
-  { step: 'side', title: 'Side', pick: 'Pick your side', items: [
-    { id: 'raita',       name: 'Raita',          about: 'cool yogurt with crispy pearls', price: 3,    serve: 'ladle', pour: '#fff3da' },
-    { id: 'onions',      name: 'Pickled onions', about: 'tangy pink onions',              price: 1.50, serve: 'drop' },
-    { id: 'pickle',      name: 'Mango pickle',   about: 'sour, salty and bold',           price: 1.50, serve: 'drop' },
-    { id: 'samosa',      name: 'Samosa',         about: 'crispy potato pastries',         price: 4,    spicy: true, serve: 'drop', hot: true },
-    { id: 'mintchutney', name: 'Mint chutney',   about: 'fresh green herb dip',           price: 1,    serve: 'ladle', pour: '#4fa62c' },
+  { step: 'bread', title: 'Bread', one: 'Bread', pick: 'Pick your bread', butter: true, items: [
+    { id: 'tandoori', name: 'Tandoori roti', about: 'whole wheat flatbread', price: 2, serve: 'drop', hot: true },
+    { id: 'butternaan', name: 'Butter naan', about: 'soft, buttery flatbread', price: 3, serve: 'drop', hot: true },
+    { id: 'garlicnaan', name: 'Garlic naan', about: 'soft bread with garlic', price: 3.50, serve: 'drop', hot: true },
+    { id: 'makki', name: 'Corn roti', about: 'golden cornmeal flatbread', price: 3, serve: 'drop', hot: true },
+    { id: 'kulcha', name: 'Amritsari kulcha', about: 'crispy potato-stuffed bread', price: 5, serve: 'drop', hot: true },
   ]},
-  { step: 'sweet', title: 'Sweet', pick: 'Pick your sweet', items: [
-    { id: 'halwa',      name: 'Carrot halwa', about: 'warm, sweet carrot pudding',  price: 5, serve: 'drop', hot: true },
-    { id: 'jalebi',     name: 'Jalebi',       about: 'crispy swirls in syrup',      price: 4, serve: 'drop', hot: true },
-    { id: 'gulabjamun', name: 'Gulab jamun',  about: 'soft milk balls in syrup',    price: 4, serve: 'drop', hot: true },
-    { id: 'kheer',      name: 'Kheer',        about: 'creamy rice pudding',         price: 5, serve: 'ladle', pour: '#fff0cc' },
-    { id: 'pinni',      name: 'Pinni',        about: 'nutty wheat sweet balls',     price: 4, serve: 'drop' },
+  { step: 'rice', title: 'Rice', one: 'Rice', pick: 'Pick your rice', items: [
+    { id: 'plainrice', name: 'Plain rice', about: 'fluffy white basmati', price: 3, serve: 'drop', hot: true },
+    { id: 'jeerarice', name: 'Jeera rice', about: 'buttery rice with cumin', price: 4, serve: 'drop', hot: true },
+    { id: 'pulao', name: 'Veg pulao', about: 'rice with peas and carrots', price: 5, serve: 'drop', hot: true },
+    { id: 'biryani', name: 'Chicken biryani', about: 'layered rice with spiced chicken', price: 12, nonveg: true, spicy: true, serve: 'drop', hot: true },
   ]},
-  { step: 'drink', title: 'Drink', pick: 'Pick your drink', items: [
-    { id: 'mangolassi', name: 'Mango lassi',       about: 'mango yogurt smoothie',     price: 5, serve: 'drop' },
-    { id: 'sweetlassi', name: 'Sweet lassi',       about: 'sweet yogurt drink',        price: 4, serve: 'drop' },
-    { id: 'chai',       name: 'Masala chai',       about: 'spiced milk tea',           price: 3, serve: 'drop', hot: true },
-    { id: 'chaas',      name: 'Salted buttermilk', about: 'cool, minty and savory',    price: 3, serve: 'drop' },
-    { id: 'rosemilk',   name: 'Pink rose milk',    about: 'cold milk with rose syrup', price: 4, serve: 'drop' },
+  { step: 'side', title: 'Side', one: 'Side', pick: 'Pick your side', items: [
+    { id: 'raita', name: 'Raita', about: 'cool yogurt with crispy pearls', price: 3, serve: 'ladle', pour: '#fff3da' },
+    { id: 'onions', name: 'Pickled onions', about: 'tangy pink onions', price: 1.50, serve: 'drop' },
+    { id: 'pickle', name: 'Mango pickle', about: 'sour, salty and bold', price: 1.50, serve: 'drop' },
+    { id: 'mintchutney', name: 'Mint chutney', about: 'fresh green herb dip', price: 1, serve: 'ladle', pour: '#4fa62c' },
+    { id: 'salad', name: 'Green salad', about: 'cucumber, tomato and onion', price: 3, serve: 'drop' },
+  ]},
+  { step: 'sweet', title: 'Sweet', one: 'Sweet', pick: 'Pick your sweet', items: [
+    { id: 'gulabjamun', name: 'Gulab jamun', about: 'soft milk balls in syrup', price: 4, serve: 'drop', hot: true },
+    { id: 'jalebi', name: 'Jalebi', about: 'crispy swirls in syrup', price: 4, serve: 'drop', hot: true },
+    { id: 'halwa', name: 'Carrot halwa', about: 'warm, sweet carrot pudding', price: 5, serve: 'drop', hot: true },
+    { id: 'kheer', name: 'Kheer', about: 'creamy rice pudding', price: 5, serve: 'ladle', pour: '#fff0cc' },
+  ]},
+  { step: 'drink', title: 'Drink', one: 'Drink', pick: 'Pick your drink', items: [
+    { id: 'mangolassi', name: 'Mango lassi', about: 'mango yogurt smoothie', price: 5, serve: 'drop' },
+    { id: 'sweetlassi', name: 'Sweet lassi', about: 'sweet yogurt drink', price: 4, serve: 'drop' },
+    { id: 'chai', name: 'Masala chai', about: 'spiced milk tea', price: 3, serve: 'drop', hot: true },
+    { id: 'chaas', name: 'Salted buttermilk', about: 'cool, minty and savory', price: 3, serve: 'drop' },
   ]},
 ];
 </script>
@@ -143,14 +165,14 @@ h1.plate { --r: 11px; font-size: clamp(27px, 5.2vh, 46px); padding: .48em .8em .
 #dholi { grid-area: side; align-self: end; justify-self: end; width: calc(var(--side) + 16px); height: auto; margin: 0 -4px -2px 0; z-index: 2; pointer-events: none; }
 
 /* ---- the opening screen ---- */
-#welcome { position: fixed; inset: 0; z-index: 40; cursor: pointer; display: grid; grid-template-rows: auto auto minmax(0, 1fr); justify-items: center; align-content: end; gap: clamp(12px, 2.6vh, 24px); padding: calc(var(--pad) + var(--head) * .5 + 40px) 20px 0; overflow: hidden; }
+#welcome { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: center; align-content: end; gap: clamp(12px, 2.6vh, 24px); padding: calc(var(--pad) + var(--head) * .5 + 40px) 20px 0; overflow: hidden; }
 #welcome .sky { position: absolute; inset: 0; background: var(--pink); }
-#welcome .plate { --r: 14px; font-size: clamp(24px, min(8.2vw, 9.5vh), 78px); padding: .48em .8em .42em; white-space: nowrap; text-shadow: 0 2px 0 #ff9d1a, 0 4px 0 #e0127a, 0 7px 0 var(--ink); -webkit-text-stroke: 1px #ffe98a; transform-origin: 0 0; }
-#enter { position: relative; font-size: 22px; padding: 11px 30px 8px; border-radius: 99px; background: var(--ink); color: #fff8e6; border: 0; font-weight: 700; animation: glow 1.8s ease-in-out infinite; }
-@keyframes glow { 50% { box-shadow: 0 0 0 9px #fff6 } }
-#welcome .dholi { position: relative; height: 100%; max-width: 92vw; align-self: end; transform-origin: 0 0; pointer-events: none; margin-bottom: -2px; }
+#welcome .plate { --r: 14px; font-size: clamp(24px, min(8.2vw, 9.5vh), 78px); padding: .48em .8em .42em; white-space: nowrap; text-shadow: 0 2px 0 #ff9d1a, 0 4px 0 #e0127a, 0 7px 0 var(--ink); -webkit-text-stroke: 1px #ffe98a; transform-origin: 0 0; animation: drop .5s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+@keyframes drop { from { translate: 0 -160%; } }
+#welcome .dholi { position: relative; height: 100%; max-width: 92vw; align-self: end; transform-origin: 0 0; pointer-events: none; margin-bottom: -2px; animation: arrive .55s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+@keyframes arrive { from { translate: 0 70%; opacity: 0; } }
 .welcoming .wrap { z-index: auto; } .welcoming .tools { position: relative; z-index: 41; } .welcoming #frame { z-index: 42; }
-.welcoming header h1, .welcoming #dholi { visibility: hidden; }
+.welcoming header h1, .welcoming #dholi { visibility: hidden; } .welcoming:not(.entering) :is(#bed, #trayArea, #counter, #bill, #steps) { visibility: hidden; }
 
 /* ---- buttons painted like truck panels ---- */
 .btn { min-height: 46px; padding: 7px 18px 5px; border: 3px solid var(--ink); border-radius: 14px; font-weight: 700; font-size: 17px; line-height: 1.15; background: linear-gradient(#ffe25e, var(--yellow) 60%, #f2b400); box-shadow: 0 4px 0 var(--ink); transition: transform .12s; }
@@ -160,10 +182,10 @@ h1.plate { --r: 11px; font-size: clamp(27px, 5.2vh, 46px); padding: .48em .8em .
 .btn:disabled, .btn[aria-disabled=true] { background: #e9dfc8; color: #6a5f68; border-color: #8a7d8c; box-shadow: 0 4px 0 #8a7d8c; cursor: not-allowed; }
 .btn:focus-visible { outline-offset: 4px; }
 
-/* ---- the 6 steps ---- */
+/* ---- the 8 steps ---- */
 #steps { grid-area: steps; position: relative; z-index: 2; }
-#steps ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: var(--purple); border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px var(--yellow), 0 3px 0 #7a0a4555; }
-#steps button { width: 100%; min-height: 36px; border: 0; border-radius: 11px; background: none; color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+#steps ol { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--purple); border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px var(--yellow), 0 3px 0 #7a0a4555; }
+#steps li { flex: 1 1 auto; } #steps button { width: 100%; min-height: 36px; border: 0; border-radius: 11px; background: none; color: #fff; font-weight: 700; font-size: 16px; padding: 1px 3px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 #steps button:hover { background: #ffffff22; }
 #steps button[aria-current] { background: var(--yellow); color: var(--ink); }
 #steps .dot { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--purple); border: 2px solid var(--ink); padding-top: 2px; }
@@ -172,9 +194,9 @@ h1.plate { --r: 11px; font-size: clamp(27px, 5.2vh, 46px); padding: .48em .8em .
 /* ---- layout: everything fits in one window ----
    The tray is the only thing that stretches. Its width is worked out from
    the height that is left (and the width that is left), so nothing spills over. */
-:root { --pad: 18px; --gap: 9px; --head: clamp(58px, 11vh, 104px); --bar: 50px; --owner: clamp(140px, 25vh, 230px); --menu: 322px; --paper: 262px; --side: 182px; --ctl: 46px;
+:root { --pad: 18px; --gap: 9px; --head: clamp(58px, 11vh, 104px); --bar: 50px; --owner: clamp(140px, 25vh, 230px); --menu: 300px; --paper: 240px; --side: 158px; --ctl: 46px;
   --main: calc(100dvh - 2 * var(--pad) - var(--head) - var(--bar) - 2 * var(--gap));
-  --tray: min(calc((var(--main) - 64px - var(--ctl)) * 1.4468), calc(100vw - 2 * var(--pad) - var(--menu) - var(--paper) - var(--side) - 104px), 780px); }
+  --tray: min(calc((var(--main) - 64px - var(--ctl)) * 1.4074), calc(100vw - 2 * var(--pad) - var(--menu) - var(--paper) - var(--side) - 104px), 900px); }
 .wrap { position: relative; z-index: 1; height: 100dvh; padding: var(--pad); display: grid; justify-content: center; column-gap: 16px; row-gap: var(--gap);
   grid-template: 'menu head head side' var(--head) 'menu steps steps side' var(--bar) 'menu tray bill side' minmax(0, 1fr) / var(--menu) calc(var(--tray) + 42px) calc(var(--paper) + 14px) var(--side); }
 main { display: contents; }
@@ -191,8 +213,12 @@ main { display: contents; }
 .headrow { display: flex; flex-direction: column; align-items: center; margin: -9px -6px 0; }
 #counter h2 { font-size: 17px; padding: 10px 18px 8px; --r: 8px; }
 .where { font-size: 14px; display: flex; gap: 14px; justify-content: center; margin-top: 5px; font-weight: 700; }
+#tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 12px; background: #eadfc6; flex: none; }
+#tabs button { min-height: 34px; border: 0; border-radius: 9px; background: none; font-weight: 700; font-size: 16px; line-height: 1; padding: 3px 6px 0; color: #4b3355; }
+#tabs button:hover { background: #fff8; } #tabs [aria-selected=true], #tabs [aria-selected=true]:hover { color: #fff; background: #3b7a1c; box-shadow: 0 1px 3px #0005; } #tabs #tabMeat[aria-selected=true] { background: #a3281c; }
+.mark { display: inline-block; margin: 1px 0 0; padding: 2px 6px 0; border-radius: 6px; background: #a3281c; color: #fff; font-weight: 700; font-size: 13px; line-height: 1.15; }
 #cards { display: grid; gap: 6px; flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(max-content, 1fr); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 4px 2px; margin: 0 -4px 0 -2px; scrollbar-width: thin; scrollbar-color: var(--purple) #0000; }
-.card { --c: var(--lime); position: relative; width: 100%; min-height: 60px; display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 9px; text-align: left; border: 2.5px solid var(--ink); border-radius: 14px; padding: 0 9px 0 0; background: #fff; box-shadow: 0 3px 0 var(--ink); transition: transform .15s; overflow: hidden; }
+.card { --c: var(--lime); position: relative; width: 100%; min-height: 60px; display: grid; grid-template-columns: 66px 1fr auto; align-items: center; gap: 7px; text-align: left; border: 2.5px solid var(--ink); border-radius: 14px; padding: 0 7px 0 0; background: #fff; box-shadow: 0 3px 0 var(--ink); transition: transform .15s; overflow: hidden; }
 .card:nth-child(5n+2) { --c: var(--orange); } .card:nth-child(5n+3) { --c: #2fd0c8; } .card:nth-child(5n+4) { --c: #b98aec; } .card:nth-child(5n) { --c: #ff8cc0; }
 .card:hover { filter: brightness(1.04); }
 .card[aria-pressed=true] { background: #e6f7b8; box-shadow: inset 0 0 0 3px #4c8a1e, 0 3px 0 var(--ink); }
@@ -208,20 +234,22 @@ main { display: contents; }
 .bye .pic { width: 190px; height: min(200px, 24vh); min-height: 0; background: none; touch-action: auto; cursor: auto; }
 
 /* ---- the steel tray ---- */
-#tray { position: relative; aspect-ratio: 680 / 470; width: var(--tray); flex: none; margin: 0 auto; container-type: inline-size; }
+#tray { position: relative; aspect-ratio: 760 / 540; width: var(--tray); flex: none; margin: 0 auto; container-type: inline-size; }
 #tray > canvas { position: absolute; width: 100%; height: 100%; filter: drop-shadow(3px 11px 8px #2a0c00aa); }
 #tray.ready::after { content: ''; position: absolute; inset: -7px; border-radius: 8%; border: 5px dashed var(--hot); pointer-events: none; z-index: 9; }
 .slot { position: absolute; display: grid; place-items: center; border-radius: 16%; }
-.slot .label { font: 400 max(12px, 3.3cqw)/1 var(--sign); text-transform: uppercase; color: #6a5d58; text-shadow: 0 1px 0 #fff9; }
+.slot .label { font: 400 max(11.5px, 2.35cqw)/1 var(--sign); text-transform: uppercase; color: #6a5d58; text-shadow: 0 1px 0 #fff9; }
 .slot.now .label { color: #b00c62; }
 .slot.now::before { content: ''; position: absolute; inset: 9%; border: 3px dashed #d3106f; border-radius: 16%; }
-.slot[data-step=drink].now::before { inset: 26% 8% 8% 9%; border-radius: 50%; }
-.slot[data-step=drink] .label { margin-top: 32%; }
+.slot[data-spot=drink].now::before { inset: 26% 8% 8% 9%; border-radius: 50%; }
+.slot[data-spot=drink] .label { margin-top: 32%; }
 .slot.full .label, .slot.full::before { display: none; }
+.choose { position: absolute; inset: 0; z-index: 6; border: 0; padding: 0; background: none; border-radius: 16%; }
+.slot.aim .choose { box-shadow: 0 0 0 max(2px, .45cqw) #ffd21f, 0 0 0 max(3px, .7cqw) var(--ink); } /* the dish the spice buttons change */
 .food { position: absolute; inset: 0; }
 .food > canvas { position: absolute; width: 100%; height: 100%; object-fit: contain; }
-.food .butter { width: 46%; height: 46%; left: 27%; top: 22%; }
-.off { position: absolute; top: -3%; right: -3%; width: 44px; height: 44px; border: 0; background: none; z-index: 6; display: grid; place-items: center; padding: 0; border-radius: 50%; }
+.food .butter { width: 44%; height: 44%; left: 28%; top: 24%; }
+.off { position: absolute; top: -5%; right: -5%; width: 40px; height: 40px; border: 0; background: none; z-index: 6; display: grid; place-items: center; padding: 0; border-radius: 50%; z-index: 7; }
 .off span { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #fff, 0 2px 5px #0008; display: grid; place-items: center; }
 .off:hover span { background: #d3106f; }
 .off svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
@@ -231,7 +259,6 @@ main { display: contents; }
 .steam path { fill: none; stroke: #fff; stroke-linecap: round; }
 @keyframes rise { 0% { opacity: 0; transform: translateY(26px) } 35% { opacity: var(--thick, .85) } 100% { opacity: 0; transform: translateY(-20px) } }
 .fx { position: absolute; pointer-events: none; z-index: 7; }
-.spark { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--orange); z-index: 8; pointer-events: none; }
 
 /* ---- spice and butter: one slim row ---- */
 #controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; max-width: 640px; height: var(--ctl); flex: none; margin: 0 auto; }
@@ -244,6 +271,8 @@ main { display: contents; }
 #spice button[aria-pressed=true] { background: #9d2318; color: #fff; }
 #spice button[aria-pressed=true]:first-of-type { background: #5b6f33; } #spice button[aria-pressed=true]:nth-of-type(2) { background: #a65a12; } #spice button[aria-pressed=true]:nth-of-type(3) { background: #b53c17; }
 #spice.idle { background: #e9dfc8; } #spice.idle, #spice.idle button { color: #6a5f68; } #spice.idle button { cursor: not-allowed; background: none; }
+#swap .payhead > div { flex: none; } #swap h2 { flex: 1; min-width: 0; }
+#swapText { font-size: 18px; margin-bottom: 12px; } #swap { width: min(560px, calc(100vw - 20px)); } #swap .way { padding: 10px 12px; } #swap .pic { width: 86px; height: 76px; min-height: 0; flex: none; background: none; cursor: pointer; }
 #butterBtn { display: flex; align-items: center; gap: 5px; padding: 2px 9px 0 5px; font-weight: 700; font-size: 14.5px; line-height: 1.05; text-align: left; }
 #butterBtn canvas { width: 34px; height: 26px; object-fit: contain; flex: none; margin-top: -2px; }
 #butterBtn small { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; }
@@ -320,22 +349,22 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
 .ghost canvas, .ghost img { width: 100%; height: auto; display: block; } .ghost .small { width: 50px; margin: 40px auto 0; }
 
 /* ---- bigger computer windows ---- */
-@media (min-width: 1500px) { :root { --paper: 284px; --menu: 340px; --side: 212px; } }
+@media (min-width: 1500px) { .card { grid-template-columns: 78px 1fr auto; gap: 9px; } :root { --paper: 262px; --menu: 322px; --side: 180px; } }
 @media (min-width: 1500px) and (min-height: 850px) {
-  :root { --menu: 366px; --side: 250px; --ctl: 50px; --bar: 58px; } #steps button { min-height: 44px; } .card { grid-template-columns: 104px 1fr auto; } .card b { font-size: 18px; } .card .about { font-size: 15px; }
+  :root { --menu: 356px; --paper: 280px; --side: 240px; --ctl: 50px; --bar: 58px; } #steps button { min-height: 44px; } .card { grid-template-columns: 104px 1fr auto; } .card b { font-size: 18px; } .card .about { font-size: 15px; }
   #counter h2 { font-size: 20px; } h1.plate { margin-left: 238px; } #truckBox { width: 215px; height: 105px; left: 16px; } .d-umbrella { width: 270px; right: -30px; } .d-fan { width: 150px; left: -20px; top: 60px; } .d-dhol { width: 175px; top: auto; bottom: 330px; right: -40px; } #lines { font-size: 18px; --lh: 34px; }
 }
 @media (min-width: 1850px) { .d-dhol { right: auto; left: -38px; bottom: 110px; --tilt: -18deg; } }
 /* ---- small computer windows: the dhol player steps out to leave room for the food ---- */
 @media (max-width: 1499px) { #butterBtn canvas { display: none; } #butterBtn { padding-left: 10px; } }
 @media (max-width: 1345px) { #spice .what svg, #butterBtn small { display: none; } #spice { gap: 1px; padding: 3px 5px 3px 7px; } #spice .what { font-size: 13.5px; margin-right: 0; } #spice button { padding: 2px 5px 0; font-size: 13px; } #butterBtn { font-size: 13.5px; } }
-@media (max-width: 1239px) { :root { --side: 0px; --menu: 290px; --paper: 236px; } .wrap { column-gap: 12px; } #dholi, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .card { grid-template-columns: 72px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 15.5px; } #steps button { font-size: 15px; } #butterBtn canvas { display: none; } #butterBtn { padding-left: 9px; } #butterBtn, #spice button, #spice .what { font-size: 13px; } #spice { padding: 3px 3px 3px 7px; gap: 1px; } #spice button { padding: 2px 5px 0; } #spice .what svg { display: none; } #controls { gap: 6px; } #butterBtn small { display: none; } }
+@media (max-width: 1239px) { :root { --side: 0px; --menu: 280px; --paper: 224px; } .wrap { column-gap: 12px; } #dholi, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .card { grid-template-columns: 58px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 15.5px; } #steps button { font-size: 15px; } #butterBtn canvas { display: none; } #butterBtn { padding-left: 9px; } #butterBtn, #spice button, #spice .what { font-size: 13px; } #spice { padding: 3px 3px 3px 7px; gap: 1px; } #spice button { padding: 2px 5px 0; } #spice .what svg { display: none; } #controls { gap: 6px; } #butterBtn small { display: none; } }
 
 /* ---- phones and tablets: one screen, top to bottom ---- */
 @media (max-width: 979px) {
-  :root { --edge: 6px; --pad: 11px; --gap: 6px; --head: 48px; --bar: 45px; --ctl: 46px; --row: 142px; --foot: 48px; --main: 0px;
-    --tray: min(calc((100dvh - 2 * var(--pad) - var(--head) - var(--bar) - var(--ctl) - var(--row) - var(--foot) - 5 * var(--gap) - 12px) * 1.4468), calc(100vw - 44px)); }
-  .wrap { grid-template: 'head' var(--head) 'steps' var(--bar) 'tray' minmax(0, 1fr) 'ctl' var(--ctl) 'menu' var(--row) 'foot' var(--foot) / minmax(0, 1fr); justify-content: stretch; }
+  :root { --edge: 6px; --pad: 11px; --gap: 6px; --head: 48px; --bar: 45px; --ctl: 46px; --row: 130px; --foot: 46px; --tabs: 36px; --main: 0px;
+    --tray: min(calc((100dvh - 2 * var(--pad) - var(--head) - var(--bar) - var(--ctl) - var(--tabs) - var(--row) - var(--foot) - 6 * var(--gap) - 10px) * 1.4074), calc(100vw - 32px)); }
+  .wrap { grid-template: 'head' var(--head) 'steps' var(--bar) 'tray' minmax(0, 1fr) 'ctl' var(--ctl) 'menu' calc(var(--tabs) + var(--gap) + var(--row)) 'foot' var(--foot) / minmax(0, 1fr); justify-content: stretch; }
   #bed, #truckBox, #dholi { display: none; }
   header { gap: 6px; padding-left: 49px; } h1.plate { --r: 7px; margin: 0; font-size: clamp(13px, 4vw, 28px); padding: 10px 10px 9px; text-shadow: 0 1px 0 #ff9d1a, 0 2px 0 #e0127a, 0 3px 0 var(--ink); -webkit-text-stroke: .5px #ffe98a; }
   .tools { gap: 6px; } .tools .demo { font-size: 13px; width: 94px; text-align: center; padding: 5px 4px 3px; border-radius: 11px; line-height: 1.05; } #mute { width: 44px; border-width: 2px; }
@@ -346,9 +375,10 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
   #butterBtn { width: 86px; padding: 2px 6px 0; font-size: 13.5px; text-align: center; justify-content: center; } #butterBtn canvas, #butterBtn small { display: none; }
   /* the menu card melts away: heading, a row to swipe, and the buttons */
   #counter { grid-area: menu; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; display: block; position: static; }
-  .headrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .headrow { flex-direction: row; justify-content: space-between; height: var(--tabs); margin: 0 0 var(--gap); gap: 6px; } #counter h2 { font: 700 17px/1.05 var(--body); padding: 0 2px; color: var(--ink); text-shadow: none; text-transform: none; letter-spacing: 0; text-align: left; } #counter h2::before, #counter h2::after { display: none; } .where { margin: 0; font-size: 14px; }
+  #tabs { position: absolute; right: var(--pad); width: 172px; margin-top: calc(-1 * var(--tabs) - var(--gap)); height: var(--tabs); padding: 2px; } #tabs button { min-height: 0; font-size: 15px; } #tabs:not([hidden]) ~ #cards { --x: 0; } .headrow:has(~ #tabs:not([hidden])) .where { display: none; }
   #cards { display: flex; gap: 7px; height: var(--row); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; margin: 0 -5px; padding: 1px 5px 6px; }
-  .card { flex: 1 0 122px; height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: center; padding: 0 0 5px; gap: 2px; scroll-snap-align: center; } .card .pic { height: 58px; flex: 1 1 58px; min-height: 0; touch-action: pan-x; } .card .txt { padding: 0 4px; } .card b { font-size: 15px; white-space: nowrap; letter-spacing: -.2px; } .card .about { font-size: 13px; line-height: 1.05; min-height: 27px; margin-top: 0; } .price { align-self: center; font-size: 14px; padding: 2px 8px 0; }
+  .card { flex: 1 0 122px; height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: center; padding: 0 0 5px; gap: 2px; scroll-snap-align: center; } .card .pic { height: 58px; flex: 1 1 40px; min-height: 0; touch-action: pan-x; } .card .txt { padding: 0 4px; } .card b { font-size: 15px; white-space: nowrap; letter-spacing: -.2px; } .card .about { font-size: 13px; line-height: 1.05; min-height: 27px; margin-top: 0; } .price { align-self: center; font-size: 14px; padding: 2px 8px 0; }
   .nav { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); height: var(--foot); margin: 0; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); gap: 7px; padding-bottom: 4px; } .nav .btn { min-height: 0; padding: 3px 11px 1px; font-size: 15px; line-height: 1.05; }
   #seeBill { display: block; background: linear-gradient(#fff, #ffeec4); }
   .off { top: -10%; right: -10%; } .off span { width: 22px; height: 22px; } .off svg { width: 10px; height: 10px; }
@@ -358,14 +388,14 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
   .bill-open #closeBill { display: grid; place-items: center; position: absolute; right: 6px; top: 31px; width: 44px; height: 44px; padding: 0; border: 0; background: none; } #closeBill span { font-size: 26px; font-weight: 700; line-height: 1; }
   .bill-open .tools { z-index: 31; position: relative; } .bill-open .wrap { z-index: auto; }
   #lines { --lh: 44px; font-size: 17.5px; } #lines li { grid-template-columns: 1fr auto 44px; } #lines li button { width: 44px; height: 44px; } #lines li.gone::after { right: 46px; }
-  .bye { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0; } .bye .pic { width: 92px; height: 116px; flex: none; } .bye strong { font-size: 22px; } .bye p { display: none; }
+  .bye { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0; } .bye .pic { width: 92px; height: 112px; flex: none; } .bye strong { font-size: 22px; } .bye p { display: none; }
   .d-umbrella { display: block; width: 118px; right: -46px; top: 96px; } .d-fan { width: 66px; left: -26px; top: auto; bottom: 330px; } .d-dhol { display: none; }
   dialog { padding: 12px 13px 12px; } dialog h2 { font-size: 20px; } .payhead { margin-bottom: 10px; gap: 8px; } .payhead .demo { font-size: 13px; }
   .tally { margin-bottom: 8px; } .tally div { padding: 0 9px; } .tally dt { font-size: 13px; } .tally dd { font-size: 19px; } .row { margin-top: 10px; }
   .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; } .qr svg { max-width: min(200px, 30vh); }
 }
 @media (min-width: 980px) { #seeBill, #shade { display: none; } }
-@media (min-width: 600px) and (max-width: 979px) { :root { --head: 74px; --bar: 60px; --ctl: 50px; --row: 190px; --foot: 56px; } header { padding-left: 96px; } #host { width: 92px; height: 74px; } #owner { left: 0; } .tools .demo { width: auto; font-size: 15px; padding: 6px 12px 4px; } #steps button { flex-direction: row; gap: 7px; font-size: 16px; min-height: 50px; } #steps .dot { width: 28px; height: 28px; } .card b { font-size: 16px; white-space: normal; } #butterBtn { width: auto; padding: 2px 12px 0; } #butterBtn canvas { display: block; } #spice button { font-size: 16px; } .nav .btn { font-size: 17px; } .d-umbrella { width: 190px; right: -60px; top: 150px; } .d-fan { width: 110px; left: -36px; bottom: 420px; } }
+@media (min-width: 600px) and (max-width: 979px) { :root { --head: 74px; --bar: 60px; --ctl: 50px; --row: 180px; --foot: 56px; --tabs: 44px; } #tabs { width: 250px; } header { padding-left: 96px; } #host { width: 92px; height: 74px; } #owner { left: 0; } .tools .demo { width: auto; font-size: 15px; padding: 6px 12px 4px; } #steps button { flex-direction: row; gap: 4px; font-size: 15px; min-height: 50px; padding: 1px 2px 0; } #steps .dot { width: 24px; height: 24px; } .card b { font-size: 16px; white-space: normal; } #butterBtn { width: auto; padding: 2px 12px 0; } #butterBtn canvas { display: block; } #spice button { font-size: 16px; } .nav .btn { font-size: 17px; } .d-umbrella { width: 190px; right: -60px; top: 150px; } .d-fan { width: 110px; left: -36px; bottom: 420px; } }
 @media (max-width: 385px) { #spice button { padding: 2px 4.5px 0; } header { gap: 4px; padding-left: 44px; } h1.plate { padding: 9px 8px 8px; } #host { height: 44px; width: 42px; } .tools { gap: 4px; } }
 @media (max-width: 599px) {
   .payhead .demo { width: 106px; text-align: center; border-radius: 11px; padding: 5px 4px 3px; line-height: 1.05; }
@@ -374,7 +404,10 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
   #desk { --peek: clamp(33px, 5.6vh, 41px); height: min(520px, calc(100dvh - 206px)); grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) calc(var(--peek) * 4 + 76px); } #spot { margin: 28px 10px 4px; } .wallet { margin: 2px 12px 10px; } .coins { inset: 8px 12px; }
   .till { width: 100%; border-right: 0; border-radius: 0; } .drawer { left: 25%; width: 50%; height: 56px; } .hand { width: 92px; left: 34%; } .hint { inset: 12% 10%; }
 }
-@media (max-width: 340px) { dialog h2 { font-size: 16.5px; } h1.plate { font-size: 10.5px; padding: 9px 7px 8px; } .tools .demo { width: 82px; font-size: 12px; } #butterBtn { width: 74px; font-size: 12.5px; } #spice .what { position: absolute; clip-path: inset(50%); } #spice { padding-left: 3px; } #spice button { font-size: 12.5px; padding: 2px 4px 0; } }
+@media (max-width: 979px) { .card { position: relative; } .mark { position: absolute; top: 5px; left: 5px; margin: 0; } .card b { letter-spacing: -.25px; } .card[data-id=chaas] b { letter-spacing: -.65px; } }
+/* narrow screens: 8 steps as numbers, and the one you are on shows its name */
+@media (max-width: 759px) { #steps button { flex-direction: column; gap: 0; font-size: 13px; padding: 1px 0 0; } #steps button span + span { display: none; } #steps [aria-current] span + span { display: block; padding: 0 5px; } #steps .dot { width: 27px; height: 27px; font-size: 15px; } #steps .dot canvas { width: 23px; height: 23px; } #steps [aria-current] .dot { width: 21px; height: 21px; font-size: 13px; } #steps [aria-current] .dot canvas { width: 18px; height: 18px; } .slot .label { font: 700 11.5px/1 var(--body); letter-spacing: -.3px; } .slot.now::before { inset: 4%; border-width: 2px; } .off { width: 34px; height: 34px; top: -13%; right: -13%; } .off span { width: clamp(16px, 5.7cqw, 22px); height: clamp(16px, 5.7cqw, 22px); } .off svg { width: 8px; height: 8px; } }
+@media (max-width: 340px) { #counter h2 { font-size: 14px; } #tabs { width: 142px; } #tabs button { font-size: 14px; padding: 3px 2px 0; } dialog h2 { font-size: 16.5px; } h1.plate { font-size: 10.5px; padding: 9px 7px 8px; } .tools .demo { width: 82px; font-size: 12px; } #butterBtn { width: 74px; font-size: 12.5px; } #spice .what { position: absolute; clip-path: inset(50%); } #spice { padding-left: 3px; } #spice button { font-size: 12.5px; padding: 2px 4px 0; } }
 /* Very short windows (a phone on its side) cannot hold it all, so only there the page may scroll. */
 @media (max-height: 499px) { html, body { overflow: auto; height: auto; } .wrap { height: 640px; } :root { --tray: min(300px, calc(100vw - 44px)); } }
 /* People who ask their device for less motion get a still page. */
@@ -384,7 +417,7 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
 }
 </style>
 </head>
-<body>
+<body class="welcoming">
 <div id="frame" aria-hidden="true"></div>
 <div id="decor" aria-hidden="true"></div>
 <div class="wrap">
@@ -395,14 +428,15 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
   <button class="btn plain" id="mute" type="button" aria-pressed="false" aria-label="Mute sounds"></button></div>
 </header>
 
-<nav id="steps" aria-label="Platter steps"><ol></ol></nav>
+<nav id="steps" aria-label="Thali steps"><ol></ol></nav>
 
 <main>
   <div id="bed" aria-hidden="true"><canvas></canvas></div>
 
   <section id="counter" class="panel" aria-labelledby="stepTitle">
-    <div id="host" aria-hidden="true"><svg id="owner" viewBox="0 0 290 232"></svg><div id="bubble">Welcome! Build your own platter.</div></div>
+    <div id="host" aria-hidden="true"><svg id="owner" viewBox="0 0 290 232"></svg><div id="bubble">Welcome! Fill your thali.</div></div>
     <div class="headrow"><h2 class="plate" id="stepTitle" tabindex="-1"></h2><p class="where"><span id="where"></span></p></div>
+    <div id="tabs" role="tablist" aria-label="Veg or non-veg"></div>
     <div id="cards"></div>
     <div class="nav" id="nav">
       <button class="btn plain" id="back" type="button">Back</button>
@@ -411,7 +445,7 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
     </div>
   </section>
 
-  <section id="trayArea" aria-label="Your platter">
+  <section id="trayArea" aria-label="Your thali">
     <div id="tray"><canvas aria-hidden="true"></canvas></div>
     <div id="controls">
       <div id="spice" role="group" aria-label="Spice"><span class="what"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7Q13 4 16 9T22 19Q12 21 8 14Q6 10 7 7z" fill="#b3261a"/><path d="M8 7Q5 6 5 2" fill="none" stroke="#5b6f33" stroke-width="2.400" stroke-linecap="round"/></svg>Spice</span></div>
@@ -434,7 +468,8 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
 <svg id="dholi" class="dholi" viewBox="14 0 292 332" aria-hidden="true"></svg>
 </div>
 <div id="shade" hidden></div>
-<div id="welcome"><div class="sky"></div><p class="plate" aria-hidden="true">Rangla Dhaba</p><button id="enter" type="button">Tap to enter</button><svg class="dholi" viewBox="14 0 292 332" aria-hidden="true"></svg></div>
+<div id="welcome"><div class="sky"></div><p class="plate" aria-hidden="true">Rangla Dhaba</p><svg class="dholi" viewBox="14 0 292 332" aria-hidden="true"></svg></div>
+<dialog id="swap" aria-labelledby="swapTitle"><div class="payhead"><h2 id="swapTitle"></h2><div id="swapDemo"></div></div><p id="swapText"></p><div class="ways" id="swapWays"></div><div class="row"><button type="button" class="quiet" id="keepBoth">Keep both</button></div></dialog>
 <dialog id="pay" aria-labelledby="payTitle"></dialog>
 <p id="say" class="only-heard" role="status" aria-live="polite"></p>
 <noscript><p>Rangla Dhaba needs JavaScript switched on to serve food.</p></noscript>
@@ -659,6 +694,28 @@ function bread(a, x, y, o) {
   }
 }
 
+// Dark, smoky patches from the grill.
+const char = (amount, size, from, to) => (q, X, Y) => { const k = amount * smooth(from, to, cloud(X * size, Y * size)); q[0] = mix(q[0], 46, k); q[1] = mix(q[1], 17, k); q[2] = mix(q[2], 8, k); };
+function onionRings(a, list) { for (const [x, y, r] of list) for (const k of [0, 6]) a.tube({ pts: curl(x, y, r - k, r - k, 1, x, .88), r: 2.5, h: 4, c: '#d9679a', c2: '#f7dbe8', ns: .12, gloss: 1, lift: 1.5 }); }
+function lemon(a, x, y, t) { a.blob({ x, y, rx: 18, ry: 10.5, rot: t, h: 12, c: '#f4e04a', c2: '#d9b91c', gloss: 1.2 }); a.blob({ x: x - 3, y: y - 3, rx: 14, ry: 7, rot: t, h: 1, c: '#fdf6b4', gloss: 1 }); }
+function lemonSlice(a, x, y, r) { a.blob({ x, y, rx: r, h: 6, p: .16, c: '#f0cf26', gloss: 1 }); a.blob({ x, y, rx: r * .86, h: .6, p: .16, c: '#fffbe0', gloss: .8 }); for (let i = 0; i < 8; i++) { const q = i / 8 * TAU; a.blob({ x: x + Math.cos(q) * r * .46, y: y + Math.sin(q) * r * .46, rx: r * .33, ry: r * .145, rot: q, h: 1.4, c: '#f7e25a', gloss: 1.3 }); } }
+function cube(a, x, y, t, r, c, c2) { a.blob({ x, y, rx: r, ry: r * .88, rot: t, n: 6, h: 20, p: .22, sink: 1, c, c2, ns: .06, gloss: .7, bump: 2, bs: .2, edge: '#d9b878' }); }
+// A chicken leg. t = which way the bone points (0 = up).
+function leg(a, x, y, t, s, c, c2, o = {}) {
+  const p = (u, v) => [x + (u * Math.cos(t) - v * Math.sin(t)) * s, y + (u * Math.sin(t) + v * Math.cos(t)) * s];
+  const [ex, ey] = p(0, -52), base = o.base || 0;
+  a.tube({ pts: [p(0, -20), [ex, ey]], r: 5 * s, h: 7, base: base + 3, c: '#f8ecd2', c2: '#dfc597', gloss: .7 });
+  for (const u of [-4.5, 4.5]) { const [X, Y] = p(u, -53); a.blob({ x: X, y: Y, rx: 6 * s, h: 9, base: base + 3, c: '#fdf4e0', c2: '#e6cfa4', gloss: .8 }); }
+  const tint = char(o.sauce ? .4 : .75, .12, .54, .72);
+  a.blob({ x: p(0, 10)[0], y: p(0, 10)[1], rx: 24 * s, ry: 31 * s, rot: t, pear: .42, h: 27, p: .5, base, wob: .07, c, c2, ns: .08, gloss: 1, bump: 6, bs: .12, tint });
+  a.tube({ pts: [p(0, -28), p(0, -6)], r: 9.5 * s, h: 12, base: base + 4, c, c2, gloss: .9, bump: 3, bs: .2, tint });
+  if (o.cuts) for (const v of [-2, 10, 22]) a.tube({ pts: [p(-13, v + 3), p(0, v - 2), p(13, v - 6)], r: 2.4, h: -4, c: '#5a1408', c2: '#e88a4a', ns: .2, gloss: .6 });
+}
+// A heap of long rice grains. `pick` chooses the color of each grain.
+function riceBed(a, pick, under) {
+  a.blob({ x: a.x, y: a.y, rx: a.w / 2 - 8, ry: a.h / 2 - 7, n: 3, h: 20, p: .4, base: 0, c: under, gloss: .4, bump: 5, bs: .12 });
+  for (let i = 0; i < 1500; i++) { const q = a.rnd() * TAU, d = Math.sqrt(a.rnd()), k = 1 + .1 * Math.abs(Math.sin(2 * q)), x = a.x + Math.cos(q) * d * k * (a.w / 2 - 15), y = a.y + Math.sin(q) * d * k * (a.h / 2 - 13); a.blob({ x, y, rx: 7 + a.rnd() * 2, ry: 2.1, rot: a.rnd() * 3.14, h: 3.2, c: pick(i, x, y), gloss: .55 }); }
+}
 // Sliced and whole red chilies, flakes and spicy red oil: laid over a dish by the spice buttons.
 function chilies(a, level) {
   scatter(a, [0, 8, 20, 34][level], 8, (x, y) => a.blob({ x, y, rx: 2 + a.rnd() * (2 + level), ry: 1.6 + a.rnd() * 3, rot: a.rnd() * 3, h: .9, c: '#e02408', gloss: 1.3, alpha: .8 }), .84);
@@ -673,8 +730,156 @@ function chilies(a, level) {
 }
 const NAAN = { rx: 78, ry: 100, h: 15, pear: .3, c: '#f8d99c', c2: '#e6ad58', edge: '#c0762a', gloss: .8, blisters: 30, burn: .6 };
 
-/* ---- the 30 recipes (plus butter and chilies) ---- */
+/* ---- the recipes (plus butter and chilies) ---- */
 const RECIPES = {
+  soyachaap: [196, 170, a => {
+    a.blob({ x: 98, y: 88, rx: 78, ry: 60, h: 2, p: .2, c: '#c4551a', c2: '#93300c', gloss: .9, base: 0, wob: .2, alpha: .75 });
+    onionRings(a, [[164, 34, 15], [32, 140, 14]]);
+    for (const [y, b] of [[54, 0], [112, 4]]) {
+      a.tube({ pts: [[6, y + 13], [190, y - 13]], r: 2.6, h: 5, base: b + 6, c: '#d9ae6c', c2: '#a87838', ns: .3, gloss: .3 });
+      for (const k of [0, 1, 2]) {
+        const x = 46 + k * 52, Y0 = y + 13 - x * .141, t = -.14, cs = Math.cos(t), sn = Math.sin(t);
+        a.tube({ pts: [[x - cs * 9, Y0 - sn * 9], [x + cs * 9, Y0 + sn * 9]], r: 19, h: 20, base: 4 + b, c: '#e2873a', c2: '#bb4f18', ns: .1, gloss: .7, bump: 4, bs: .2,
+          tint(q, X, Y) { const u = (X - x) * cs + (Y - Y0) * sn + (Y - Y0) * .35, m = .8 * smooth(.3, .9, Math.sin(u * .66 + noise(X * .1, Y * .1) * 2)); q[0] = mix(q[0], 98, m); q[1] = mix(q[1], 30, m); q[2] = mix(q[2], 10, m); } });
+      }
+    }
+    dhania(a, 90, 50, 1, 1); dhania(a, 126, 108, 1, 4); lemon(a, 166, 144, -.5);
+  }],
+  vegpakora: [196, 170, a => {
+    for (const [x, y, r, b] of [[52, 52, 27, 0], [110, 44, 26, 0], [154, 84, 27, 0], [46, 112, 27, 0], [110, 128, 28, 0], [98, 86, 30, 9]]) {
+      for (let i = 0; i < 17; i++) { const q = i * 2.4, d = Math.sqrt(i / 17) * r * .86; a.blob({ x: x + Math.cos(q) * d, y: y + Math.sin(q) * d, rx: 8 + a.rnd() * 6, ry: 7 + a.rnd() * 5, rot: a.rnd() * 3, h: 13 - d * .28, base: b + 3, wob: .22, wf: 2.6, c: '#eda63a', c2: '#b9671a', ns: .14, gloss: .55, bump: 6, bs: .3 }); }
+      for (let i = 0; i < 6; i++) { const q = a.rnd() * TAU, X = x + Math.cos(q) * r * .5, Y = y + Math.sin(q) * r * .5, t = a.rnd() * TAU; a.tube({ pts: [[X, Y], [X + Math.cos(t) * 9, Y + Math.sin(t) * 9], [X + Math.cos(t + .7) * 17, Y + Math.sin(t + .7) * 17]], r: 2.5, h: 3, c: i % 2 ? '#f6d694' : '#8d4a1a', c2: '#d38a36', gloss: .8 }); }
+      for (let i = 0; i < 4; i++) { const q = a.rnd() * TAU; a.blob({ x: x + Math.cos(q) * r * .55, y: y + Math.sin(q) * r * .55, rx: 6, ry: 3, rot: q * 2, h: 2, c: '#4f7f22', c2: '#335c12', gloss: .5, wob: .2 }); }
+    }
+  }],
+  alootikki: [196, 170, a => {
+    for (const [x, y, b] of [[56, 52, 0], [136, 50, 0], [58, 118, 5], [140, 118, 5]]) {
+      a.blob({ x, y, rx: 39, ry: 35, h: 17, p: .2, base: b, wob: .05, wf: 3, c: '#e0a044', c2: '#b86a1c', ns: .09, gloss: .5, bump: 4, bs: .22, edge: '#8a4510', tint: char(.55, .12, .52, .7) });
+      a.blob({ x: x + 1, y: y - 1, rx: 20, ry: 15, h: 3, p: .3, c: '#fffaf0', c2: '#f3e7cf', gloss: .9, wob: .3 });
+      a.tube({ pts: curl(x, y, 15, 5, 1.3, x, .75), r: 2.6, h: 2, c: '#6a1c10', gloss: 1.5 });
+      a.tube({ pts: [[x - 23, y + 7], [x - 9, y - 2], [x + 6, y + 8], [x + 24, y - 4]], r: 2.4, h: 2, c: '#4fa22c', gloss: 1.1, wob: .5 });
+      for (let i = 0; i < 6; i++) { const q = i * 1.1 + x, d = 6 + i * 2.4; a.blob({ x: x + Math.cos(q) * d, y: y + Math.sin(q) * d, rx: 3.6, ry: 3, h: 4, c: '#d4183c', c2: '#8e0a24', gloss: 1.6 }); }
+    }
+  }],
+  chickentikka: [196, 170, a => {
+    a.blob({ x: 98, y: 88, rx: 80, ry: 60, h: 2, p: .2, c: '#b83a10', c2: '#7c1d06', gloss: .9, base: 0, wob: .2, alpha: .7 });
+    onionRings(a, [[30, 34, 16], [168, 134, 15]]);
+    a.tube({ pts: [[4, 128], [192, 42]], r: 2.4, h: 5, base: 9, c: '#e6e2da', c2: '#8d8a86', gloss: 1.6 });
+    for (const [x, y, t, r] of [[34, 114, .5, 24], [76, 95, -.5, 26], [120, 75, .3, 26], [162, 56, -.4, 24], [116, 128, .2, 23], [84, 42, -.2, 23]])
+      a.blob({ x, y, rx: r, ry: r * .8, rot: t, n: 2.7, h: 25, p: .36, wob: .24, wf: 2.2, base: 2, c: '#f0681c', c2: '#cd350c', ns: .09, gloss: .85, bump: 8, bs: .15, tint: char(.9, .13, .54, .7) });
+    dhania(a, 96, 80, 1, 1); dhania(a, 58, 132, 1, 4); lemon(a, 150, 104, .7);
+  }],
+  tandoorichicken: [196, 170, a => {
+    a.blob({ x: 98, y: 90, rx: 80, ry: 62, h: 2, p: .2, c: '#8fbf4a', c2: '#5d9429', ns: .1, gloss: .5, base: 0, wob: .4, wf: 3.4, bump: 4, bs: .25 });
+    leg(a, 56, 78, .35, 1.2, '#d8371a', '#a51a0c', { base: 4, cuts: true }); leg(a, 142, 80, -.25, 1.2, '#d8371a', '#a51a0c', { base: 4, cuts: true });
+    leg(a, 98, 100, 3.3, 1.12, '#e04a1e', '#ad200e', { base: 14, cuts: true });
+    onionRings(a, [[26, 140, 15], [172, 34, 13]]); lemon(a, 166, 144, -.7); dhania(a, 66, 142, 1.1, 1); dhania(a, 98, 30, 1, 5);
+  }],
+  fish: [196, 170, a => {
+    a.blob({ x: 98, y: 88, rx: 82, ry: 64, h: 3, p: .2, c: '#7fb63c', c2: '#4e8a24', gloss: .5, base: 0, wob: .42, wf: 3.6, bump: 4, bs: .25 });
+    for (const [x, y, t, b] of [[62, 42, -.32, 0], [136, 48, .2, 0], [58, 112, .24, 0], [132, 120, -.3, 0], [96, 80, -.08, 11]]) {
+      a.blob({ x, y, rx: 45, ry: 18, rot: t, n: 2.6, h: 17, p: .32, wob: .16, wf: 2.4, base: b + 3, c: '#f6ac34', c2: '#d5741a', ns: .11, gloss: .6, bump: 8, bs: .26, edge: '#a04e10', tint: char(.35, .16, .56, .72) });
+      for (let i = 0; i < 20; i++) { const u = (a.rnd() - .5) * 72, v = (a.rnd() - .5) * 22; a.blob({ x: x + u * Math.cos(t) - v * Math.sin(t), y: y + u * Math.sin(t) + v * Math.cos(t), rx: 1.8, ry: 1, rot: a.rnd() * 3, h: 1.2, c: i % 3 ? '#5b2f0e' : '#c2280e', gloss: .3 }); }
+    }
+    lemonSlice(a, 164, 84, 17); lemonSlice(a, 28, 78, 16); dhania(a, 96, 72, 1.1, 1);
+  }],
+  seekh: [196, 170, a => {
+    a.blob({ x: 98, y: 88, rx: 82, ry: 58, h: 1.5, p: .2, c: '#8a4a1c', gloss: 1, base: 0, wob: .2, alpha: .5 });
+    for (const [y, b] of [[40, 0], [82, 3], [124, 0]]) {
+      const x0 = 22, x1 = 172, dy = -9;
+      a.tube({ pts: [[x0, y - dy], [x1, y + dy]], r: 18.5, h: 21, base: 2 + b, wob: .16, c: '#a05a2c', c2: '#6e3216', ns: .12, gloss: .75, bump: 5, bs: .28,
+        tint(q, X, Y) { const m = .6 * smooth(.45, .95, Math.sin(X * .34 + noise(X * .1, Y * .12) * 4)) + .25 * smooth(.55, .7, cloud(X * .2, Y * .2)); q[0] = mix(q[0], 44, m); q[1] = mix(q[1], 18, m); q[2] = mix(q[2], 8, m); } });
+      a.blob({ x: x1 + 10, y: y + dy - 1, rx: 4.6, ry: 7, h: -7, c: '#2c1006', gloss: .2 });
+      for (let i = 0; i < 20; i++) { const X = 30 + a.rnd() * 136; a.blob({ x: X, y: y - dy + (X - x0) / (x1 - x0) * 2 * dy + (a.rnd() - .5) * 22, rx: 3, ry: 1.6, rot: a.rnd() * 3, h: 1.6, c: i % 3 ? '#4f8a26' : '#d8452a', gloss: .6 }); }
+    }
+    onionRings(a, [[54, 62, 14], [140, 104, 13]]); lemon(a, 170, 150, -.3);
+  }],
+  palakpaneer: [196, 170, a => {
+    gravy(a, { c: '#5f9c2c', c2: '#437c1c', ns: .05, bump: 4, bs: .06, gloss: 1 });
+    for (let i = 0; i < 60; i++) a.blob({ x: 20 + a.rnd() * 156, y: 18 + a.rnd() * 134, rx: 2 + a.rnd() * 3, ry: 1.4, rot: a.rnd() * 3, h: 1, c: i % 2 ? '#2f6212' : '#86bb48', gloss: .5, alpha: .7 });
+    for (const [x, y, t] of [[50, 50, .3], [104, 42, -.2], [152, 64, .5], [40, 106, -.35], [90, 96, .15], [142, 116, -.15], [88, 138, .5]]) cube(a, x, y, t, 19, '#fffaf0', '#f3e2bd');
+    cream(a, [[64, 74], [84, 66], [108, 70], [124, 86], [116, 112]], 2.8);
+    a.blob({ x: 70, y: 74, rx: 5, ry: 4, h: 3, c: '#d92a18', gloss: 1.2 });
+  }],
+  shahipaneer: [196, 170, a => {
+    gravy(a, { c: '#f5b566', c2: '#ea9640', ns: .04, bump: 3, bs: .04, gloss: 1.1 }); oilDrops(a, 14, '#ee7a1e');
+    for (const [x, y, t] of [[54, 56, .2], [128, 50, 2.1], [150, 110, 1.2], [92, 100, .5], [42, 116, 2.9], [104, 140, 1.7]]) a.blob({ x, y, rx: 26, ry: 24, rot: t, tri: 1, h: 17, p: .24, sink: 1, c: '#fff4d8', c2: '#f4d596', ns: .08, gloss: .8, bump: 2, bs: .2, edge: '#c98236' });
+    cream(a, curl(98, 86, 64, 30, 1.2, .3, .8), 3);
+    for (const [x, y, t] of [[88, 66, .4], [66, 88, 2], [122, 82, 3.6], [120, 122, 5], [70, 138, 1], [160, 80, 2.6]]) a.tube({ pts: [-1, -.5, 0, .5, 1].map(k => [x + Math.cos(t + k * 1.1) * 9, y + Math.sin(t + k * 1.1) * 9]), r: 4.4, h: 5, c: '#fbe3b0', c2: '#e2ae62', gloss: .7, lift: 2 });
+    for (let i = 0; i < 12; i++) { const x = 40 + a.rnd() * 116, y = 36 + a.rnd() * 98, q = a.rnd() * TAU; a.tube({ pts: [[x, y], [x + Math.cos(q) * 7, y + Math.sin(q) * 7]], r: 1, c: '#c22a08', gloss: .4, lift: 1 }); }
+  }],
+  aloogobi: [196, 170, a => {
+    a.blob({ x: 98, y: 86, rx: 86, ry: 70, n: 3, h: 5, p: .2, c: '#d89a24', c2: '#a8640e', ns: .08, gloss: .7, base: 0, wob: .08, bump: 4, bs: .15 });
+    for (const [x, y, t] of [[38, 66, .3], [100, 32, .7], [158, 74, .1], [98, 92, .5], [54, 138, -.3], [148, 138, .6]]) a.blob({ x, y, rx: 18, ry: 15, rot: t, n: 4, h: 15, p: .28, wob: .08, c: '#f7cc52', c2: '#dd9b1e', ns: .09, gloss: .7, bump: 3, bs: .2, tint: char(.35, .15, .55, .72) });
+    for (const [x, y, t] of [[66, 40, 4], [136, 46, 5.2], [66, 100, 3], [132, 106, .5], [100, 134, 1.6]]) {
+      a.tube({ pts: [[x + Math.cos(t) * 25, y + Math.sin(t) * 22], [x, y]], r: 8, h: 7, c: '#f6e6a2', c2: '#dcbb58', gloss: .6 });
+      for (let i = 0; i < 15; i++) { const q = i * 2.4, d = Math.sqrt(i / 15) * 19; a.blob({ x: x + Math.cos(q) * d, y: y + Math.sin(q) * d * .9, rx: 7.4, ry: 6.6, h: 12 - d * .3, base: 9, wob: .16, c: '#fbeaa6', c2: '#eec04a', ns: .2, gloss: .35, bump: 6, bs: .7 }); }
+    }
+    scatter(a, 26, 8, (x, y) => a.blob({ x, y, rx: 2, ry: 1, rot: a.rnd() * 3, h: 1.2, c: '#5b3413', gloss: .4 }));
+    for (const [x, y] of [[82, 66], [122, 76], [34, 104], [168, 108]]) a.blob({ x, y, rx: 9, ry: 5, rot: x, h: 4, c: '#d63a1c', c2: '#a01e0c', gloss: 1.3 });
+    dhania(a, 92, 62, 1.2, 1); dhania(a, 122, 128, 1.1, 4); sticks(a, 6, 20, 1.6, '#f6e09a');
+  }],
+  chickencurry: [196, 170, a => {
+    gravy(a, { c: '#c4771f', c2: '#98500f', ns: .07, bump: 6, bs: .11, gloss: 1 });
+    for (let i = 0; i < 70; i++) a.blob({ x: 20 + a.rnd() * 156, y: 18 + a.rnd() * 134, rx: 3 + a.rnd() * 5, ry: 2, rot: a.rnd() * 3, h: 1.6, c: i % 2 ? '#dd9a40' : '#7a3a0a', gloss: .7, alpha: .7 });
+    oilDrops(a, 22, '#e08a12');
+    leg(a, 58, 70, .5, .98, '#cf8534', '#93490f', { base: 2, sauce: true }); leg(a, 140, 82, -.6, .98, '#cf8534', '#93490f', { base: 2, sauce: true });
+    a.blob({ x: 92, y: 128, rx: 27, ry: 18, rot: .2, h: 20, sink: 4, wob: .14, c: '#cf8534', c2: '#93490f', gloss: .9, bump: 7, bs: .16 });
+    a.tube({ pts: [[128, 134], [142, 128], [158, 130], [168, 124]], r: 4, c: '#5a9a28', c2: '#37741a', gloss: 1.2, lift: 3 });
+    a.blob({ x: 38, y: 128, rx: 18, ry: 7, rot: -.6, h: 3, c: '#6b7a34', c2: '#4b5620', gloss: .7 }); a.tube({ pts: [[24, 138], [53, 118]], r: .8, h: 1, c: '#a9b86a' });
+    dhania(a, 98, 92, 1.35, 1); dhania(a, 98, 34, 1, 4);
+  }],
+  roganjosh: [196, 170, a => {
+    gravy(a, { c: '#9c1f0e', c2: '#650d06', ns: .05, bump: 4, bs: .06, gloss: 1.3 }); oilDrops(a, 44, '#d8380c');
+    for (const [x, y, r, t] of [[54, 50, 25, .3], [122, 42, 23, 2.4], [152, 96, 25, 1.1], [92, 90, 27, .2], [42, 112, 23, 2.1], [108, 136, 23, .5]])
+      a.blob({ x, y, rx: r, ry: r * .82, rot: t, n: 3.2, h: 21, sink: 4, wob: .16, wf: 2, c: '#7c3a22', c2: '#4e1c10', ns: .12, gloss: 1, bump: 7, bs: .2 });
+    for (const [x, y] of [[92, 86], [152, 92]]) { a.blob({ x, y, rx: 13, ry: 11, h: 5, p: .2, c: '#f7e8c8', c2: '#dcc090', gloss: .7 }); a.blob({ x, y, rx: 6.5, ry: 5.4, h: -3, c: '#8a4a2a', c2: '#5c2412', gloss: 1 }); }
+    for (let i = 0; i < 8; i++) { const t = i / 8 * TAU; a.blob({ x: 72 + Math.cos(t) * 8, y: 134 + Math.sin(t) * 7, rx: 6.4, ry: 2.8, rot: t, h: 3.4, c: '#8a4a1c', c2: '#54260c', gloss: .8, lift: 2 }); }
+    for (const [x, y, t] of [[128, 72, .5], [72, 76, 2]]) a.blob({ x, y, rx: 8, ry: 4.6, rot: t, h: 5, c: '#8aa04a', c2: '#61762a', gloss: .7 });
+    sticks(a, 7, 24, 1.8, '#f6dc8c'); dhania(a, 128, 118, 1.1, 1);
+  }],
+  keema: [196, 170, a => {
+    a.blob({ x: 98, y: 86, rx: 88, ry: 72, n: 3.2, h: 12, p: .26, c: '#7c3f1c', c2: '#54260e', ns: .1, gloss: .8, base: 0, wob: .05, bump: 6, bs: .2 });
+    scatter(a, 420, 5.4, (x, y, i) => a.blob({ x, y, rx: 4 + a.rnd() * 3.6, ry: 3.4 + a.rnd() * 2, rot: a.rnd() * 3, h: 5 + a.rnd() * 3, wob: .25, wf: 3, c: ['#9c5a30', '#84431e', '#b36c3a', '#6e3315'][i % 4], gloss: .7 }), .88);
+    scatter(a, 34, 17, (x, y) => { a.blob({ x, y, rx: 8, ry: 7.6, h: 10, c: '#7cc237', c2: '#4e9420', ns: .1, gloss: 1.2 }); a.blob({ x: x - 2, y: y - 1, rx: 2.4, ry: 1.2, h: .5, c: '#c9ee8c', gloss: .8, alpha: .8 }); }, .84);
+    for (const [x, y] of [[62, 98], [128, 60], [108, 118]]) a.blob({ x, y, rx: 9, ry: 6, rot: x, h: 4, c: '#d63a1c', c2: '#9c1c0c', gloss: 1.2 });
+    sticks(a, 8, 22, 1.7, '#f6dc8c'); dhania(a, 90, 76, 1.4, 1);
+  }],
+  plainrice: [264, 168, a => {
+    riceBed(a, i => ['#fffdf6', '#fff8ea', '#f6ecd6'][i % 3], '#f3e8d0');
+    dhania(a, 134, 78, 1.2, 1);
+  }],
+  jeerarice: [264, 168, a => {
+    riceBed(a, i => ['#ffeaa8', '#f9d985', '#efc865'][i % 3], '#e8c674');
+    for (let i = 0; i < 130; i++) { const q = a.rnd() * TAU, d = Math.sqrt(a.rnd()); a.blob({ x: 132 + Math.cos(q) * d * 108, y: 84 + Math.sin(q) * d * 64, rx: 6, ry: 2.3, rot: a.rnd() * 3, h: 3, soft: .6, c: i % 4 ? '#4a260c' : '#7c4a1a', gloss: .5 }); }
+    for (let i = 0; i < 26; i++) { const q = i * 2.4, d = Math.sqrt((i + .5) / 26) * .8, x = 132 + Math.cos(q) * d * 104, y = 84 + Math.sin(q) * d * 60, t = a.rnd() * TAU; a.tube({ pts: [[x, y], [x + Math.cos(t) * 9, y + Math.sin(t) * 9], [x + Math.cos(t + 1) * 17, y + Math.sin(t + 1) * 17]], r: 2.4, h: 3.4, c: '#a8581a', c2: '#6e300a', gloss: 1.1 }); } // fried onions
+    a.blob({ x: 176, y: 58, rx: 22, ry: 7, rot: -.4, h: 3, c: '#7c8a3c', c2: '#565f22', gloss: .8 }); a.tube({ pts: [[156, 66], [197, 50]], r: .9, h: 1, c: '#b7c27a' });
+    for (const [x, y] of [[84, 58], [110, 116], [168, 110], [134, 82]]) dhania(a, x, y, .9);
+  }],
+  pulao: [264, 168, a => {
+    riceBed(a, i => ['#ffe58c', '#fbd45e', '#fff0b4'][i % 3], '#e9b93a');
+    for (let i = 0; i < 74; i++) { const q = i * 2.4, d = Math.sqrt((i + .5) / 74), x = 132 + Math.cos(q) * d * 106, y = 84 + Math.sin(q) * d * 60, k = i % 4, t = a.rnd() * 3;
+      if (k < 2) a.blob({ x, y, rx: 7.4, ry: 7, h: 9, c: '#74bd34', c2: '#4b921e', gloss: 1.2 });
+      else if (k === 2) a.blob({ x, y, rx: 8, ry: 7, rot: t, n: 5, h: 9, p: .3, c: '#ff8a26', c2: '#e8640c', gloss: 1 });
+      else a.tube({ pts: [[x - Math.cos(t) * 9, y - Math.sin(t) * 9], [x + Math.cos(t) * 9, y + Math.sin(t) * 9]], r: 4, h: 5, c: '#4f9a2c', c2: '#2f7016', gloss: .9 }); }
+    for (const [x, y, t] of [[92, 66, .4], [160, 74, 2], [120, 112, 3.6], [196, 104, 5]]) a.tube({ pts: [-1, -.5, 0, .5, 1].map(k => [x + Math.cos(t + k * 1.1) * 9, y + Math.sin(t + k * 1.1) * 9]), r: 4.2, h: 5, c: '#fbe3b0', c2: '#dba65a', gloss: .7, lift: 2 });
+  }],
+  biryani: [264, 168, a => {
+    riceBed(a, (i, x, y) => cloud(x * .035, y * .035) > .53 ? ['#ff9a1c', '#ffb53a', '#ee7c10'][i % 3] : ['#fff3d2', '#f8dfa6', '#fffaf0'][i % 3], '#d99a3c');
+    leg(a, 86, 78, 1.15, .9, '#c4602a', '#8a3010', { base: 16 }); leg(a, 178, 88, -1.05, .9, '#c4602a', '#8a3010', { base: 16 });
+    a.blob({ x: 134, y: 116, rx: 23, ry: 16, rot: .3, h: 15, wob: .16, c: '#c4602a', c2: '#8a3010', gloss: .8, bump: 7, bs: .16 });
+    for (let i = 0; i < 30; i++) { const q = a.rnd() * TAU, d = Math.sqrt(a.rnd()), x = 132 + Math.cos(q) * d * 100, y = 84 + Math.sin(q) * d * 58, t = a.rnd() * TAU; a.tube({ pts: [[x, y], [x + Math.cos(t) * 8, y + Math.sin(t) * 8], [x + Math.cos(t + 1) * 15, y + Math.sin(t + 1) * 15]], r: 2, h: 3, c: '#7c3c10', c2: '#4c1f06', gloss: 1 }); }
+    for (const t of [.3, 2.4, 4.5]) a.blob({ x: 134 + Math.cos(t) * 12, y: 54 + Math.sin(t) * 10, rx: 14, ry: 7.6, rot: t, h: 5, c: '#4fae35', c2: '#2a7d22', gloss: .8, wob: .12 });
+    dhania(a, 56, 120, 1, 1); dhania(a, 214, 118, 1, 4);
+  }],
+  salad: [196, 170, a => {
+    for (let i = 0; i < 13; i++) { const t = i / 13 * TAU, x = 98 + Math.cos(t) * 58, y = 86 + Math.sin(t) * 45; a.blob({ x, y, rx: 27, ry: 20, rot: t, h: 7, p: .3, base: 1, wob: .5, wf: 4, c: '#8fd044', c2: '#58a026', ns: .12, gloss: .7, bump: 7, bs: .26 }); }
+    for (const [x, y, r] of [[52, 52, 23], [84, 40, 22], [44, 90, 22], [70, 124, 23]]) { a.blob({ x, y, rx: r, ry: r * .92, h: 6, p: .16, c: '#3f8a2a', gloss: .9 }); a.blob({ x, y, rx: r * .87, ry: r * .8, h: 1, p: .16, c: '#e2f4b4', c2: '#c2e283', gloss: .9 }); for (let i = 0; i < 8; i++) { const q = i / 8 * TAU; a.blob({ x: x + Math.cos(q) * r * .42, y: y + Math.sin(q) * r * .39, rx: 3.6, ry: 1.6, rot: q, h: .8, c: '#f8fbdc', gloss: .7 }); } }
+    for (const [x, y, r] of [[136, 48, 24], [156, 88, 23], [122, 118, 24]]) { a.blob({ x, y, rx: r, ry: r * .92, h: 7, p: .16, c: '#d42416', gloss: 1.2 }); a.blob({ x, y, rx: r * .86, ry: r * .79, h: .6, p: .2, c: '#f4604a', gloss: 1.1 }); for (let i = 0; i < 5; i++) { const q = i / 5 * TAU + x; a.blob({ x: x + Math.cos(q) * r * .48, y: y + Math.sin(q) * r * .45, rx: r * .27, ry: r * .19, rot: q, h: -1.6, c: '#c8200f', c2: '#f0a03a', ns: .4, gloss: 1.4 }); } }
+    onionRings(a, [[98, 80, 21], [88, 88, 15]]);
+    for (let i = 0; i < 9; i++) { const x = 92 + a.rnd() * 60, y = 64 + a.rnd() * 60, t = a.rnd() * 3; a.tube({ pts: [[x, y], [x + Math.cos(t) * 21, y + Math.sin(t) * 21]], r: 2.5, h: 4, c: '#ff8a22', c2: '#e2600c', gloss: .8, lift: 1 }); }
+    lemon(a, 158, 132, -.6);
+  }],
   tandoori: [240, 224, a => {
     const o = { rx: 88, ry: 83, h: 8, c: '#eecb92', c2: '#d9a35c', edge: '#bd7a35', gloss: .22, blisters: 40, burn: .75 };
     bread(a, 134, 121, { ...o, blisters: 14 }); bread(a, 104, 101, { ...o, base: 8 });
@@ -713,16 +918,6 @@ const RECIPES = {
     dhania(a, 86, 70, 1.1, 1); dhania(a, 136, 88, 1, 4);
     a.blob({ x: 166, y: 124, rx: 17, ry: 10, rot: -.8, h: 12, c: '#f4e04a', c2: '#d9b91c', gloss: 1.2 }); a.blob({ x: 163, y: 121, rx: 13, ry: 6.5, rot: -.8, h: 1, c: '#fdf6b4', gloss: 1 });
   }],
-  soyachaap: [196, 170, a => {
-    gravy(a, { c: '#c8371a', c2: '#97200c', ns: .05, bump: 4, bs: .06, gloss: 1 }); oilDrops(a, 18, '#ee6a18');
-    for (const [x, y, t] of [[56, 54, .5], [130, 48, -.35], [98, 92, .15], [48, 118, -.5], [146, 118, .6]]) {
-      const cs = Math.cos(t), sn = Math.sin(t);
-      a.tube({ pts: [[x - cs * 21, y - sn * 21], [x + cs * 21, y + sn * 21]], r: 17, h: 19, base: 4, c: '#e59a52', c2: '#c26a24', ns: .1, gloss: .8, bump: 4, bs: .2,
-        tint(q, X, Y) { const u = (X - x) * cs + (Y - y) * sn, k = .75 * smooth(.35, .95, Math.sin(u * .62 + noise(X * .1, Y * .1) * 3)); q[0] = mix(q[0], 128, k); q[1] = mix(q[1], 44, k); q[2] = mix(q[2], 14, k); } });
-      for (let k = -2; k <= 2; k++) a.tube({ pts: [-1, -.5, 0, .5, 1].map(s => { const u = k * 10 + s * 4, v = s * 15; return [x + u * cs - v * sn, y + u * sn + v * cs]; }), r: 1.6, h: -2.2, c: '#8a3410', gloss: .3, alpha: .8 });
-    }
-    cream(a, [[70, 80], [86, 68], [108, 70], [124, 82], [118, 104]], 2.6); dhania(a, 94, 66, 1.2, 1); dhania(a, 92, 126, 1.1, 4);
-  }],
   yellowdal: [196, 170, a => {
     gravy(a, { c: '#f6c431', c2: '#e5a216', ns: .05, bump: 4, bs: .07, gloss: 1 });
     scatter(a, 150, 8, (x, y) => a.blob({ x, y, rx: 4.6, ry: 3.4, rot: a.rnd() * 3, h: 5, sink: 1.6 + a.rnd() * 2.4, c: '#fbd75c', c2: '#e8a81e', gloss: .8 }), .84);
@@ -730,11 +925,6 @@ const RECIPES = {
     scatter(a, 42, 5, (x, y) => a.blob({ x, y, rx: 3.2, ry: 1.1, rot: a.rnd() * 3, h: 1.6, c: '#5b3413', gloss: .4 }), .5);
     for (const [x, y] of [[74, 70], [116, 66], [92, 100], [124, 96], [70, 94]]) a.blob({ x, y, rx: 6, ry: 4, rot: x, h: 3, c: '#f7e3b0', c2: '#c98a30', gloss: .8 });
     dhania(a, 98, 80, 1.5, 2); dhania(a, 130, 80, 1, 5); dhania(a, 66, 112, 1, .4);
-  }],
-  blackeyed: [196, 170, a => {
-    gravy(a, { c: '#b0642a', c2: '#864215', ns: .06, bump: 5, bs: .1, gloss: .9 });
-    scatter(a, 92, 12.2, (x, y) => { const t = a.rnd() * TAU, s = Math.sin(t), k = Math.cos(t); a.blob({ x, y, rx: 10, ry: 7, rot: t, h: 12, sink: 2.5 + a.rnd() * 2, c: '#f3dcae', c2: '#dcb67c', ns: .12, gloss: .9 }); a.blob({ x: x - s * 3.2, y: y + k * 3.2, rx: 4, ry: 2.4, rot: t, h: .6, c: '#1f1312', gloss: .9 }); a.blob({ x: x - s * 3.4, y: y + k * 3.4, rx: 1.4, ry: .8, rot: t, h: .6, c: '#fff3d6', gloss: .4 }); }, .8);
-    oilDrops(a, 12, '#c8581a'); dhania(a, 76, 76, 1.4, 1); dhania(a, 124, 100, 1.2, 4); sticks(a, 6, 19, 1.5, '#f6e09a');
   }],
   samosa: [196, 170, a => {
     for (const [x, y, r, t, b] of [[132, 62, 58, 2.75, 0], [70, 96, 63, .22, 6]]) {
@@ -860,14 +1050,6 @@ const RECIPES = {
     }
     for (let i = 0; i < 26; i++) a.blob({ x: 40 + a.rnd() * 116, y: 42 + a.rnd() * 90, rx: 3.2, ry: 1.6, rot: a.rnd() * 3, h: 2, c: i % 2 ? '#7fa336' : '#b7c96a', gloss: .3 });
   }],
-  pinni: [196, 170, a => {
-    for (const [x, y, r, b] of [[60, 60, 37, 0], [134, 62, 36, 0], [98, 112, 39, 6]]) {
-      a.blob({ x, y, rx: r, ry: r * .97, h: r * .95, p: .5, c: '#d09a50', c2: '#a86c2a', ns: .12, gloss: .4, base: b, bump: 6, bs: .42, wob: .04 });
-      for (let i = 0; i < 26; i++) { const q = a.rnd() * TAU, d = Math.sqrt(a.rnd()) * r * .8; a.blob({ x: x + Math.cos(q) * d, y: y + Math.sin(q) * d, rx: 1.4 + a.rnd() * 2.2, ry: 1.5, rot: q, h: 1.6, c: ['#f2d79a', '#7c4715', '#e6bd74'][i % 3], gloss: .3 }); }
-      a.blob({ x: x - 3, y: y - 4, rx: 13, ry: 7.6, rot: .6 + r, h: 6, c: '#a5571f', c2: '#7c3a10', ns: .3, gloss: .7 });
-      a.blob({ x: x + 11, y: y + 9, rx: 6, ry: 2.8, rot: 2, h: 3, c: '#8fae3c', gloss: .5 });
-    }
-  }],
   butter: [120, 100, a => {
     a.blob({ x: 60, y: 54, rx: 50, ry: 36, h: 3, p: .35, c: '#f8cf4a', c2: '#f3bd2c', gloss: 1.6, wob: .24, wf: 1.5, alpha: .8, base: 0 });
     a.blob({ x: 58, y: 47, rx: 27, ry: 21, rot: -.25, n: 3.4, h: 15, p: .32, c: '#fff3b4', c2: '#fbdf83', ns: .06, gloss: 1.1, bump: 2, wob: .05 });
@@ -886,11 +1068,6 @@ const RECIPES = {
     for (const [x, y] of [[50, 46], [72, 52], [58, 70], [76, 72]]) a.blob({ x, y, rx: 9, ry: 8, rot: x, n: 4, h: 7, p: .3, c: '#ff9a12', c2: '#ffb93a', gloss: 1.2 });
     for (let i = 0; i < 12; i++) a.blob({ x: 30 + a.rnd() * 60, y: 32 + a.rnd() * 56, rx: 3.6, ry: 1.8, rot: a.rnd() * 3, h: 2, c: '#86a93a', gloss: .4 });
   }],
-  roseTop: [120, 120, a => {
-    a.blob({ x: 60, y: 60, rx: 57, h: 6, p: .2, c: '#ff9dc2', c2: '#ff7bac', ns: .05, gloss: .9, bump: 3, base: 0 });
-    for (let i = 0; i < 50; i++) { const q = a.rnd() * TAU, d = 42 + a.rnd() * 12; a.blob({ x: 60 + Math.cos(q) * d, y: 60 + Math.sin(q) * d, rx: 2 + a.rnd() * 3, h: 2.6, c: '#ffd0e2', gloss: 1 }); }
-    for (const [x, y, t] of [[48, 52, .3], [72, 50, 2], [60, 74, 4], [82, 70, 1]]) a.blob({ x, y, rx: 13, ry: 9, rot: t, h: 5, c: '#e0246c', c2: '#f45a94', ns: .1, gloss: .7, wob: .14 });
-  }],
   chaasTop: [120, 120, a => {
     a.blob({ x: 60, y: 60, rx: 57, h: 6, p: .2, c: '#fbfbea', c2: '#e9efd2', ns: .06, gloss: .7, bump: 3, base: 0 });
     for (let i = 0; i < 60; i++) { const q = a.rnd() * TAU, d = 40 + a.rnd() * 14; a.blob({ x: 60 + Math.cos(q) * d, y: 60 + Math.sin(q) * d, rx: 2 + a.rnd() * 3.5, h: 3, c: '#fffef5', gloss: 1 }); }
@@ -908,7 +1085,7 @@ const RECIPES = {
    above are squashed into an oval so you seem to look down into them. */
 function drinkArt(kind) {
   const S = SHARP, c = newCanvas(168 * S, 224 * S), g = c.getContext('2d'); g.scale(S, S);
-  const K = { lassi: { r: 58, b: 43, by: 172 }, chaas: { r: 54, b: 42, by: 176 }, mango: { r: 54, b: 42, by: 176 }, rose: { r: 54, b: 42, by: 176 }, chai: { r: 58, b: 38, by: 156 } }[kind];
+  const K = { lassi: { r: 58, b: 43, by: 172 }, chaas: { r: 54, b: 42, by: 176 }, mango: { r: 54, b: 42, by: 176 }, chai: { r: 58, b: 38, by: 156 } }[kind];
   const cx = 82, ty = 58, sq = .62, by = K.by;
   const oval = (x, y, r) => { g.beginPath(); g.ellipse(x, y, r, r * sq, 0, 0, TAU); };
   const fade = (x0, x1, stops) => { const f = g.createLinearGradient(x0, 0, x1, 0); stops.forEach(([p, k]) => f.addColorStop(p, k)); return f; };
@@ -919,7 +1096,6 @@ function drinkArt(kind) {
   g.fillStyle = kind === 'lassi' ? fade(L, Rr, [[0, '#7a4c10'], [.1, '#c08a2c'], [.24, '#fff0b8'], [.34, '#dba63c'], [.56, '#a87420'], [.74, '#70430c'], [.88, '#d39c3a'], [1, '#6b400c']])
     : kind === 'chaas' ? fade(L, Rr, [[0, '#b9c9b4'], [.12, '#f2f3dc'], [.3, '#fffff2'], [.6, '#eef0d6'], [.85, '#ccd3b4'], [1, '#93a68e']])
     : kind === 'mango' ? fade(L, Rr, [[0, '#d98a14'], [.12, '#ffc540'], [.3, '#ffe08a'], [.6, '#ffb422'], [.85, '#e8900e'], [1, '#b8690a']])
-    : kind === 'rose' ? fade(L, Rr, [[0, '#d95a8c'], [.12, '#ff9fc4'], [.3, '#ffd6e6'], [.6, '#ff8fba'], [.85, '#ec6a9c'], [1, '#b8447a']])
     : fade(L, Rr, [[0, '#8a3c17'], [.2, '#d67c43'], [.32, '#e8975c'], [.6, '#b85a28'], [.85, '#83360f'], [1, '#a04d20']]);
   g.fill();
   g.save(); wall(); g.clip();
@@ -956,7 +1132,7 @@ function steelArt(w, h, S, corner, wells, ring) {
     const x = i / S, y = j / S, d = box(x, y, [1, 1, w - 2, h - 2, corner]), k = j * W + i; D[k] = d;
     if (d > 0) continue;
     let z = 9 * Math.exp(-Math.pow((d + 6) / 4.2, 2)) + 3 * smooth(-13, -20, d);
-    for (const q of wells) { const e = box(x, y, q); z += -15 * smooth(1, -13, e) + 2.6 * Math.exp(-Math.pow((e - 2) / 2.6, 2)); }
+    for (const q of wells) { if (x < q[0] - 14 || x > q[0] + q[2] + 14 || y < q[1] - 14 || y > q[1] + q[3] + 14) continue; const e = box(x, y, q); z += -15 * smooth(1, -13, e) + 2.6 * Math.exp(-Math.pow((e - 2) / 2.6, 2)); }
     if (ring) { const e = Math.hypot(x - ring[0], y - ring[1]) - ring[2]; z += -5 * smooth(1, -7, e) + 2.4 * Math.exp(-Math.pow((e - 2) / 2.6, 2)); }
     H[k] = z;
   }
@@ -978,12 +1154,16 @@ function steelArt(w, h, S, corner, wells, ring) {
 const artStore = {};
 function foodArt(id) {
   if (artStore[id]) return artStore[id];
-  const drink = { mangolassi: 'mango', sweetlassi: 'lassi', chai: 'chai', chaas: 'chaas', rosemilk: 'rose' }[id];
+  const drink = { mangolassi: 'mango', sweetlassi: 'lassi', chai: 'chai', chaas: 'chaas' }[id];
   if (drink) return artStore[id] = drinkArt(drink);
   if (/\d$/.test(id) && !id.startsWith('chili')) { // like 'saag2': saag at spice level 2
-    const level = +id.slice(-1), c = newCanvas(196 * SHARP, 170 * SHARP), g = c.getContext('2d');
-    g.drawImage(foodArt(id.slice(0, -1)), 0, 0);
-    if (level) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(214,22,0,${[0, .07, .17, .27][level]})`; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over'; const z = /samosa|paneer/.test(id) ? .8 : 1; g.drawImage(foodArt('chili' + level), c.width * (1 - z) / 2, c.height * (1 - z) / 2, c.width * z, c.height * z); }
+    const level = +id.slice(-1), plain = foodArt(id.slice(0, -1)), c = newCanvas(plain.width, plain.height), g = c.getContext('2d');
+    g.drawImage(plain, 0, 0);
+    if (level) {
+      g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(214,22,0,${[0, .07, .17, .27][level]})`; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over';
+      const onPlate = MENU[0].items.some(i => id.startsWith(i.id)), top = foodArt('chili' + level), h = c.height * (onPlate ? .78 : .96), w = h * top.width / top.height; // starters sit in a smaller heap
+      g.drawImage(top, (c.width - w) / 2, (c.height - h) / 2, w, h);
+    }
     return artStore[id] = c;
   }
   const [w, h, paint] = RECIPES[id];
@@ -1108,7 +1288,7 @@ function dholDrum(x, y, s, r = 0) {
     <ellipse cx="-44" rx="11" ry="27" fill="#ffd21f" ${LINE}/><ellipse cx="-45" rx="7.500" ry="21" fill="#fff8e6" stroke="${INK}" stroke-width="2"/><ellipse cx="-45" rx="3.500" ry="9" fill="#6b3a1a"/><path d="M44-26q11 26 0 52" fill="none" stroke="#ffd21f" stroke-width="7"/><path d="M47-26q11 26 0 52" fill="none" ${LINE}/>
     ${[-20, 20].map((k, i) => `<g transform="translate(${k} 32)"><path d="M0 0v7M-5 8h10l3 16h-16z" fill="${i ? '#a6d72b' : '#ff2f92'}" ${LINE}/></g>`).join('')}</g>`;
 }
-/* ---- the decorations (the sunglasses are worn by the flame) ---- */
+/* ---- the decorations ---- */
 const DECOR = {
   umbrella: [220, 250, () => { // mirror-work umbrella hung with marigolds
     const cols = ['#ff7a1a', '#0aa6a0', '#ffd21f', '#6d2bb0', '#a6d72b', '#1747b8'], X = i => 110 - Math.cos(i / 6 * Math.PI) * 98; let s = `<path d="M110 90v128q0 18-15 18t-15-14" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M110 90v128q0 18-15 18t-15-14" fill="none" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/>`;
@@ -1121,7 +1301,6 @@ const DECOR = {
     let frill = '', weave = ''; for (let i = 0; i < 22; i++) frill += `<circle cx="${75 + Math.cos(i / 22 * TAU) * 60}" cy="${72 + Math.sin(i / 22 * TAU) * 60}" r="11" fill="${i % 2 ? '#ff7a1a' : '#a6d72b'}" stroke="${INK}" stroke-width="2.500"/>`;
     for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.abs(x) + Math.abs(y) < 5) { const d = Math.abs(x) + Math.abs(y); weave += `<rect x="${x * 10 - 5}" y="${y * 10 - 5}" width="10" height="10" fill="${['#ff2f92', '#ffd21f', '#1747b8', '#fff8e6', '#ff7a1a'][d]}" stroke="#2a103644"/>`; }
     return `<path d="M75 120v82" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M75 120v82" stroke="#ffd21f" stroke-width="8.500" stroke-linecap="round" stroke-dasharray="9 5"/>${frill}<circle cx="75" cy="72" r="59" fill="#0aa6a0" ${LINE}/><g transform="translate(75 72)">${weave}</g>${[0, 1, 2, 3].map(i => mirror(75 + Math.cos(i * TAU / 4 + .785) * 46, 72 + Math.sin(i * TAU / 4 + .785) * 46, 6)).join('')}`; }],
-  shades: [190, 90, () => `<path d="M14 40Q4 20 18 10M176 40Q186 20 172 10" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M14 40Q4 20 18 10M176 40Q186 20 172 10" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/><path d="M82 42q13-12 26 0" fill="none" stroke="${INK}" stroke-width="12"/><path d="M82 42q13-12 26 0" fill="none" stroke="#ff7a1a" stroke-width="6"/>${[50, 140].map(x => `<circle cx="${x}" cy="48" r="38" fill="#ff7a1a" ${LINE}/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${x + Math.cos(i / 14 * TAU) * 33}" cy="${48 + Math.sin(i / 14 * TAU) * 33}" r="2.600" fill="${i % 2 ? '#ffd21f' : '#fff8e6'}"/>`).join('')}<circle cx="${x}" cy="48" r="27" fill="#6d2bb0" ${LINE}/><path d="M${x - 26} 50a26 26 0 0 0 52 0q-26 12-52 0z" fill="#ff2f92"/><path d="M${x - 15} 42q3-11 14-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join('')}`],
 };
 /* a painted highway truck */
 const TRUCK = (() => {
@@ -1269,7 +1448,6 @@ const sound = {
   paper() { hiss(0, .3, 1900, .1, .5, 3600); hiss(.05, .12, 5200, .05, .7); hiss(.27, .06, 1300, .13, .8); }, // a note sliding on wood
   coin(w = 0) { [[3150, .3, .07], [4870, .2, .05], [6900, .12, .03]].forEach(([f, l, v]) => ping(w, f, l, v)); hiss(w, .03, 900, .15, 1); },
   drawer() { hiss(0, .32, 420, .3, .8, 760); ping(.3, 120, .1, .25, 'sine', 70); ping(.02, 2093, .7, .06); ping(.02, 4190, .4, .03); },
-  fire() { hiss(0, .9, 300, .45, .6, 1500, 'lowpass'); for (let i = 0; i < 14; i++) hiss(.1 + Math.random() * .8, .03, 1800 + Math.random() * 3000, .28, 3); ping(0, 90, .5, .3, 'sawtooth', 260); },
   tick() { hiss(0, .03, 2200, .2, 2); ping(0, 420, .05, .06); },
   stamp() { ping(0, 130, .25, .7, 'sine', 45); hiss(0, .08, 700, .5, .7); this.clink(.25); },
 };
@@ -1312,20 +1490,20 @@ function drumRoom(a) { // the drums go through a small echo and a limiter
   a.hits = {}; for (const side of ['bass', 'high']) a.hits[side] = [1, 1.035].map(tune => { const h = drumHit(side, a.sampleRate, tune), b = a.createBuffer(1, h.length, a.sampleRate); b.copyToChannel(h, 0); return b; });
   return a.drums = g;
 }
-// Plays a beat, and swings his arms so each stick lands with its sound.
+// He swings his arms in time. This part never makes a sound.
 let drumTimers = [];
-async function playDhol(beat, loud = 1) {
-  drumTimers.forEach(clearTimeout); drumTimers = [];
-  const a = audio();
-  if (a) {
-    if (a.state !== 'running') await Promise.race([a.resume().catch(() => {}), new Promise(ok => setTimeout(ok, 250))]);
-    const into = drumRoom(a), t0 = a.currentTime + .07;
-    beat.forEach(([t, c, v], i) => [['bass', 'bB', .95], ['high', 'hB', .62]].forEach(([side, keys, mix]) => {
-      if (!keys.includes(c)) return;
-      const s = a.createBufferSource(), g = a.createGain(); s.buffer = a.hits[side][i % 2]; g.gain.value = v * mix * loud; s.connect(g).connect(into); s.start(t0 + t);
-    }));
-  }
-  if (!calm.matches) drumTimers = beat.map(([t, c]) => setTimeout(() => { if (c !== 'h') strike('bass'); if (c !== 'b') strike('high'); }, t * 1000));
+function swing(beat) {
+  drumTimers.forEach(clearTimeout);
+  drumTimers = calm.matches ? [] : beat.map(([t, c]) => setTimeout(() => { if (c !== 'h') strike('bass'); if (c !== 'b') strike('high'); }, t * 1000));
+}
+/* The dhol SOUND. Only the opening calls this, nothing else on the page does.
+   `gone` = seconds of the beat already over, so a late tap joins in on time. */
+function playDhol(a, gone) {
+  const into = drumRoom(a), t0 = a.currentTime + .03 - gone;
+  BEAT.forEach(([t, c, v], i) => { if (t > gone) [['bass', 'bB', .95], ['high', 'hB', .62]].forEach(([side, keys, mix]) => {
+    if (!keys.includes(c)) return;
+    const s = a.createBufferSource(), g = a.createGain(); s.buffer = a.hits[side][i % 2]; g.gain.value = v * mix; s.connect(g).connect(into); s.start(t0 + t);
+  }); });
 }
 function strike(side) {
   document.querySelectorAll('.dholi .arm-' + side).forEach(arm => { arm.getAnimations().forEach(x => x.cancel()); move(arm, [{ transform: 'rotate(-7deg)' }, { transform: `rotate(${side === 'bass' ? 13 : 9}deg)`, offset: .38, easing: 'ease-out' }, { transform: 'none' }], 185, { easing: 'ease-in' }); });
@@ -1340,6 +1518,9 @@ function strike(side) {
    The total is always added up fresh from the lines not crossed out,
    so it changes right away and can never drift from what the pad shows.
 
+   The thali has 10 spots. Most kinds of food have one, but appetizers and
+   curries have two: 'appetizer1' and 'appetizer2', 'curry1' and 'curry2'.
+
    Money is counted in whole CENTS (450 means $4.50). Computers are a bit
    clumsy with decimals like 3.50, but never with whole numbers.
    ------------------------------------------------------------------ */
@@ -1347,51 +1528,68 @@ let lines = [], here = 0, paid = null, lineNo = 0;
 const cents = dollars => Math.round(dollars * 100);
 const money = c => '$' + (c / 100).toFixed(2);
 const total = () => lines.filter(l => !l.gone).reduce((sum, l) => sum + l.price, 0);
-const dishOn = step => lines.find(l => !l.gone && !l.butter && l.step === step);
-const butterOn = step => lines.find(l => !l.gone && l.butter && l.step === step);
+const spotsOf = s => s.spots === 2 ? [s.step + 1, s.step + 2] : [s.step];
+const stepOf = spot => MENU.find(s => spotsOf(s).includes(spot));
+const dishOn = spot => lines.find(l => !l.gone && !l.butter && l.spot === spot);
+const butterOn = spot => lines.find(l => !l.gone && l.butter && l.spot === spot);
+const dishesIn = s => spotsOf(s).map(dishOn).filter(Boolean);
 const findItem = id => { for (const s of MENU) for (const i of s.items) if (i.id === id) return [s, i]; };
 
-/* The spice buttons. Every step remembers its own spice level, and a step you
-   have not set yet starts at the last level you chose. */
-let spice = {}, lastSpice = 0;
-const spiceOf = step => spice[step] ?? lastSpice;
+/* The spice buttons. Every dish keeps its own spice level, and a new dish
+   starts at the last level you chose. `chosen` is the spot you touched last:
+   tap a dish on the thali to choose it, then change its spice or add butter. */
+let lastSpice = 0, chosen = null;
 const isSpicy = l => !l.butter && !!findItem(l.id)[1].spicy;
-// Which step do the spice buttons work on right now? null means nothing to spice.
-function spiceStep() {
-  const s = MENU[here], on = dishOn(s.step);
-  if (on ? isSpicy(on) : s.items.some(i => i.spicy)) return s.step;
-  const last = lines.filter(l => !l.gone && isSpicy(l)).pop();
-  return last ? last.step : null;
+// From some dishes, prefer the chosen one, or else the newest one.
+const favorite = list => list.find(l => l.spot === chosen) || list[list.length - 1];
+// Which dish do the spice buttons change? With none yet, they set the next dish.
+function spiceDish() {
+  const s = MENU[here], mine = dishesIn(s).filter(isSpicy).sort((a, b) => a.n - b.n);
+  if (mine.length) return favorite(mine);
+  if (!dishesIn(s).length && s.items.some(i => i.spicy)) return 'next';
+  return favorite(lines.filter(l => !l.gone && isSpicy(l))) || null;
 }
 function setSpice(level) {
-  const step = spiceStep(); if (!step || paid) return;
-  const before = spiceOf(step), dish = dishOn(step); if (before === level) return;
-  spice[step] = lastSpice = level;
-  sound.tick();
-  if (dish) dish.spice = level; // same dish, same price: the bill line is just rewritten
+  const dish = spiceDish(); if (!dish || paid) return;
+  const now = dish === 'next' ? lastSpice : dish.spice; if (now === level) return;
+  lastSpice = level; sound.tick();
+  if (dish !== 'next') { dish.spice = level; chosen = dish.spot; } // same dish, same price: the bill line is just rewritten
   refresh(null, dish);
   react(level === 3 ? 'wow' : 'happy', ['Nice and gentle.', 'A little kick!', 'Now we are cooking!', 'Wow, brave choice!'][level]);
-  if (level === 3) { beat(); if (dish) fireBurst(step); }
-  say(dish ? `${dish.name} is now ${SPICE_LEVELS[level]}. No extra charge.` : `Spice set to ${SPICE_LEVELS[level]} for your next dish.`);
+  if (level === 3) beat();
+  say(dish !== 'next' ? `${dish.name} is now ${SPICE_LEVELS[level]}. No extra charge.` : `Spice set to ${SPICE_LEVELS[level]} for your next dish.`);
 }
 // The name as written on the bill, like "Butter chicken (Hot)".
 const lineText = l => l.spice === undefined ? l.name : `${l.name} (${SPICE_LEVELS[l.spice]})`;
 
-function addDish(id) {
+// `wanted` = the spot it was dropped on, if any. `replace` = the spot picked in the question.
+function addDish(id, wanted, replace) {
   if (paid) return;
-  const [s, item] = findItem(id), old = dishOn(s.step);
-  if (old && old.id === id) { say(`${item.name} is already on your platter.`); sound.clink(); return; }
-  if (old) crossOut(s.step); // one dish per section: the new one replaces the old one
-  const line = { n: ++lineNo, step: s.step, id, name: item.name, price: cents(item.price) };
-  if (item.spicy) { line.spice = spice[s.step] = spiceOf(s.step); }
-  lines.push(line);
+  const [s, item] = findItem(id), spots = spotsOf(s);
+  if (dishesIn(s).some(l => l.id === id)) { say(`${item.name} is already on your thali.`); react('', 'Already on your thali!'); sound.clink(); return; }
+  const free = spots.filter(k => !dishOn(k));
+  if (!free.length && spots.length > 1 && !replace) { askReplace(s, item); return; }
+  const spot = replace || (free.includes(wanted) ? wanted : free[0]) || spots[0];
+  if (dishOn(spot)) crossOut(spot); // the new dish takes this place
+  const line = { n: ++lineNo, spot, id, name: item.name, price: cents(item.price) };
+  if (item.spicy) line.spice = lastSpice;
+  lines.push(line); chosen = spot;
   say(`${lineText(line)} added, ${money(line.price)}. Total ${money(total())}.`);
-  refresh(line); tidyBill(); serve(s.step, item);
+  refresh(line); tidyBill(); serve(spot, item);
   react('happy', ['Great pick!', 'Fresh and hot!', 'My favorite!', 'Coming right up!', 'So good!'][line.n % 5]);
   beat();
-  if (line.spice === 3) setTimeout(() => { if (!line.gone && line.spice === 3) fireBurst(s.step); }, calm.matches ? 0 : 1300);
 }
-function crossOut(step) { lines.forEach(l => { if (l.step === step) l.gone = true; }); }
+function crossOut(spot) { lines.forEach(l => { if (l.spot === spot) l.gone = true; }); }
+// Both spots are full: ask which dish should make room.
+function askReplace(s, item) {
+  const box = $('#swap'); $('#swapDemo').innerHTML = DEMO; $('#swapTitle').textContent = `Both ${s.one.toLowerCase()} spots are full`;
+  $('#swapText').innerHTML = 'Which one should <strong></strong> replace?'; $('#swapText strong').textContent = item.name; $('#swapWays').innerHTML = '';
+  dishesIn(s).forEach(l => {
+    const b = make('button', 'way', '<span class="pic"></span><span><b></b><span></span></span>'); b.type = 'button'; b.querySelector('b').textContent = l.name; b.lastChild.lastChild.textContent = money(l.price);
+    b.setAttribute('aria-label', `Replace ${l.name}`); b.querySelector('.pic').append(copyOf(foodArt(l.id))); b.onclick = () => { box.close(); addDish(item.id, null, l.spot); }; $('#swapWays').append(b);
+  });
+  sound.clink(); box.showModal();
+}
 // Crossed-out lines stay for 2 seconds, then fade and the gap closes.
 const CROSSED_FOR = 2000;
 function tidyBill() {
@@ -1409,26 +1607,25 @@ function tidyBill() {
 function removeLine(n) {
   if (paid) return;
   const line = lines.find(l => l.n === n); if (!line || line.gone) return;
-  if (line.butter) line.gone = true; else crossOut(line.step); // butter leaves with its dish
+  if (line.butter) line.gone = true; else crossOut(line.spot); // butter leaves with its dish
   sound.cross(); say(`${line.name} removed. Total ${money(total())}.`); refresh(); tidyBill(); react('', 'No problem!');
 }
-// Butter goes on the dish of this step, or else on the last dish that can take it.
-function butterSpot() {
-  const ok = l => !l.gone && !l.butter && MENU.find(s => s.step === l.step).butter && !butterOn(l.step);
-  const now = dishOn(MENU[here].step);
-  return now && ok(now) ? now : lines.filter(ok).pop();
+// Butter goes on a dish of this step, or else on the chosen or newest dish that can take it.
+function butterDish() {
+  const ok = l => !l.gone && !l.butter && stepOf(l.spot).butter && !butterOn(l.spot);
+  return favorite(dishesIn(MENU[here]).filter(ok)) || favorite(lines.filter(ok));
 }
 function addButter() {
-  const dish = butterSpot(); if (!dish || paid) { say('Add a bread, main or lentil dish first, then butter can go on top.'); return; }
-  const line = { n: ++lineNo, step: dish.step, butter: true, name: `Butter on ${dish.name.toLowerCase()}`, price: cents(BUTTER_PRICE) };
+  const dish = butterDish(); if (!dish || paid) { say('Add a curry, dal or bread first, then butter can go on top.'); return; }
+  const line = { n: ++lineNo, spot: dish.spot, butter: true, name: `Butter on ${dish.name.toLowerCase()}`, price: cents(BUTTER_PRICE) };
   lines.push(line); sound.butter();
   say(`Butter added on ${dish.name}, ${money(line.price)}. Total ${money(total())}.`);
   refresh(line); react('happy', 'Butter makes it better!');
-  const pat = $(`.slot[data-step=${dish.step}] .butter`);
+  const pat = $(`.slot[data-spot=${dish.spot}] .butter`);
   move(pat, [{ transform: 'translateY(-190%) scale(.8)', opacity: 0 }, { transform: 'translateY(0) scale(.8)', opacity: 1, offset: .22, easing: 'ease-out' }, { transform: 'scale(.95,.7)', offset: .29 }, { transform: 'scale(.82)', offset: .36 }, { transform: 'scale(1.06)' }], 2200);
 }
 function goTo(i) {
-  here = clamp(i, 0, MENU.length - 1); buildCards(); refresh();
+  here = clamp(i, 0, MENU.length - 1); const mine = dishesIn(MENU[here]); if (mine.length) chosen = favorite(mine).spot; buildCards(); refresh();
   $('#stepTitle').focus({ preventScroll: true });
 }
 
@@ -1452,17 +1649,22 @@ function move(el, frames, ms, more = {}) {
   return el.animate(frames, { duration: ms, easing: 'ease-in-out', ...more }).finished.catch(() => {});
 }
 
-// Where each section sits on the tray, in a 680 x 470 drawing: x, y, width, height
-const SLOTS = { main: [30, 30, 196, 170], lentils: [242, 30, 196, 170], side: [454, 30, 196, 170], bread: [30, 216, 240, 224], sweet: [286, 216, 184, 224], drink: [484, 206, 164, 226] };
+// Where each section sits on the thali, in a 760 x 540 drawing: x, y, width, height
+const WIDE = 760, TALL = 540, SPOTS = {
+  appetizer1: [28, 28, 164, 142], appetizer2: [206, 28, 164, 142], sweet: [384, 28, 164, 142], side: [562, 28, 170, 142],
+  curry1: [28, 184, 164, 142], curry2: [206, 184, 164, 142], dal: [384, 184, 164, 142],
+  bread: [28, 340, 236, 172], rice: [278, 340, 270, 172], drink: [562, 226, 170, 234],
+};
+const place100 = (el, x, y, w, h) => { el.style.cssText = `left:${x / WIDE * 100}%;top:${y / TALL * 100}%;width:${w / WIDE * 100}%;height:${h / TALL * 100}%`; };
 function buildTray() {
-  const tray = $('#tray'), wells = ['main', 'lentils', 'side', 'bread', 'sweet'].map(k => [...SLOTS[k], 32]);
-  const steel = steelArt(680, 470, 2, 46, wells, [566, 340, 74]), c = tray.querySelector('canvas');
+  const tray = $('#tray'), wells = Object.keys(SPOTS).filter(k => k !== 'drink').map(k => [...SPOTS[k], 28]);
+  const steel = steelArt(WIDE, TALL, 2, 46, wells, [647, 368, 78]), c = tray.querySelector('canvas');
   c.width = steel.width; c.height = steel.height; c.getContext('2d').drawImage(steel, 0, 0);
-  MENU.forEach(s => {
-    const [x, y, w, h] = SLOTS[s.step], el = make('div', 'slot', `<span class="label">${s.title}</span>`);
-    el.dataset.step = s.step; el.style.cssText = `left:${x / 6.8}%;top:${y / 4.7}%;width:${w / 6.8}%;height:${h / 4.7}%`;
+  MENU.forEach((s, i) => spotsOf(s).forEach(k => {
+    const el = make('div', 'slot', `<span class="label">${s.one}</span>`); el.dataset.spot = k; place100(el, ...SPOTS[k]);
+    el.onclick = e => { if (!paid && !dishOn(k) && !e.target.closest('button')) goTo(i); }; // tap an empty section to open its menu
     tray.append(el);
-  });
+  }));
 }
 function buildSteps() {
   MENU.forEach((s, i) => {
@@ -1470,23 +1672,37 @@ function buildSteps() {
     b.type = 'button'; b.onclick = () => { if (!paid) goTo(i); }; li.append(b); $('#steps ol').append(li);
   });
 }
+// Appetizers and curries have two tabs. The page remembers the tab you left open.
+const tabOf = {};
+function openTab(s, meat, focus) { tabOf[s.step] = meat; buildCards(); refresh(); if (focus) $('#tabs [aria-selected=true]').focus(); }
 function buildCards() {
-  const s = MENU[here], box = $('#cards'); box.innerHTML = ''; box.className = '';
+  const s = MENU[here], box = $('#cards'), meat = !!tabOf[s.step], tabs = $('#tabs'); box.innerHTML = ''; box.className = '';
   $('#stepTitle').textContent = s.pick;
-  $('#where').textContent = `Step ${here + 1} of ${MENU.length}`; box.scrollLeft = box.scrollTop = 0;
-  s.items.forEach(item => {
+  $('#where').textContent = `Step ${here + 1} of ${MENU.length}` + (s.spots === 2 ? ', pick up to 2' : ''); box.scrollLeft = box.scrollTop = 0;
+  tabs.innerHTML = ''; tabs.hidden = !s.tabs;
+  if (s.tabs) { box.setAttribute('role', 'tabpanel'); box.setAttribute('aria-labelledby', meat ? 'tabMeat' : 'tabVeg'); } else { box.removeAttribute('role'); box.removeAttribute('aria-labelledby'); }
+  if (s.tabs) [['Veg', false, 'tabVeg'], ['Non-veg', true, 'tabMeat']].forEach(([name, m, id]) => {
+    const t = make('button', '', name); t.type = 'button'; t.id = id; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', 'cards'); t.setAttribute('aria-selected', m === meat); t.tabIndex = m === meat ? 0 : -1;
+    t.onclick = () => { if (m !== !!tabOf[s.step]) openTab(s, m, true); };
+    t.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); openTab(s, !m, true); } }; tabs.append(t);
+  });
+  const shown = s.tabs ? s.items.filter(i => !!i.nonveg === meat) : s.items;
+  shown.forEach(item => {
     const b = make('button', 'card', '<span class="pic"></span><span class="txt"><b></b><span class="about"></span></span><span class="price"></span>');
-    b.type = 'button'; b.dataset.id = item.id; b.querySelector('b').textContent = item.name;
+    b.type = 'button'; b.dataset.id = item.id; b.querySelector('b').textContent = item.name; if (item.nonveg && !s.tabs) b.querySelector('b').after(make('span', 'mark', 'Non-veg'));
     b.querySelector('.about').textContent = item.about; b.querySelector('.price').textContent = money(cents(item.price));
     // paint now if it is ready, or in a moment so the page never freezes
     const show = () => b.querySelector('.pic').append(...platePic(item.id)); artStore[item.id] ? show() : setTimeout(show, 0);
     b.onclick = () => addDish(item.id);
-    dragToDrop(b.querySelector('.pic'), () => copyOf(foodArt(item.id)), $('#tray'), () => addDish(item.id));
+    dragToDrop(b.querySelector('.pic'), () => copyOf(foodArt(item.id)), $('#tray'), q => addDish(item.id, spotAt(q)));
     box.append(b);
   });
-  // paint the next step's food while the person is choosing, so it is ready
-  const nxt = MENU[here + 1]; if (nxt) nxt.items.forEach((it, k) => setTimeout(() => foodArt(it.id), 500 + k * 160));
+  // paint the food of the other tab and the next step while the person is choosing, so it is ready
+  const nxt = MENU[here + 1], soon = [...s.items.filter(i => !shown.includes(i)), ...(nxt ? nxt.items : [])];
+  clearTimeout(paintTimer); const paintOne = () => { const it = soon.shift(); if (!it) return; if (!opening) foodArt(it.id); else soon.unshift(it); paintTimer = setTimeout(paintOne, 160); }; paintTimer = setTimeout(paintOne, 500);
 }
+let paintTimer = 0;
+function spotAt(q) { const el = [...document.querySelectorAll('.slot')].find(e => { const r = e.getBoundingClientRect(); return q.clientX > r.left && q.clientX < r.right && q.clientY > r.top && q.clientY < r.bottom; }); return el && el.dataset.spot; }
 function steam(level = 0) { // more spice, more steam
   const more = level > 1 ? wispAt => wispAt(10, -1) + wispAt(66, 1) + (level > 2 ? wispAt(38, 1) + wispAt(90, -1) : '') : () => '';
   const wisp = (x, k) => `<g>${[[13, .1], [8, .16], [3.5, .3]].map(([w, o]) => `<path d="M${x} 95C${x - 16 * k} 72 ${x + 17 * k} 56 ${x} 36S${x + 11 * k} 14 ${x + 2} 4" stroke-width="${w}" stroke-opacity="${o}"/>`).join('')}</g>`;
@@ -1495,40 +1711,45 @@ function steam(level = 0) { // more spice, more steam
 }
 
 function refresh(newLine, rewritten) {
-  // tray
+  // thali
+  const st = spiceDish(), d = st && st !== 'next' ? st : null, spot = butterDish();
   MENU.forEach((s, i) => {
-    const slot = $(`.slot[data-step=${s.step}]`), on = dishOn(s.step), key = on ? on.n + '/' + (on.spice ?? '') : '';
-    slot.classList.toggle('now', i === here && !paid); slot.classList.toggle('full', !!on);
-    if (slot.dataset.key !== key) {
-      slot.dataset.key = key; slot.querySelectorAll('.food, .off').forEach(e => e.remove());
-      if (on) {
-        const [, item] = findItem(on.id), f = make('div', 'food'), x = make('button', 'off', `<span>${cross}</span>`);
-        f.append(copyOf(foodArt(on.id + (on.spice || '')))); if (item.hot) f.append(steam(on.spice));
-        x.type = 'button'; x.setAttribute('aria-label', `Remove ${on.name} from the platter`);
-        x.onclick = () => { removeLine(on.n); $('#stepTitle').focus({ preventScroll: true }); };
-        slot.append(f, x); if (newLine) move(x, [{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], 1500);
+    const mine = dishesIn(s);
+    spotsOf(s).forEach(k => {
+      const slot = $(`.slot[data-spot=${k}]`), on = dishOn(k), key = on ? on.n + '/' + (on.spice ?? '') : '';
+      slot.classList.toggle('now', i === here && !paid); slot.classList.toggle('full', !!on); slot.classList.toggle('aim', !!on && on === d && !paid);
+      if (slot.dataset.key !== key) {
+        slot.dataset.key = key; slot.querySelectorAll('.food, .off, .choose').forEach(e => e.remove());
+        if (on) {
+          const [, item] = findItem(on.id), f = make('div', 'food'), x = make('button', 'off', `<span>${cross}</span>`), c = make('button', 'choose');
+          f.append(copyOf(foodArt(on.id + (on.spice || '')))); if (item.hot) f.append(steam(on.spice));
+          c.type = 'button'; c.setAttribute('aria-label', `Choose ${lineText(on)}`); c.onclick = () => { chosen = k; if (here !== i) { const f = document.activeElement === c; here = i; tabOf[s.step] = !!item.nonveg; buildCards(); refresh(); if (f) c.focus(); } else refresh(); };
+          x.type = 'button'; x.setAttribute('aria-label', `Remove ${on.name} from the thali`);
+          x.onclick = () => { removeLine(on.n); $('#stepTitle').focus({ preventScroll: true }); };
+          slot.append(f, c, x); if (newLine) move(x, [{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], 1500);
+        }
       }
-    }
-    const f = slot.querySelector('.food'), pat = slot.querySelector('.butter');
-    if (f && butterOn(s.step) && !pat) f.append(copyOf(foodArt('butter'), 'butter')); else if (pat && !butterOn(s.step)) pat.remove();
-    const x = slot.querySelector('.off'); if (x) x.hidden = !!paid;
+      const f = slot.querySelector('.food'), pat = slot.querySelector('.butter');
+      if (f && butterOn(k) && !pat) f.append(copyOf(foodArt('butter'), 'butter')); else if (pat && !butterOn(k)) pat.remove();
+      slot.querySelectorAll('.off, .choose').forEach(x => { x.hidden = !!paid; });
+    });
     // step buttons along the top
-    const b = $('#steps ol').children[i].firstChild, dot = b.querySelector('.dot');
+    const b = $('#steps ol').children[i].firstChild, dot = b.querySelector('.dot'), key = mine.map(l => l.id).join();
     if (i === here && !paid) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    b.setAttribute('aria-label', `Step ${i + 1}, ${s.title}: ${on ? on.name : 'empty'}`);
-    if (dot.dataset.key !== key) { dot.dataset.key = key; dot.innerHTML = on ? '' : i + 1; if (on) dot.append(copyOf(foodArt(on.id))); }
+    b.setAttribute('aria-label', `Step ${i + 1}, ${s.title}: ${mine.map(l => l.name).join(' and ') || 'empty'}`);
+    if (dot.dataset.key !== key) { dot.dataset.key = key; dot.innerHTML = key ? '' : i + 1; if (key) dot.append(copyOf(foodArt(mine[mine.length - 1].id))); }
   });
   // menu cards
-  document.querySelectorAll('.card').forEach(b => { const [s] = findItem(b.dataset.id), on = dishOn(s.step); b.setAttribute('aria-pressed', !!on && on.id === b.dataset.id); });
-  const last = here === MENU.length - 1, filled = dishOn(MENU[here].step);
+  document.querySelectorAll('.card').forEach(b => { b.setAttribute('aria-pressed', lines.some(l => !l.gone && l.id === b.dataset.id)); });
+  const last = here === MENU.length - 1, filled = dishesIn(MENU[here]).length;
   $('#back').disabled = here === 0; $('#next').textContent = last ? 'Get the bill' : (filled ? 'Next: ' : 'Skip to ') + MENU[here + 1].title.toLowerCase();
   $('#next').setAttribute('aria-disabled', last && !total());
   // butter button
-  const spot = butterSpot(); $('#controls').hidden = !!paid; $('#butterBtn').setAttribute('aria-disabled', !spot);
+  $('#controls').hidden = !!paid; $('#butterBtn').setAttribute('aria-disabled', !spot);
   $('#butterText').innerHTML = `Extra butter $${BUTTER_PRICE % 1 ? BUTTER_PRICE.toFixed(2) : BUTTER_PRICE}<small></small>`;
   $('#butterText small').textContent = spot ? 'on ' + spot.name.toLowerCase() : 'pick a dish first';
   // spice buttons
-  const st = spiceStep(), d = st && dishOn(st), lv = st ? spiceOf(st) : lastSpice;
+  const lv = d ? d.spice : lastSpice;
   $('#spice').classList.toggle('idle', !st);
   $('#spice').setAttribute('aria-label', d ? `Spice for ${d.name.toLowerCase()}` : 'Spice');
   document.querySelectorAll('#spice button').forEach((b, i) => { b.setAttribute('aria-pressed', !!st && i === lv); b.setAttribute('aria-disabled', !st); });
@@ -1537,7 +1758,7 @@ function refresh(newLine, rewritten) {
 
 function drawBill(newLine, rewritten) {
   const ul = $('#lines'), before = new Set([...ul.querySelectorAll('.gone')].map(e => +e.dataset.n));
-  ul.innerHTML = lines.length ? '' : '<li class="empty">Nothing here yet.<br>Pick a bread to begin!</li>';
+  ul.innerHTML = lines.length ? '' : '<li class="empty">Nothing here yet.<br>Pick an appetizer to begin!</li>';
   lines.forEach(l => {
     if (l.fading) return;
     const li = make('li', l.gone ? 'gone' : ''), words = make('span', 'words'), cost = make('span', 'cost'); li.dataset.n = l.n;
@@ -1567,15 +1788,15 @@ function writeIn(li, words, cost) { // the pencil runs along and the words appea
 }
 
 /* ---- how each dish arrives ---- */
-function serve(step, item) {
-  const slot = $(`.slot[data-step=${step}]`), f = slot.querySelector('.food'), art = f.querySelector('canvas');
+function serve(spot, item) {
+  const slot = $(`.slot[data-spot=${spot}]`), f = slot.querySelector('.food'), art = f.querySelector('canvas');
   $('#tray').querySelectorAll('.fx').forEach(e => e.remove()); // tidy up if someone taps quickly
   if (item.serve === 'ladle') {
     sound.pour(); sound.clink(1.35); if (calm.matches) return;
-    const [x, y, w] = SLOTS[step], dark = 'rgba(40,10,0,.25)';
+    const [x, y, w] = SPOTS[spot], dark = 'rgba(40,10,0,.25)';
     const l = make('div', 'fx', `<svg viewBox="0 0 200 150" style="overflow:visible"><defs><linearGradient id="lad" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#b9afa4"/><stop offset=".7" stop-color="#f7f0e4"/><stop offset="1" stop-color="#6f655d"/></linearGradient></defs><path d="M82 92Q130 60 192-22" fill="none" stroke="#6f655d" stroke-width="13" stroke-linecap="round"/><path d="M82 90Q130 58 191-24" fill="none" stroke="#f3ecdf" stroke-width="6" stroke-linecap="round"/><path d="M4 86h88q-3 48-44 48T4 86z" fill="url(#lad)"/><ellipse cx="48" cy="86" rx="44" ry="13" fill="#8a8078"/><ellipse cx="48" cy="87" rx="38" ry="9.500" fill="${item.pour}"/><ellipse cx="38" cy="85" rx="16" ry="3" fill="#ffffff66"/></svg>`);
-    l.style.cssText = `left:${(x + w * .36) / 6.8}%;top:${(y - 104) / 4.7}%;width:27%`; l.style.transformOrigin = '6% 58%';
-    const s = make('div', 'fx'); s.style.cssText = `left:${(x + w * .37) / 6.8}%;top:${(y - 32) / 4.7}%;width:3.4%;height:${120 / 4.7}%;border-radius:40% 40% 50% 50%;background:linear-gradient(90deg,${dark},transparent 30%,#ffffff88 42%,transparent 58%,${dark}),${item.pour};transform-origin:50% 0;opacity:0`;
+    place100(l, x + w * .36, y - 104, 184, 138); l.style.transformOrigin = '6% 58%';
+    const s = make('div', 'fx'); place100(s, x + w * .37, y - 32, 23, 112); s.style.cssText += `;border-radius:40% 40% 50% 50%;background:linear-gradient(90deg,${dark},transparent 30%,#ffffff88 42%,transparent 58%,${dark}),${item.pour};transform-origin:50% 0;opacity:0`;
     $('#tray').append(s, l);
     move(l, [{ opacity: 0, transform: 'translate(40%,-30%)' }, { opacity: 1, transform: 'none', offset: .18 }, { transform: 'rotate(-38deg)', offset: .32 }, { transform: 'rotate(-46deg)', offset: .76 }, { opacity: 1, transform: 'rotate(-8deg)', offset: .86 }, { opacity: 0, transform: 'translate(40%,-30%)' }], 1650).then(() => l.remove());
     move(s, [{ opacity: 1, transform: 'scaleY(0)' }, { opacity: 1, transform: 'scaleY(1)', offset: .2 }, { opacity: 1, transform: 'scale(1.15,1)', offset: .8 }, { opacity: 1, transform: 'translateY(45%) scale(.3,.55)', offset: .97 }, { opacity: 0, transform: 'translateY(50%) scale(.1,.4)' }], 850, { delay: 470 }).then(() => s.remove());
@@ -1586,18 +1807,6 @@ function serve(step, item) {
   }
 }
 
-// Extra Hot: a flame in cool sunglasses pops up, and sparks fly.
-function fireBurst(step) {
-  const slot = $(`.slot[data-step=${step}]`); if (!slot) return;
-  sound.fire(); slot.querySelectorAll('.fx').forEach(e => e.remove());
-  const f = make('div', 'fx', `<svg viewBox="0 0 120 140"><path d="M60 4C66 30 92 34 96 60C102 52 102 46 100 40C116 60 118 84 108 104C98 126 78 136 60 136C40 136 20 126 12 104C4 82 12 62 26 48C26 58 30 64 36 66C34 40 46 24 60 4Z" fill="#ff5a12" ${LINE}/><path d="M60 46C64 64 84 68 86 92C88 114 74 128 60 128C44 128 32 114 34 94C35 84 40 78 46 74C47 82 50 84 54 84C52 68 54 58 60 46Z" fill="#ffd21f"/><g transform="translate(16 72) scale(.46)">${DECOR.shades[2]()}</g><path d="M46 113Q60 126 74 113" fill="none" ${LINE}/></svg>`);
-  f.style.cssText = 'left:14%;top:-22%;width:72%;transform-origin:50% 90%'; slot.append(f);
-  if (calm.matches) { setTimeout(() => f.remove(), 1500); return; }
-  slot.style.zIndex = 5;
-  move(f, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'scale(1.25,1.1)', opacity: 1, offset: .16 }, { transform: 'scale(.95,1.08) rotate(-5deg)', offset: .34 }, { transform: 'scale(1.06,1) rotate(5deg)', offset: .54 }, { transform: 'scale(1) rotate(-3deg)', opacity: 1, offset: .78 }, { transform: 'scale(.3) translateY(-40%)', opacity: 0 }], 1500).then(() => { f.remove(); slot.style.zIndex = ''; });
-  for (let i = 0; i < 12; i++) { const p = make('i', 'spark'), q = i / 12 * TAU; slot.append(p); move(p, [{ transform: 'scale(1.2)' }, { transform: `translate(${Math.cos(q) * 85}px,${Math.sin(q) * 70 - 26}px) scale(.3)`, opacity: 0 }], 700, { easing: 'ease-out', delay: 120, fill: 'backwards' }).then(() => p.remove()); }
-}
-
 /* ---- the owner and the dhol player react ---- */
 let moodTimer = 0, beatTimer = 0;
 function react(mood, words, long = 1900) {
@@ -1605,8 +1814,8 @@ function react(mood, words, long = 1900) {
   move($('#bubble'), [{ transform: 'scale(.8)' }, { transform: 'scale(1.06)', offset: .6 }, { transform: 'none' }], 260);
   moodTimer = setTimeout(() => o.setAttribute('class', ''), long);
 }
-function beat() { // he smiles and plays a few soft hits
-  const g = $('#dholi'); clearTimeout(beatTimer); g.classList.add('happy'); playDhol(BEAT_SHORT, .2);
+function beat() { // he smiles and drums along, silently
+  const g = $('#dholi'); clearTimeout(beatTimer); g.classList.add('happy'); swing(BEAT_SHORT);
   beatTimer = setTimeout(() => g.classList.remove('happy'), 2300);
 }
 
@@ -1652,7 +1861,7 @@ function changeFor(amount) {
 }
 function openPay() {
   showBill(false);
-  if (!total()) { say('Put something on your platter first.'); $('#lines .empty') && move($('#lines .empty'), [{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 260); return; }
+  if (!total()) { say('Put something on your thali first.'); $('#lines .empty') && move($('#lines .empty'), [{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 260); return; }
   sound.paper(); payChoice(); if (!pay.open) pay.showModal();
 }
 function payScreen(title, html) {
@@ -1665,7 +1874,7 @@ function payChoice() {
   payScreen(`Your bill: ${money(total())}`, `<div class="ways">
     <button type="button" class="way" id="byCash"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="22" rx="2.500"/><circle cx="24" cy="24" r="5.500"/><path d="M11 19v10M37 19v10"/></svg><span><b>Cash</b>Pay from your wallet</span></button>
     <button type="button" class="way" id="byQR"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18V8h10M30 8h10v10M40 30v10H30M18 40H8V30M17 17h5v5h-5zM27 17h4M31 22v3M17 28h3M25 27h6v4M22 32v-2"/></svg><span><b>QR</b>A pretend phone payment</span></button></div>
-    <div class="row"><button type="button" class="quiet" id="shut">Back to platter</button></div>`);
+    <div class="row"><button type="button" class="quiet" id="shut">Back to thali</button></div>`);
   $('#byCash').onclick = payCash; $('#byQR').onclick = payQR; $('#shut').onclick = () => pay.close();
 }
 
@@ -1761,7 +1970,7 @@ function finish(way, gave) {
   box.querySelector('.pic').append(copyOf(foodArt('mangolassi')));
   react('happy cheers', 'Thank you! Cheers!', 6000);
   refresh(); showBill(true);
-  $('#again').focus({ preventScroll: true }); sound.stamp(); $('#dholi').classList.add('happy'); setTimeout(() => playDhol(BEAT_SHORT, .7), 450); beatTimer = setTimeout(() => $('#dholi').classList.remove('happy'), 4000);
+  $('#tabs').hidden = true; $('#again').focus({ preventScroll: true }); sound.stamp(); $('#dholi').classList.add('happy'); setTimeout(() => swing(BEAT_SHORT), 450); beatTimer = setTimeout(() => $('#dholi').classList.remove('happy'), 4000);
   move($('#stamp'), [{ transform: 'translate(-50%,-50%) rotate(-28deg) scale(2.8)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(.94)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(1)' }], 420, { easing: 'ease-in' });
   say(`Bill paid, just pretend. ${way === 'cash' ? `Your change is ${money(paid.change)}. ` : ''}Come back soon!`);
 }
@@ -1775,7 +1984,7 @@ function showBill(open) {
 }
 small.onchange = () => showBill(false);
 function newOrder() {
-  lines = []; paid = null; spice = {}; lastSpice = 0; $('#nav').hidden = false; $('#cards').style.cssText = ''; goTo(0); react('happy', 'Welcome back!');
+  lines = []; paid = null; chosen = null; lastSpice = 0; for (const k in tabOf) delete tabOf[k]; $('#nav').hidden = false; $('#cards').style.cssText = ''; goTo(0); react('happy', 'Welcome back!');
   showBill(false); say('New order started. Total $0.00.');
 }
 
@@ -1786,11 +1995,11 @@ function drawMute() {
   const b = $('#mute'); b.setAttribute('aria-pressed', muted); b.title = muted ? 'Sound is off' : 'Sound is on';
   b.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="#2a1036"/><path d="${muted ? 'M16 9l6 6M22 9l-6 6' : 'M16 8q4 4 0 8M18.500 5q7 7 0 14'}" fill="none" stroke="#2a1036" stroke-width="2.200" stroke-linecap="round"/></svg>`;
 }
-$('#mute').onclick = () => { muted = !muted; if (ear) ear.out.gain.value = muted ? 0 : 1; try { localStorage.setItem('rangla-muted', muted ? 'yes' : 'no'); } catch {} drawMute(); if (!muted) sound.clink(); };
+$('#mute').onclick = () => { muted = !muted; if (ear) ear.out.gain.value = muted ? 0 : 1; try { localStorage.setItem('rangla-muted', muted ? 'yes' : 'no'); } catch {} drawMute(); if (muted) return; onMute = false; if (opening) tryDhol(); else sound.clink(); };
 $('#back').onclick = () => goTo(here - 1);
 $('#next').onclick = () => here === MENU.length - 1 ? openPay() : goTo(here + 1);
 $('#butterBtn').onclick = addButter; $('#butterBtn').prepend(copyOf(foodArt('butter')));
-$('#getBill').onclick = openPay; $('#again').onclick = newOrder;
+$('#keepBoth').onclick = () => $('#swap').close(); $('#getBill').onclick = openPay; $('#again').onclick = newOrder;
 $('#seeBill').onclick = () => showBill(true);
 $('#closeBill').onclick = $('#shade').onclick = () => { showBill(false); $('#seeBill').focus({ preventScroll: true }); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('bill-open')) $('#closeBill').click(); });
@@ -1800,30 +2009,44 @@ SPICE_LEVELS.forEach((n, i) => { const b = make('button', '', n); b.type = 'butt
 const decoration = k => { const [w, h, draw] = DECOR[k]; return `<svg class="d-${k}" viewBox="0 0 ${w} ${h}">${draw()}</svg>`; };
 $('#decor').innerHTML = ['umbrella', 'dhol', 'fan'].map(decoration).join(''); $('#truckBox').innerHTML = decoration('truck');
 document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; });
-drawMute(); buildTray(); buildSteps(); buildCards(); refresh();
 new ResizeObserver(paintBed).observe($('#bed'));
 
-/* THE OPENING. Tap the sign: he plays for about 3 seconds while the dhaba
-   appears behind him, then he and the sign move to their places. */
-const behind = ['#steps', '#counter', '#trayArea', '#bill'];
-behind.forEach(q => { $(q).inert = true; }); document.body.classList.add('welcoming'); $('#enter').focus({ preventScroll: true });
-let entered = false;
-async function enter() {
-  if (entered) return; entered = true;
-  const w = $('#welcome'), big = w.querySelector('.dholi'), sign = w.querySelector('.plate');
-  $('#enter').style.visibility = 'hidden'; big.classList.add('happy');
-  const done = playDhol(BEAT);
+/* THE OPENING. It starts by itself: the sign drops in, he drums for about
+   3 seconds, then the dhaba appears and he and the sign go to their places.
+   Browsers often keep a page silent until you touch it. So we try to play,
+   and if we are blocked, a tap or a key during the opening lets the sound in. */
+let opening = true, beatStart = 0, heard = false, onMute = false; // onMute: that tap was on the mute button, so it must not start the drum
+async function tryDhol() {
+  const a = audio(); if (!a || heard) return;
+  if (a.state !== 'running') await a.resume().catch(() => {}); // when blocked, this simply waits for a tap
+  if (heard || muted || onMute || !opening || !beatStart || a.state !== 'running') return;
+  heard = true; playDhol(a, (performance.now() - beatStart) / 1000);
+}
+const wake = e => { onMute = !!e.target.closest?.('#mute'); if (!onMute) tryDhol(); };
+const WAKERS = ['pointerdown', 'pointerup', 'click', 'keydown'];
+async function openDhaba() {
+  const w = $('#welcome'), big = w.querySelector('.dholi'), sign = w.querySelector('.plate'), behind = ['#steps', '#counter', '#trayArea', '#bill'];
+  behind.forEach(q => { $(q).inert = true; });
+  document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; }); drawMute();
+  await wait(calm.matches ? 50 : 620); // show the sign and the drummer first, then do the heavy painting
+  buildSteps(); buildTray(); shownNow().forEach(foodArt); buildCards(); refresh();
+  if (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true })); // opened in another tab: wait to be seen
+  WAKERS.forEach(k => addEventListener(k, wake, true));
+  big.classList.add('happy'); beatStart = performance.now() + 150; tryDhol(); setTimeout(() => swing(BEAT), 150); // a short breath, so the first hit is never late
+  await wait(BEAT[BEAT.length - 1][0] * 1000 + 420);
+  opening = false; WAKERS.forEach(k => removeEventListener(k, wake, true));
   if (!calm.matches) {
     document.body.classList.add('entering');
-    const go = (el, target) => { const a = el.getBoundingClientRect(), b = target.getBoundingClientRect(); return b.width ? move(el, [{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width},${b.height / a.height})` }], 900, { delay: 1500, fill: 'both', easing: 'cubic-bezier(.5,0,.2,1)' }) : move(el, [{ opacity: 1 }, { opacity: 0 }], 500, { delay: 2300, fill: 'both' }); };
-    move(w.querySelector('.sky'), [{ opacity: 1 }, { opacity: 0 }], 900, { delay: 650, fill: 'both' });
-    ['#bed', '#trayArea', '#counter', '#bill', '#steps'].forEach((q, i) => move($(q), [{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }], 480, { delay: 690 + i * 172, fill: 'backwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }));
-    go(big, $('#dholi')); go(sign, $('h1')); await done; await wait(BEAT[BEAT.length - 1][0] * 1000 + 230);
+    const go = (el, target) => { const a = el.getBoundingClientRect(), b = target.getBoundingClientRect(); return b.width ? move(el, [{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width},${b.height / a.height})` }], 850, { delay: 120, fill: 'both', easing: 'cubic-bezier(.5,0,.2,1)' }) : move(el, [{ opacity: 1 }, { opacity: 0 }], 400, { fill: 'both' }); };
+    ['#bed', '#trayArea', '#counter', '#bill', '#steps'].forEach((q, i) => move($(q), small.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }], 420, { delay: 120 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+    await Promise.all([move(w.querySelector('.sky'), [{ opacity: 1 }, { opacity: 0 }], 500, { fill: 'both' }), go(big, $('#dholi')), go(sign, $('h1'))]);
   }
   document.body.classList.remove('welcoming', 'entering'); w.remove(); behind.forEach(q => { $(q).inert = false; }); showBill(false);
-  $('#stepTitle').focus({ preventScroll: true }); react('happy', 'Welcome, friend!'); say('Welcome to Rangla Dhaba. ' + MENU[0].pick + '.');
+  if (document.activeElement === document.body) $('#stepTitle').focus({ preventScroll: true });
+  react('happy', 'Welcome, friend!'); say('Welcome to Rangla Dhaba. ' + MENU[0].pick + '.');
 }
-$('#welcome').onclick = enter;
+const shownNow = () => MENU[0].items.filter(i => !i.nonveg).map(i => i.id);
+openDhaba();
 </script>
 
 <style>/* Fonts packed inside this file so it works offline.
