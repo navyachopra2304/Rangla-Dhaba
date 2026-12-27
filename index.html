@@ -2085,7 +2085,7 @@ function drawMute() {
   const b = $('#mute'); b.setAttribute('aria-pressed', muted); b.title = muted ? 'Sound is off' : 'Sound is on';
   b.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="#2a1036"/><path d="${muted ? 'M16 9l6 6M22 9l-6 6' : 'M16 8q4 4 0 8M18.500 5q7 7 0 14'}" fill="none" stroke="#2a1036" stroke-width="2.200" stroke-linecap="round"/></svg><span class="word">Sound is off</span>`;
 }
-$('#mute').onclick = () => { muted = !muted; if (ear) ear.out.gain.value = muted ? 0 : 1; try { localStorage.setItem('rangla-muted', muted ? 'yes' : 'no'); } catch {} drawMute(); if (muted) return; if (opening) { unlock(); joinBeat(); } else sound.clink(); };
+$('#mute').onclick = () => { muted = !muted; if (ear) ear.out.gain.value = muted ? 0 : 1; try { localStorage.setItem('rangla-muted', muted ? 'yes' : 'no'); } catch {} drawMute(); if (muted) return; if (opening) { const ok = unlock(); if (touchy) ok.then(joinBeat); else joinBeat(); } else sound.clink(); };
 $('#back').onclick = () => goTo(here - 1);
 $('#next').onclick = () => paid ? newOrder() : here === MENU.length - 1 ? openPay() : goTo(here + 1);
 $('#butterBtn').onclick = addButter; $('#butterBtn').prepend(copyOf(foodArt('butter')));
@@ -2106,8 +2106,13 @@ new ResizeObserver(paintBed).observe($('#bed')); new ResizeObserver(fitBill).obs
    Many browsers block sound until you click, tap or press a key. So we ask:
    may we play? If yes, it runs by itself. If no (or if you muted the app last
    time), it waits on the sign, and your first click starts it at once.
-   Everything is made ready while the page loads, the drum sound first of all. */
-let opening = true, beatStart = 0, heard = false;
+   Everything is made ready while the page loads, the drum sound first of all.
+
+   PHONES AND TABLETS never wait. The opening always runs by itself, silently if
+   the phone blocks sound, and a touch while he drums brings the sound in. */
+const touchy = matchMedia('(pointer: coarse)').matches; // mainly used with a finger, not a mouse
+let opening = true, beatStart = 0, heard = false, beatLag = 0;
+const delayOf = () => ear ? Math.min(.2, ear.outputLatency || ear.baseLatency || 0) : 0; // how long the speakers need
 // Wake the sound up. True = it is really running, false = the browser said no.
 async function unlock(patience = 1500) {
   const a = audio(); if (!a) return false;
@@ -2117,7 +2122,7 @@ async function unlock(patience = 1500) {
 // Play the beat, once. If you turn the sound on halfway, it joins in on time.
 function joinBeat() {
   if (heard || muted || !opening || !beatStart || !ear || ear.state !== 'running') return;
-  heard = true; playDhol(ear, (performance.now() - beatStart) / 1000);
+  heard = true; playDhol(ear, (performance.now() - beatStart) / 1000 + delayOf() - beatLag);
 }
 // The first click, tap or key. It is used up here, so it can not also choose food.
 function firstTouch() {
@@ -2134,20 +2139,31 @@ function firstTouch() {
     kinds.forEach(k => addEventListener(k, go, true)); stopListening = () => kinds.forEach(k => removeEventListener(k, go, true));
   });
 }
-let muteUsed = false, stopListening;
+// Phones: the first touch wakes the sound up, for the food sounds too. The dhol joins in
+// only if he is still drumming: joinBeat does nothing once the opening is over.
+function wakeOnTouch() {
+  const kinds = ['pointerdown', 'touchend', 'click', 'keydown'];
+  const go = async e => {
+    if (muted || e.target.closest?.('#mute')) return; // the sound button looks after itself
+    if (await unlock()) { joinBeat(); kinds.forEach(k => removeEventListener(k, go, true)); }
+  };
+  kinds.forEach(k => addEventListener(k, go, true));
+}
+let muteUsed = false, stopListening = () => {};
 // The browser may take a moment to say yes. If it does, start without a click.
 const allowed = () => new Promise(ok => { if (muted) return; const a = audio(); if (!a) return; const see = () => { if (a.state === 'running' && !muteUsed) ok(); }; a.addEventListener('statechange', see); see(); });
 const breathe = () => new Promise(ok => setTimeout(ok)); // lets the page draw and notice a click between big jobs
 async function openDhaba() {
   const w = $('#welcome'), big = w.querySelector('.dholi'), sign = w.querySelector('.plate'), behind = ['#steps', '#counter', '#trayArea', '#bill'];
   behind.forEach(q => { $(q).inert = true; });
-  const mayStart = Promise.race([allowed(), firstTouch()]), drum = recordDhol(), blocked = muted ? Promise.resolve() : wait(350); let go = false; mayStart.then(() => { go = true; });
+  if (touchy) wakeOnTouch();
+  const mayStart = Promise.race([allowed(), touchy ? wait(350) : firstTouch()]), drum = recordDhol(), blocked = muted ? Promise.resolve() : wait(350); let go = false; mayStart.then(() => { go = true; });
   document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; }); drawMute(); await breathe();
   buildSteps(); buildTray(); await breathe(); for (const id of shownNow()) { foodArt(id); await breathe(); } buildCards(); refresh();
   await drum; await breathe();
   if (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true })); // opened in another tab: wait to be seen
   await Promise.race([mayStart, blocked]);
-  if (!go) {
+  if (!go && !touchy) {
     document.body.classList.add('waiting'); $('#begin').textContent = 'Click anywhere to begin';
     const bounce = calm.matches ? null : big.animate([{ translate: '0 0' }, { translate: '0 10px' }], { duration: 620, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
     await mayStart; document.body.classList.remove('waiting');
@@ -2155,7 +2171,7 @@ async function openDhaba() {
   }
   stopListening(); // from here on, clicks belong to the dhaba again
   // the first hit, now. `lag` is how long the speakers need, so his hands wait for the sound
-  const lag = !muted && ear ? Math.min(.2, ear.outputLatency || ear.baseLatency || 0) : 0;
+  const lag = beatLag = muted ? 0 : delayOf();
   beatStart = performance.now(); joinBeat(); big.classList.add('happy'); drumAlong(BEAT, lag);
   await wait(beatStart + (LAST_HIT + lag) * 1000 - performance.now()); // the dhaba appears right on the last hit
   opening = false;
