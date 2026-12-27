@@ -1,6 +1,6 @@
 # Rangla Dhaba
 
-A dhol player opens the dhaba by himself. Then fill a big Punjabi thali (two appetizers, two curries, dal, bread, rice, a side, a sweet and a drink), choose your spice, and watch the bill add itself up in dollars. Then pay with play money from a leather wallet. **Demo only, no real payment.**
+A dhol player opens the dhaba by himself. Then fill a big Punjabi thali (two appetizers, two curries, dal, bread, rice, a side, a sweet and a drink), choose your spice, and watch the bill add itself up in dollars. Then pay with play money from a leather wallet and watch your thali cook. **Demo only, no real payment.**
 
 ## Open it
 
@@ -8,7 +8,7 @@ Double-click `index.html`. It opens in your browser and works without internet.
 
 ## Change the menu or prices
 
-Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price` (like `3.50`) or the `about` words, save, and refresh the page. `BUTTER_PRICE` is there too. `nonveg: true` puts a dish under the Non-veg tab, and `spicy: true` lets the spice buttons change it.
+Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price` (like `3.50`) or the `about` words, save, and refresh the page. `BUTTER_PRICE` is there too. `nonveg: true` puts a dish under the Non-veg tab, and `spicy: true` lets the spice buttons change it. `READY` holds the numbers for the "ready in 18 minutes" card, and `tandoor: true` marks dishes that take a little longer.
 
 ## The opening
 

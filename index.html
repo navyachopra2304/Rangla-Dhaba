@@ -28,19 +28,21 @@
      butter  true = extra butter can go on top
    ================================================================== */
 const BUTTER_PRICE = 1;
+// Minutes until the thali is ready: start, plus a bit for each dish, once for any `tandoor: true` dish, once for biryani
+const READY = { start: 8, eachDish: 1, tandoor: 4, biryani: 5, most: 30 };
 const SPICE_LEVELS = ['Mild', 'Medium', 'Hot', 'Extra Hot'];
 
 const MENU = [
   { step: 'appetizer', title: 'Appetizers', one: 'Appetizer', pick: 'Pick your appetizers', spots: 2, tabs: true, items: [
     { id: 'samosa', name: 'Samosa', about: 'crispy potato pastries', price: 4, spicy: true, serve: 'drop', hot: true },
-    { id: 'paneertikka', name: 'Paneer tikka', about: 'grilled cheese and peppers', price: 9, spicy: true, serve: 'drop', hot: true },
+    { id: 'paneertikka', name: 'Paneer tikka', about: 'grilled cheese and peppers', price: 9, spicy: true, serve: 'drop', tandoor: true, hot: true },
     { id: 'soyachaap', name: 'Soya chaap', about: 'grilled soy bites on a stick', price: 9, spicy: true, serve: 'drop', hot: true },
     { id: 'vegpakora', name: 'Veg pakora', about: 'crunchy vegetable fritters', price: 5, spicy: true, serve: 'drop', hot: true },
     { id: 'alootikki', name: 'Aloo tikki', about: 'potato patties with yogurt', price: 5, spicy: true, serve: 'drop', hot: true },
-    { id: 'chickentikka', name: 'Chicken tikka', about: 'smoky boneless chicken', price: 10, nonveg: true, spicy: true, serve: 'drop', hot: true },
-    { id: 'tandoorichicken', name: 'Tandoori chicken', about: 'roasted chicken legs', price: 11, nonveg: true, spicy: true, serve: 'drop', hot: true },
+    { id: 'chickentikka', name: 'Chicken tikka', about: 'smoky boneless chicken', price: 10, nonveg: true, spicy: true, serve: 'drop', tandoor: true, hot: true },
+    { id: 'tandoorichicken', name: 'Tandoori chicken', about: 'roasted chicken legs', price: 11, nonveg: true, spicy: true, serve: 'drop', tandoor: true, hot: true },
     { id: 'fish', name: 'Amritsari fish', about: 'crispy fried fish', price: 11, nonveg: true, spicy: true, serve: 'drop', hot: true },
-    { id: 'seekh', name: 'Seekh kebab', about: 'grilled ground lamb rolls', price: 10, nonveg: true, spicy: true, serve: 'drop', hot: true },
+    { id: 'seekh', name: 'Seekh kebab', about: 'grilled ground lamb rolls', price: 10, nonveg: true, spicy: true, serve: 'drop', tandoor: true, hot: true },
   ]},
   { step: 'curry', title: 'Curries', one: 'Curry', pick: 'Pick your curries', spots: 2, tabs: true, butter: true, items: [
     { id: 'palakpaneer', name: 'Palak paneer', about: 'cheese cubes in smooth spinach', price: 10, spicy: true, serve: 'ladle', pour: '#5a962a', hot: true },
@@ -61,8 +63,8 @@ const MENU = [
   ]},
   { step: 'bread', title: 'Bread', one: 'Bread', pick: 'Pick your bread', butter: true, items: [
     { id: 'tandoori', name: 'Tandoori roti', about: 'whole wheat flatbread', price: 2, serve: 'drop', hot: true },
-    { id: 'butternaan', name: 'Butter naan', about: 'soft, buttery flatbread', price: 3, serve: 'drop', hot: true },
-    { id: 'garlicnaan', name: 'Garlic naan', about: 'soft bread with garlic', price: 3.50, serve: 'drop', hot: true },
+    { id: 'butternaan', name: 'Butter naan', about: 'soft, buttery flatbread', price: 3, serve: 'drop', tandoor: true, hot: true },
+    { id: 'garlicnaan', name: 'Garlic naan', about: 'soft bread with garlic', price: 3.50, serve: 'drop', tandoor: true, hot: true },
     { id: 'makki', name: 'Corn roti', about: 'golden cornmeal flatbread', price: 3, serve: 'drop', hot: true },
     { id: 'kulcha', name: 'Amritsari kulcha', about: 'crispy potato-stuffed bread', price: 5, serve: 'drop', hot: true },
   ]},
@@ -234,9 +236,16 @@ main { display: contents; }
 .price { padding: 4px 8px 2px; border-radius: 9px; background: var(--purple); color: #fff; font-weight: 700; font-size: 16px; }
 .card[aria-pressed=true] .price { background: #376b12; }
 .nav { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 2px; }
-.bye { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; padding: 10px; }
-.bye strong { font: 400 33px/1.1 var(--sign); text-transform: uppercase; color: var(--hot); text-shadow: 2px 2px 0 var(--yellow), 3px 4px 0 var(--ink); }
-.bye .pic { width: 190px; height: min(200px, 24vh); min-height: 0; background: none; touch-action: auto; cursor: auto; }
+/* the "ready in 18 minutes" card */
+.paid #cards { overflow: visible; }
+.ready { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: stretch; text-align: center; gap: 12px; padding: 14px 6px; color: var(--ink); background: #fffdf6; border-radius: 12px; }
+.ready h3 { margin: 0; font: 600 18px/1.3 var(--body); } .ready h3 b { display: block; font-size: 33px; line-height: 1.15; font-weight: 700; color: #7a1531; margin-top: 2px; }
+.ready.now h3 { font-size: 23px; font-weight: 700; color: #3f6212; } .ready p { margin: 0; } .ready .when { font-size: 17px; } .ready .fast { font-size: 13.5px; color: #6a5a6e; }
+.track { position: relative; margin: 14px 0 4px; } .track::before, .track i { content: ''; position: absolute; left: 16.667%; top: 6px; height: 3px; border-radius: 3px; background: #ddd2b8; width: 66.667%; } .track i { background: #55801f; width: 0; }
+.track ol { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.15; font-weight: 600; color: #75687a; }
+.track li::before { content: ''; display: block; width: 15px; height: 15px; margin: 0 auto 6px; border-radius: 50%; background: #fffdf6; border: 3px solid #ddd2b8; } .track li.done { color: var(--ink); } .track li.done::before { background: #55801f; border-color: #55801f; }
+@media (min-width: 980px) { .paid #nav { display: none; } }
+.cooking #again, .cooking #next { background: linear-gradient(#fff, #f6ecd2); color: var(--ink); text-shadow: none; }
 
 /* ---- the steel tray ---- */
 #tray { position: relative; aspect-ratio: 760 / 540; width: var(--tray); flex: none; margin: 0 auto; container-type: inline-size; }
@@ -289,21 +298,26 @@ main { display: contents; }
 #bill h2 { align-self: center; font-size: 16px; padding: 9px 16px 7px; --r: 7px; }
 #bill .sub { border-bottom: 2px solid var(--purple); height: 9px; font-size: 0; }
 #closeBill { display: none; }
-#lines { --lh: 30px; flex: 1 1 0; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: repeating-linear-gradient(#0000 0 calc(var(--lh) - 1px), #7aa3c477 calc(var(--lh) - 1px) var(--lh)) local; font: 400 16.5px/1 var(--hand); color: var(--pen); }
-#lines li { display: grid; grid-template-columns: 1fr auto 28px; align-items: center; min-height: var(--lh); position: relative; padding-left: 3px; gap: 3px; }
-#lines .words { padding-top: 5px; }
-#lines .cost { padding-top: 5px; font-weight: 700; }
-#lines li.gone { color: #75606a; }
-#lines li.gone::after { content: ''; position: absolute; left: 0; right: 30px; top: 50%; height: 9px; margin-top: -4px; background: var(--strike) 0 50% / 100% 100% no-repeat; }
+/* the ruled paper: every line of writing is one .line, exactly one ruled line high, and the
+   writing stands on the line (an invisible post as tall as the row lines the letters up) */
+#lines { --lh: 28px; flex: 1 1 0; min-height: 56px; padding-bottom: 6px; overflow: hidden auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: none; font: 400 17px/1 var(--hand); color: var(--pen); } #lines::-webkit-scrollbar { display: none; }
+#lines, #paidNote { background: repeating-linear-gradient(#0000 0 calc(var(--lh) - 1px), #7aa3c477 calc(var(--lh) - 1px) var(--lh)) local; }
+#lines li { position: relative; }
+#bill .line { display: flex; align-items: baseline; height: var(--lh); padding-left: 4px; line-height: 1; white-space: nowrap; } #bill .line::before { content: ''; width: 0; height: calc(var(--lh) - 2px); flex: none; }
+#lines .words { flex: 1; min-width: 0; margin-right: 8px; } #lines .words > :last-child, #lines .cost > *, #lines .spicy span { display: inline-block; }
+#lines .cost { flex: none; font-weight: 700; } #lines .cts { display: inline-block; width: 1.42em; }
+#lines .spicy { font-size: .8em; padding-left: 14px; color: #6a74a8; }
+#lines li.gone { color: #75606a; } #lines li.gone .spicy { color: #93808a; }
+#lines li.gone::after { content: ''; position: absolute; left: 0; right: 26px; top: calc(var(--lh) - 13px); height: 9px; background: var(--strike) 0 50% / 100% 100% no-repeat; }
 #lines del { text-decoration: none; }
-#lines li button { width: 28px; height: 30px; padding: 0; border: 0; background: none; display: grid; place-items: center; border-radius: 6px; }
-#lines li button svg { width: 12px; height: 12px; stroke: #c30f4f; stroke-width: 3; stroke-linecap: round; }
-#lines li button:hover { background: #c30f4f22; }
-#lines .empty { display: block; padding: 4px; color: #6a5a6e; line-height: var(--lh); font-size: 17px; }
-.pencil { position: absolute; width: 58px; height: 58px; bottom: 4px; pointer-events: none; z-index: 5; }
+#lines li button { align-self: flex-start; width: 26px; height: calc(var(--lh) - 1px); flex: none; padding: 4px 0 0; border: 0; background: none; display: grid; place-items: center; border-radius: 6px; } #lines .gone .line:first-child, .paid #lines .line { padding-right: 26px; }
+#lines li button svg { width: 9px; height: 9px; stroke: #c4506f; stroke-width: 2.4; stroke-linecap: round; }
+#lines li button:hover { background: #c30f4f1c; }
+#lines .empty { color: #6a5a6e; font-size: 16px; }
+.pencil { position: absolute; width: 40px; height: 40px; margin-top: calc(var(--lh) - 42px); pointer-events: none; z-index: 5; }
 .sum { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--purple); border-bottom: 5px double var(--purple); padding: 5px 4px 0; margin-bottom: 9px; font: 700 23px/1.1 var(--hand); color: var(--pen); }
 .sum output { font-size: 30px; display: inline-block; }
-#paidNote { font: 400 16px/1.2 var(--hand); color: var(--pen); margin: -6px 4px 8px; }
+#paidNote { --lh: 26px; font: 400 15.5px/1 var(--hand); color: var(--pen); margin: -8px 0 9px; }
 #stamp { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-14deg); border: 6px solid #d3122b; color: #d3122b; border-radius: 12px; padding: 11px 16px 8px; text-align: center; font: 400 52px/.95 var(--sign); background: #fffaead9; box-shadow: inset 0 0 0 3px #fffaea, inset 0 0 0 5px #d3122b; z-index: 6; white-space: nowrap; }
 #stamp small { display: block; font-size: 17px; line-height: 1.5; }
 
@@ -357,13 +371,13 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
 @media (min-width: 1500px) { .card { grid-template-columns: 78px 1fr auto; gap: 9px; } :root { --paper: 262px; --menu: 322px; --side: 180px; } }
 @media (min-width: 1500px) and (min-height: 850px) {
   :root { --menu: 356px; --paper: 280px; --side: 240px; --ctl: 50px; --bar: 58px; } #steps button { min-height: 44px; } .card { grid-template-columns: 104px 1fr auto; } .card b { font-size: 18px; } .card .about { font-size: 15px; }
-  #counter h2 { font-size: 20px; } h1.plate { margin-left: 238px; } #truckBox { width: 215px; height: 105px; left: 16px; } .d-umbrella { width: 270px; right: -30px; } .d-fan { width: 150px; left: -20px; top: 60px; } .d-dhol { width: 175px; top: auto; bottom: 330px; right: -40px; } #lines { font-size: 18px; --lh: 34px; }
+  #counter h2 { font-size: 20px; } h1.plate { margin-left: 238px; } #truckBox { width: 215px; height: 105px; left: 16px; } .d-umbrella { width: 270px; right: -30px; } .d-fan { width: 150px; left: -20px; top: 60px; } .d-dhol { width: 175px; top: auto; bottom: 330px; right: -40px; } #lines { font-size: 19px; --lh: 32px; }
 }
 @media (min-width: 1850px) { .d-dhol { right: auto; left: -38px; bottom: 110px; --tilt: -18deg; } }
 /* ---- small computer windows: the dhol player steps out to leave room for the food ---- */
 @media (max-width: 1499px) { #butterBtn canvas { display: none; } #butterBtn { padding-left: 10px; } }
 @media (max-width: 1345px) { #spice .what svg, #butterBtn small { display: none; } #spice { gap: 1px; padding: 3px 5px 3px 7px; } #spice .what { font-size: 13.5px; margin-right: 0; } #spice button { padding: 2px 5px 0; font-size: 13px; } #butterBtn { font-size: 13.5px; } }
-@media (max-width: 1239px) { :root { --side: 0px; --menu: 280px; --paper: 224px; } .wrap { column-gap: 12px; } #dholi, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .card { grid-template-columns: 58px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 15.5px; } #steps button { font-size: 15px; } #butterBtn canvas { display: none; } #butterBtn { padding-left: 9px; } #butterBtn, #spice button, #spice .what { font-size: 13px; } #spice { padding: 3px 3px 3px 7px; gap: 1px; } #spice button { padding: 2px 5px 0; } #spice .what svg { display: none; } #controls { gap: 6px; } #butterBtn small { display: none; } }
+@media (max-width: 1239px) { :root { --side: 0px; --menu: 280px; --paper: 224px; } .wrap { column-gap: 12px; } #dholi, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .paid #bubble { font-size: 13px; line-height: 1.05; } .card { grid-template-columns: 58px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 16px; } #steps button { font-size: 15px; } #butterBtn canvas { display: none; } #butterBtn { padding-left: 9px; } #butterBtn, #spice button, #spice .what { font-size: 13px; } #spice { padding: 3px 3px 3px 7px; gap: 1px; } #spice button { padding: 2px 5px 0; } #spice .what svg { display: none; } #controls { gap: 6px; } #butterBtn small { display: none; } }
 
 /* ---- phones and tablets: one screen, top to bottom ---- */
 @media (max-width: 979px) {
@@ -392,8 +406,9 @@ button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) bright
   .bill-open #bill { display: flex; position: fixed; z-index: 30; margin: 0; left: max(18px, 50vw - 220px); right: max(18px, 50vw - 220px); top: 64px; bottom: 26px; transform: none; padding: 36px 16px 16px; }
   .bill-open #closeBill { display: grid; place-items: center; position: absolute; right: 6px; top: 31px; width: 44px; height: 44px; padding: 0; border: 0; background: none; } #closeBill span { font-size: 26px; font-weight: 700; line-height: 1; }
   .bill-open .tools { z-index: 31; position: relative; } .bill-open .wrap { z-index: auto; }
-  #lines { --lh: 44px; font-size: 17.5px; } #lines li { grid-template-columns: 1fr auto 44px; } #lines li button { width: 44px; height: 44px; } #lines li.gone::after { right: 46px; }
-  .bye { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0; } .bye .pic { width: 92px; height: 112px; flex: none; } .bye strong { font-size: 22px; } .bye p { display: none; }
+  #lines { --lh: 32px; font-size: 18.5px; } #lines li button { width: 40px; } #lines li.gone::after { right: 40px; } #lines .gone .line:first-child, .paid #lines .line { padding-right: 40px; }
+  .paid #back { display: none; } .paid .nav { grid-template-columns: 1fr 1.15fr; }
+  .paid #cards { overflow: hidden; } .ready { flex: 1; padding: 5px 10px 4px; gap: 2px; border-radius: 14px; border: 2px solid var(--ink); } .ready h3, .ready.now h3 { font-size: 16px; line-height: 1.2; } .ready h3 b { display: inline; font-size: 1em; margin: 0; } .ready .when { font-size: 15px; } .track { margin: 6px 0 0; } .track ol { font-size: 13px; } .track li::before { margin-bottom: 3px; } .ready .fast { font-size: 13px; }
   .d-umbrella { display: block; width: 118px; right: -46px; top: 96px; } .d-fan { width: 66px; left: -26px; top: auto; bottom: 330px; } .d-dhol { display: none; }
   dialog { padding: 12px 13px 12px; } dialog h2 { font-size: 20px; } .payhead { margin-bottom: 10px; gap: 8px; } .payhead .demo { font-size: 13px; }
   .tally { margin-bottom: 8px; } .tally div { padding: 0 9px; } .tally dt { font-size: 13px; } .tally dd { font-size: 19px; } .row { margin-top: 10px; }
@@ -1447,12 +1462,13 @@ const sound = {
   sizzle() { hiss(0, 1.7, 6200, .16, .6, 4200); for (let i = 0; i < 16; i++) hiss(.05 + Math.random() * 1.2, .035, 3000 + Math.random() * 4000, .3, 3); },
   pour() { hiss(.15, 1.1, 480, .3, 1.4, 1100); for (let i = 0; i < 13; i++) ping(.2 + i * .075, 240 + Math.random() * 260, .09, .07, 'sine', 620 + Math.random() * 300); },
   clink(w = 0) { [[2630, .5, .1], [4120, .38, .07], [5870, .25, .05], [7240, .16, .03]].forEach(([f, l, v]) => ping(w, f, l, v)); },
-  pencil(w = 0) { for (let i = 0; i < 6; i++) hiss(w + i * .095, .075, 2600 + (i % 2) * 1100, .13, 1.6); },
+  pencil(w = 0) { for (let i = 0; i < 5; i++) hiss(w + i * .08, .065, 2600 + (i % 2) * 1100, .13, 1.6); },
   cross() { hiss(0, .2, 2300, .22, 1.4, 3900); },
   butter() { ping(0, 210, .14, .25, 'sine', 90); hiss(.1, .8, 5200, .07, .7); },
   paper() { hiss(0, .3, 1900, .1, .5, 3600); hiss(.05, .12, 5200, .05, .7); hiss(.27, .06, 1300, .13, .8); }, // a note sliding on wood
   coin(w = 0) { [[3150, .3, .07], [4870, .2, .05], [6900, .12, .03]].forEach(([f, l, v]) => ping(w, f, l, v)); hiss(w, .03, 900, .15, 1); },
   drawer() { hiss(0, .32, 420, .3, .8, 760); ping(.3, 120, .1, .25, 'sine', 70); ping(.02, 2093, .7, .06); ping(.02, 4190, .4, .03); },
+  bell() { [[1047, 1.9, .1], [2093, 1.3, .045], [2820, .8, .02], [4190, .5, .012]].forEach(([f, l, v]) => { ping(0, f, l, v); ping(.32, f * 1.26, l, v * .8); }); }, // two soft notes: your thali is ready
   tick() { hiss(0, .03, 2200, .2, 2); ping(0, 420, .05, .06); },
   stamp() { ping(0, 130, .25, .7, 'sine', 45); hiss(0, .08, 700, .5, .7); this.clink(.25); },
 };
@@ -1477,14 +1493,13 @@ function drumHit(side, rate, tune = 1) { // returns the hit as a plain list of n
   }
   return out.map(v => v / top);
 }
-/* One bhangra "chaal", played with a swing: b = bass, h = high, B = both hands.
-   Each letter is one half-beat; a dot is a rest. Then a quick roll and a big finish. */
+/* One fast bhangra beat, about 2.5 seconds: 24 quick hits with no rests, then one
+   big hit to finish. b = bass, h = high, B = both hands. Each hit is [when, hand, how loud]. */
 const BEAT = (() => {
-  const step = .172, swing = .036, hits = [], add = (t, c, loud) => { if (c !== '.') hits.push([t, c, loud]); };
-  [...'BhhbhhBhBhhbhh'].forEach((c, i) => add(i * step + (i % 2 ? swing : 0), c, i % 8 === 0 || c === 'B' ? 1 : .72));
-  [0, 1, 2, 3].forEach(i => add(14 * step + i * step / 2, 'h', .6 + i * .1)); add(16 * step, 'B', 1);
-  return hits;
+  const step = .1, swing = .014, hits = [...'BhhbhhBhBhhbhhBhBhbhBhhh'].map((c, i) => [i * step + (i % 2 ? swing : 0), c, { B: .6, b: .56, h: .46 }[c]]);
+  return [...hits, [24 * step, 'B', 1.5]];
 })();
+const LAST_HIT = BEAT[BEAT.length - 1][0];
 const BEAT_SHORT = [[0, 'B', 1], [.21, 'h', .7], [.34, 'h', .7], [.52, 'b', .85], [.73, 'h', .7], [.86, 'B', 1]];
 /* The whole beat is mixed ahead of time, out of earshot, into one recording.
    Then a limiter checks it: wherever a hit is about to go over CEILING, it turns
@@ -1502,7 +1517,7 @@ function limiter(channels, rate) {
 let dhol = null; // the finished recording
 async function recordDhol() {
   try {
-    const rate = 48000, a = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, Math.ceil(rate * (BEAT[BEAT.length - 1][0] + 1.1)), rate);
+    const rate = 48000, a = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, Math.ceil(rate * (LAST_HIT + 1.1)), rate);
     const g = a.createGain(), hall = a.createConvolver(), wet = a.createGain(), glue = a.createDynamicsCompressor(), n = Math.floor(rate * .45), buf = a.createBuffer(2, n, rate);
     for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / rate / .085); } // a small echo, like a room
     hall.buffer = buf; wet.gain.value = .16; glue.threshold.value = -10; glue.ratio.value = 5; glue.attack.value = .004; glue.release.value = .12;
@@ -1515,11 +1530,22 @@ async function recordDhol() {
     const done = await a.startRendering(); limiter([done.getChannelData(0), done.getChannelData(1)], rate); dhol = done;
   } catch { dhol = null; } // a very old browser: no drum sound, but the page still opens
 }
-// He swings his arms in time. This part never makes a sound.
-let drumTimers = [];
-function swing(beat) {
-  drumTimers.forEach(clearTimeout);
-  drumTimers = calm.matches ? [] : beat.map(([t, c]) => setTimeout(() => { if (c !== 'h') strike('bass'); if (c !== 'b') strike('high'); }, t * 1000));
+/* He swings his arms in time. This part never makes a sound. Each arm gets ONE
+   animation for the whole beat, and the stick touches the drum exactly at each hit. */
+let drumming = [];
+function drumAlong(beat, wait = 0) {
+  drumming.forEach(a => a.cancel()); drumming = []; if (calm.matches) return;
+  const end = beat[beat.length - 1][0] + .4, play = (el, times, up, down) => {
+    const f = [{ offset: 0, transform: 'none' }]; let was = -1;
+    times.forEach(t => { const lift = Math.max(was + .045, t - .11); if (lift > 0) f.push({ offset: lift / end, transform: up }); f.push({ offset: t / end, transform: down }); was = t; });
+    f.push({ offset: Math.min(1, (was + .1) / end), transform: up }, { offset: 1, transform: 'none' }); if (times[0] === 0) f.shift();
+    drumming.push(el.animate(f, { duration: end * 1000, delay: wait * 1000 }));
+  };
+  const at = keys => beat.filter(h => keys.includes(h[1])).map(h => h[0]);
+  document.querySelectorAll('.dholi').forEach(d => {
+    play(d.querySelector('.arm-bass'), at('bB'), 'rotate(-10deg)', 'rotate(13deg)'); play(d.querySelector('.arm-high'), at('hB'), 'rotate(-8deg)', 'rotate(9deg)');
+    play(d.querySelector('.bob'), at('bB'), 'translateY(0) rotate(0deg)', 'translateY(5px) rotate(.8deg)');
+  });
 }
 /* The dhol SOUND. Only the opening calls this, nothing else on the page does.
    `gone` = seconds of the beat already over (0 = from the first beat). */
@@ -1527,11 +1553,6 @@ function playDhol(a, gone) {
   if (!dhol) return;
   const s = a.createBufferSource(); s.buffer = dhol; s.connect(a.out); s.start(a.currentTime + Math.max(0, -gone), Math.max(0, gone));
 }
-function strike(side) {
-  document.querySelectorAll('.dholi .arm-' + side).forEach(arm => { arm.getAnimations().forEach(x => x.cancel()); move(arm, [{ transform: 'rotate(-7deg)' }, { transform: `rotate(${side === 'bass' ? 13 : 9}deg)`, offset: .38, easing: 'ease-out' }, { transform: 'none' }], 185, { easing: 'ease-in' }); });
-  if (side === 'bass') document.querySelectorAll('.dholi .bob').forEach(b => move(b, [{ transform: 'none' }, { transform: 'translateY(5px) rotate(.8deg)', offset: .35 }, { transform: 'none' }], 230));
-}
-
 /* ------------------------------------------------------------------
    PART D: THE ORDER. This is the only place the maths happens.
 
@@ -1619,10 +1640,10 @@ function tidyBill() {
     l.leaving = true;
     setTimeout(async () => {
       const li = $(`#lines li[data-n="${l.n}"]`); l.fading = true;
-      if (li) { li.style.minHeight = 0; li.style.overflow = 'hidden'; await move(li, [{ height: li.offsetHeight + 'px', opacity: 1 }, { height: li.offsetHeight + 'px', opacity: 0, offset: .5 }, { height: 0, opacity: 0 }], 520); }
+      if (li) await move(li, [{ opacity: 1 }, { opacity: 0 }], 320); // then the gap closes by whole lines, so the writing stays on the ruled lines
       if (!lines.includes(l)) return;
       lines = lines.filter(x => x !== l);
-      if (!lines.length) drawBill(); else $(`#lines li[data-n="${l.n}"]`)?.remove();
+      if (!lines.length) drawBill(); else { $(`#lines li[data-n="${l.n}"]`)?.remove(); fitBill(); }
     }, CROSSED_FOR);
   });
 }
@@ -1639,8 +1660,8 @@ function butterDish() {
 }
 function addButter() {
   const dish = butterDish(); if (!dish || paid) { say('Add a curry, dal or bread first, then butter can go on top.'); return; }
-  const line = { n: ++lineNo, spot: dish.spot, butter: true, name: `Butter on ${dish.name.toLowerCase()}`, price: cents(BUTTER_PRICE) };
-  lines.push(line); sound.butter();
+  const line = { n: ++lineNo, spot: dish.spot, butter: true, name: `Butter on ${dish.name.toLowerCase().replace('amritsari', 'Amritsari')}`, price: cents(BUTTER_PRICE) };
+  lines.splice(lines.indexOf(dish) + 1, 0, line); sound.butter(); // on the bill it goes right under its dish
   say(`Butter added on ${dish.name}, ${money(line.price)}. Total ${money(total())}.`);
   refresh(line); react('happy', 'Butter makes it better!');
   const pat = $(`.slot[data-spot=${dish.spot}] .butter`);
@@ -1733,6 +1754,7 @@ function steam(level = 0) { // more spice, more steam
 }
 
 function refresh(newLine, rewritten) {
+  document.body.classList.toggle('paid', !!paid);
   // thali
   const st = spiceDish(), d = st && st !== 'next' ? st : null, spot = butterDish();
   MENU.forEach((s, i) => {
@@ -1765,7 +1787,7 @@ function refresh(newLine, rewritten) {
   document.querySelectorAll('.card').forEach(b => { b.setAttribute('aria-pressed', lines.some(l => !l.gone && l.id === b.dataset.id)); });
   const last = here === MENU.length - 1, filled = dishesIn(MENU[here]).length;
   $('#back').disabled = here === 0; $('#next').textContent = last ? 'Get the bill' : (filled ? 'Next: ' : 'Skip to ') + MENU[here + 1].title.toLowerCase();
-  $('#next').setAttribute('aria-disabled', last && !total());
+  $('#next').setAttribute('aria-disabled', last && !total()); if (paid) $('#next').textContent = 'New order';
   // butter button
   $('#controls').hidden = !!paid; $('#butterBtn').setAttribute('aria-disabled', !spot);
   $('#butterText').innerHTML = `Extra butter $${BUTTER_PRICE % 1 ? BUTTER_PRICE.toFixed(2) : BUTTER_PRICE}<small></small>`;
@@ -1780,35 +1802,57 @@ function refresh(newLine, rewritten) {
 
 function drawBill(newLine, rewritten) {
   const ul = $('#lines'), before = new Set([...ul.querySelectorAll('.gone')].map(e => +e.dataset.n));
-  ul.innerHTML = lines.length ? '' : '<li class="empty">Nothing here yet.<br>Pick an appetizer to begin!</li>';
+  ul.innerHTML = lines.length ? '' : '<li class="empty"><div class="line">Nothing here yet.</div><div class="line">Pick an appetizer to begin!</div></li>';
   lines.forEach(l => {
     if (l.fading) return;
-    const li = make('li', l.gone ? 'gone' : ''), words = make('span', 'words'), cost = make('span', 'cost'); li.dataset.n = l.n;
-    const a = make(l.gone ? 'del' : 'span'), b = make(l.gone ? 'del' : 'span'); a.textContent = lineText(l); b.textContent = money(l.price);
-    if (l.gone) words.append(make('span', 'only-heard', 'Crossed out: ')); words.append(a); cost.append(b); li.append(words, cost);
+    // line 1: name, price, remove button. Line 2: the spice, smaller and lighter.
+    const li = make('li', l.gone ? 'gone' : ''), row = make('div', 'line'), words = make('span', 'words'), cost = make('span', 'cost'); li.dataset.n = l.n;
+    const a = make(l.gone ? 'del' : 'span'), b = make(l.gone ? 'del' : 'span'), [whole, cts] = money(l.price).split('.'); a.textContent = l.butter ? 'Extra butter' : l.name; b.innerHTML = `${whole}<span class="cts">.${cts}</span>`;
+    if (l.gone) words.append(make('span', 'only-heard', 'Crossed out: ')); words.append(a); cost.append(b); row.append(words, cost); li.append(row);
     if (!l.gone && !paid) {
       const x = make('button', '', cross); x.type = 'button'; x.setAttribute('aria-label', `Remove ${l.name}`);
-      x.onclick = () => { removeLine(l.n); $('#billTitle').focus({ preventScroll: true }); }; li.append(x);
+      x.onclick = () => { removeLine(l.n); $('#billTitle').focus({ preventScroll: true }); }; row.append(x);
     }
+    let hot = null; if (l.spice !== undefined) { const r2 = make('div', 'line spicy'); hot = make('span', '', SPICE_LEVELS[l.spice]); r2.append(hot); li.append(r2); }
     ul.append(li);
-    if (l === newLine || l === rewritten) writeIn(li, words, cost);
+    if (l === newLine) writeIn(li, [a, b, hot]); else if (l === rewritten) writeIn(li, [hot]);
     if (l.gone && !before.has(l.n)) move(li, [{ clipPath: 'inset(0 0 0 0)', opacity: .3 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], 350);
   });
-  if (newLine) ul.scrollTop = ul.scrollHeight;
   const out = $('#total'), t = money(total());
   if (out.textContent !== t) { out.textContent = t; move(out, [{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], 380); }
   $('#seeBill').textContent = `Total ${t}`; $('#seeBill').setAttribute('aria-label', `Total ${t}. Open the bill`);
   $('#getBill').hidden = !!paid; $('#getBill').setAttribute('aria-disabled', !total());
   $('#again').hidden = $('#stamp').hidden = $('#paidNote').hidden = !paid;
+  fitBill(); if (newLine) showLine(newLine);
 }
 const PENCIL = '<svg viewBox="0 0 58 58" aria-hidden="true"><path d="M2 56l4-13 9 9z" fill="#f3d9ae"/><path d="M2 56l1.500-5 3.500 3.500z" fill="#222"/><path d="M6 43L42 7l9 9-36 36z" fill="#d8262f"/><path d="M9 46L45 10l3 3-36 36z" fill="#ff7a6a"/><path d="M42 7l4-4 9 9-4 4z" fill="#e9c46a"/></svg>';
-function writeIn(li, words, cost) { // the pencil runs along and the words appear behind it
-  sound.pencil(.1); if (calm.matches) return;
-  const p = make('span', 'pencil', PENCIL); li.append(p);
-  for (const el of [words, cost]) move(el, [{ clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% 0 -20% 0)' }], el === words ? 480 : 220, { delay: el === words ? 80 : 560, fill: 'backwards', easing: 'linear' });
-  move(p, [{ left: 0, transform: 'none' }, { left: '35%', transform: 'translateY(-5px)' }, { left: '66%', transform: 'none' }, { left: '80%', transform: 'translateY(-4px)' }, { left: '84%', opacity: 1 }, { left: '92%', transform: 'translate(14px,-18px)', opacity: 0 }], 960).then(() => p.remove());
+// Writes the parts one after the other, left to right, like a pen. All done in under half a second.
+function writeIn(li, parts) {
+  sound.pencil(); if (calm.matches) return;
+  const p = make('span', 'pencil', PENCIL), base = li.getBoundingClientRect(), all = parts.filter(Boolean), slow = all.map((_, i) => i ? 100 : all.length > 1 ? 200 : 260); li.append(p); let at = 0; const path = [], total = slow.reduce((a, b) => a + b);
+  all.forEach((el, i) => {
+    move(el, [{ clipPath: 'inset(-40% 100% -40% 0)' }, { clipPath: 'inset(-40% 0 -40% 0)' }], slow[i], { delay: at, fill: 'backwards', easing: 'linear' });
+    const x = el.offsetLeft, y = el.closest('.line').offsetTop, w = el.offsetWidth; path.push({ offset: at / total + (i ? .001 : 0), left: x + 'px', top: y + 'px' }); at += slow[i]; path.push({ offset: at / total, left: x + w + 'px', top: y + 'px' });
+  });
+  move(p, path, total, { easing: 'linear' }).then(() => p.remove()); if (!p.animate) p.remove();
 }
-
+/* Keeps the paper tidy: a name that is too long is written a little smaller so it
+   fits on its line, and the paper always shows a whole number of ruled lines. */
+const toEnd = () => { const l = lines.filter(x => !x.fading).pop(); if (l) showLine(l); };
+function showLine(l) { // scrolls the paper by whole lines until this one can be seen
+  const ul = $('#lines'), li = $(`#lines li[data-n="${l.n}"]`), lh = parseFloat(getComputedStyle(ul).getPropertyValue('--lh')); if (!li || !ul.clientHeight) return;
+  const top = li.offsetTop - ul.firstChild.offsetTop, low = top + li.offsetHeight - Math.floor(ul.clientHeight / lh) * lh;
+  ul.scrollTop = Math.round(Math.max(low, Math.min(top, ul.scrollTop)) / lh) * lh;
+}
+function fitBill() {
+  const ul = $('#lines'), low = ul.scrollTop + ul.clientHeight >= ul.scrollHeight - 12, at = ul.scrollTop; if (!ul.clientHeight) return; // still tucked away on a phone
+  ul.querySelectorAll('.words').forEach(w => {
+    const t = w.lastChild; t.style.fontSize = ''; const room = w.clientWidth, wide = t.offsetWidth;
+    if (wide > room) t.style.fontSize = Math.floor(parseFloat(getComputedStyle(t).fontSize) * room / (wide + 1) * 10) / 10 + 'px';
+  });
+  const lh = parseFloat(getComputedStyle(ul).getPropertyValue('--lh')); ul.style.marginBottom = (ul.clientHeight + (parseFloat(ul.style.marginBottom) || 0) - 6) % lh + 'px'; // 6 spare, for the tails of g and y
+  if (low) toEnd(); else ul.scrollTop = Math.round(at / lh) * lh;
+}
 /* ---- how each dish arrives ---- */
 function serve(spot, item) {
   const slot = $(`.slot[data-spot=${spot}]`), f = slot.querySelector('.food'), art = f.querySelector('canvas');
@@ -1837,7 +1881,7 @@ function react(mood, words, long = 1900) {
   moodTimer = setTimeout(() => o.setAttribute('class', ''), long);
 }
 function beat() { // he smiles and drums along, silently
-  const g = $('#dholi'); clearTimeout(beatTimer); g.classList.add('happy'); swing(BEAT_SHORT);
+  const g = $('#dholi'); clearTimeout(beatTimer); g.classList.add('happy'); drumAlong(BEAT_SHORT);
   beatTimer = setTimeout(() => g.classList.remove('happy'), 2300);
 }
 
@@ -1983,18 +2027,42 @@ function payQR() {
     <div class="row"><button type="button" class="quiet" id="undo">Back</button><button type="button" class="quiet main" id="stampIt">Pretend I paid</button></div>`);
   $('#undo').onclick = payChoice; $('#stampIt').onclick = () => finish('QR', total());
 }
+// How long will it take? The numbers are at the top of the file, in READY.
+function cookMinutes() {
+  const on = lines.filter(l => !l.gone && !l.butter), any = test => on.some(l => test(findItem(l.id)[1]));
+  return Math.min(READY.most, READY.start + READY.eachDish * on.length + (any(i => i.tandoor) ? READY.tandoor : 0) + (any(i => i.id === 'biryani') ? READY.biryani : 0));
+}
+// The clock time so many minutes from now, on this device, like "9:45 PM".
+const clockIn = minutes => new Date(Date.now() + minutes * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, ' ');
 function finish(way, gave) {
   if (paid) return;
-  paid = { way, gave, change: gave - total() }; pay.close(); lines = lines.filter(l => !l.gone);
-  $('#paidNote').textContent = way === 'cash' ? `Cash ${money(gave)}, change ${money(paid.change)}` : 'Pretend QR, nothing charged';
-  $('#nav').hidden = true; $('#stepTitle').textContent = 'Thank you!'; $('#where').textContent = '';
-  const box = $('#cards'); box.innerHTML = '<div class="bye"><span class="pic"></span><strong>Come back soon!</strong><p>Your table is always ready.</p></div>'; 
-  box.querySelector('.pic').append(copyOf(foodArt('mangolassi')));
-  react('happy cheers', 'Thank you! Cheers!', 6000);
+  const minutes = cookMinutes(), when = clockIn(minutes);
+  paid = { way, gave, change: gave - total(), minutes, when }; pay.close(); lines = lines.filter(l => !l.gone);
+  $('#paidNote').innerHTML = `<div class="line">${way === 'cash' ? `Cash ${money(gave)}, change ${money(paid.change)}` : 'Pretend QR, nothing charged'}</div><div class="line">Ready around ${when}</div>`;
+  $('#stepTitle').textContent = 'Thank you!'; $('#where').textContent = '';
+  $('#cards').innerHTML = `<div class="ready"><h3>Your thali will be ready in <b>${minutes} minutes</b></h3><p class="when">Around ${when}</p>
+    <div class="track"><i></i><ol><li>Order received</li><li>Cooking</li><li>Ready</li></ol></div><p class="fast">Demo: sped up</p></div>`;
+  react('happy cheers', 'Thank you! Cheers!', 4000);
   refresh(); showBill(true);
-  $('#tabs').hidden = true; $('#again').focus({ preventScroll: true }); sound.stamp(); $('#dholi').classList.add('happy'); setTimeout(() => swing(BEAT_SHORT), 450); beatTimer = setTimeout(() => $('#dholi').classList.remove('happy'), 4000);
+  $('#tabs').hidden = true; $('#again').focus({ preventScroll: true }); sound.stamp(); $('#dholi').classList.add('happy'); drumAlong(BEAT_SHORT, .45); beatTimer = setTimeout(() => $('#dholi').classList.remove('happy'), 4000);
   move($('#stamp'), [{ transform: 'translate(-50%,-50%) rotate(-28deg) scale(2.8)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(.94)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(1)' }], 420, { easing: 'ease-in' });
-  say(`Bill paid, just pretend. ${way === 'cash' ? `Your change is ${money(paid.change)}. ` : ''}Come back soon!`);
+  say(`Bill paid, just pretend. ${way === 'cash' ? `Your change is ${money(paid.change)}. ` : ''}Your thali will be ready in ${minutes} minutes, around ${when}.`);
+  cook(paid);
+}
+/* The kitchen. A real wait would be `minutes` long, but this is a demo, so the
+   three steps take about 12 seconds. A new order stops it at any time. */
+async function cook(order) {
+  const left = () => paid !== order, steps = [...document.querySelectorAll('.track li')], line = $('.track i');
+  const step = n => { steps.forEach((li, i) => { li.classList.toggle('done', i <= n); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); line.style.width = n * 33.333 + '%'; };
+  document.body.classList.add('cooking'); step(0);
+  move($('.ready'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 350, { delay: small.matches ? 0 : 450, fill: 'backwards' });
+  if (small.matches) { await wait(2200); if (left()) return; if (document.body.classList.contains('bill-open')) { showBill(false); $('#next').focus({ preventScroll: true }); } } // on a phone the stamped bill steps aside to show the card
+  move(line, [{ width: 0 }, { width: '33.333%' }], 4000, { easing: 'linear' }); await wait(4000); if (left()) return;
+  step(1); say('Your thali is cooking.');
+  move(line, [{ width: '33.333%' }, { width: '66.667%' }], 8000, { easing: 'linear' }); await wait(8000); if (left()) return;
+  step(2); document.body.classList.remove('cooking'); $('.ready').classList.add('now');
+  $('.ready h3').textContent = 'Your thali is ready, enjoy!'; sound.bell();
+  react('happy cheers', 'Your thali is ready, enjoy!', 6000); say('Your thali is ready, enjoy!');
 }
 // On phones the paper bill is tucked away until the total is tapped.
 // While it is open, everything behind it is switched off (inert).
@@ -2002,11 +2070,11 @@ const small = matchMedia('(max-width: 979px)');
 function showBill(open) {
   const on = open && small.matches; document.body.classList.toggle('bill-open', on); $('#shade').hidden = !on;
   ['#steps', '#counter', '#tray', '#controls'].forEach(q => { $(q).inert = on; });
-  if (on) { $('#billTitle').focus({ preventScroll: true }); $('#lines').scrollTop = $('#lines').scrollHeight; }
+  fitBill(); if (on) { $('#billTitle').focus({ preventScroll: true }); toEnd(); }
 }
 small.onchange = () => showBill(false);
 function newOrder() {
-  lines = []; paid = null; chosen = null; lastSpice = 0; for (const k in tabOf) delete tabOf[k]; $('#nav').hidden = false; $('#cards').style.cssText = ''; goTo(0); react('happy', 'Welcome back!');
+  lines = []; paid = null; chosen = null; lastSpice = 0; for (const k in tabOf) delete tabOf[k]; document.body.classList.remove('cooking'); goTo(0); react('happy', 'Welcome back!');
   showBill(false); say('New order started. Total $0.00.');
 }
 
@@ -2019,7 +2087,7 @@ function drawMute() {
 }
 $('#mute').onclick = () => { muted = !muted; if (ear) ear.out.gain.value = muted ? 0 : 1; try { localStorage.setItem('rangla-muted', muted ? 'yes' : 'no'); } catch {} drawMute(); if (muted) return; if (opening) { unlock(); joinBeat(); } else sound.clink(); };
 $('#back').onclick = () => goTo(here - 1);
-$('#next').onclick = () => here === MENU.length - 1 ? openPay() : goTo(here + 1);
+$('#next').onclick = () => paid ? newOrder() : here === MENU.length - 1 ? openPay() : goTo(here + 1);
 $('#butterBtn').onclick = addButter; $('#butterBtn').prepend(copyOf(foodArt('butter')));
 $('#keepBoth').onclick = () => $('#swap').close(); $('#getBill').onclick = openPay; $('#again').onclick = newOrder;
 $('#seeBill').onclick = () => showBill(true);
@@ -2031,14 +2099,14 @@ SPICE_LEVELS.forEach((n, i) => { const b = make('button', '', n); b.type = 'butt
 const decoration = k => { const [w, h, draw] = DECOR[k]; return `<svg class="d-${k}" viewBox="0 0 ${w} ${h}">${draw()}</svg>`; };
 $('#decor').innerHTML = ['umbrella', 'dhol', 'fan'].map(decoration).join(''); $('#truckBox').innerHTML = decoration('truck');
 document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; });
-new ResizeObserver(paintBed).observe($('#bed'));
+new ResizeObserver(paintBed).observe($('#bed')); new ResizeObserver(fitBill).observe($('#bill')); document.fonts?.ready.then(fitBill);
 
-/* THE OPENING. The sign drops in, he drums for about 3 seconds, then the dhaba
-   appears and he and the sign go to their places.
+/* THE OPENING. He plays one fast beat, and the dhaba appears on the last hit.
 
-   Many browsers block sound until you click, tap or press a key. So first we
-   ask: may we play? If yes, it runs by itself. If no (or if you muted the app
-   last time), it waits on the sign, and your first click starts it. */
+   Many browsers block sound until you click, tap or press a key. So we ask:
+   may we play? If yes, it runs by itself. If no (or if you muted the app last
+   time), it waits on the sign, and your first click starts it at once.
+   Everything is made ready while the page loads, the drum sound first of all. */
 let opening = true, beatStart = 0, heard = false;
 // Wake the sound up. True = it is really running, false = the browser said no.
 async function unlock(patience = 1500) {
@@ -2051,41 +2119,51 @@ function joinBeat() {
   if (heard || muted || !opening || !beatStart || !ear || ear.state !== 'running') return;
   heard = true; playDhol(ear, (performance.now() - beatStart) / 1000);
 }
-// Wait on the sign for the first click, tap or key. It is used up here, so it can not also choose food.
-function firstTouch(big) {
+// The first click, tap or key. It is used up here, so it can not also choose food.
+function firstTouch() {
   return new Promise(ok => {
-    document.body.classList.add('waiting'); $('#begin').textContent = 'Click anywhere to begin';
-    const bounce = calm.matches ? null : big.animate([{ translate: '0 0' }, { translate: '0 10px' }], { duration: 620, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+    const kinds = ['pointerdown', 'click', 'keydown'];
     const go = async e => {
-      if (e.target.closest?.('#mute')) return; // the sound button only turns sound on or off
+      if (e.target.closest?.('#mute')) { muteUsed = true; return; } // the sound button only turns sound on or off
+      if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return; // with a finger, sound is only allowed once it lifts
       if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey || /^(Tab|Escape|Shift|Control|Alt|AltGraph|Meta|CapsLock|F\d+)$/.test(e.key))) return; // Tab must still reach the sound button
-      e.preventDefault(); e.stopPropagation();
-      removeEventListener('click', go, true); removeEventListener('keydown', go, true);
-      if (!muted) await unlock();
-      document.body.classList.remove('waiting');
-      if (bounce) { const at = getComputedStyle(big).translate; bounce.cancel(); move(big, [{ translate: at }, { translate: '0 0' }], 140); }
+      if (e.type !== 'pointerdown') e.preventDefault(); e.stopPropagation();
+      if (!muted && !await unlock() && e.type === 'pointerdown') return; // not enough for this browser: the click that follows will do
       ok();
     };
-    addEventListener('click', go, true); addEventListener('keydown', go, true);
+    kinds.forEach(k => addEventListener(k, go, true)); stopListening = () => kinds.forEach(k => removeEventListener(k, go, true));
   });
 }
+let muteUsed = false, stopListening;
+// The browser may take a moment to say yes. If it does, start without a click.
+const allowed = () => new Promise(ok => { if (muted) return; const a = audio(); if (!a) return; const see = () => { if (a.state === 'running' && !muteUsed) ok(); }; a.addEventListener('statechange', see); see(); });
+const breathe = () => new Promise(ok => setTimeout(ok)); // lets the page draw and notice a click between big jobs
 async function openDhaba() {
   const w = $('#welcome'), big = w.querySelector('.dholi'), sign = w.querySelector('.plate'), behind = ['#steps', '#counter', '#trayArea', '#bill'];
   behind.forEach(q => { $(q).inert = true; });
-  document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; }); drawMute();
-  await wait(calm.matches ? 50 : 620); // show the sign and the drummer first, then do the heavy work
-  buildSteps(); buildTray(); shownNow().forEach(foodArt); buildCards(); refresh();
-  await recordDhol();
+  const mayStart = Promise.race([allowed(), firstTouch()]), drum = recordDhol(), blocked = muted ? Promise.resolve() : wait(350); let go = false; mayStart.then(() => { go = true; });
+  document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; }); drawMute(); await breathe();
+  buildSteps(); buildTray(); await breathe(); for (const id of shownNow()) { foodArt(id); await breathe(); } buildCards(); refresh();
+  await drum; await breathe();
   if (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true })); // opened in another tab: wait to be seen
-  if (muted || !await unlock(700)) await firstTouch(big);
-  big.classList.add('happy'); beatStart = performance.now() + 150; joinBeat(); setTimeout(() => swing(BEAT), 150); // a short breath, so the first hit is never late
-  await wait(BEAT[BEAT.length - 1][0] * 1000 + 570);
+  await Promise.race([mayStart, blocked]);
+  if (!go) {
+    document.body.classList.add('waiting'); $('#begin').textContent = 'Click anywhere to begin';
+    const bounce = calm.matches ? null : big.animate([{ translate: '0 0' }, { translate: '0 10px' }], { duration: 620, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+    await mayStart; document.body.classList.remove('waiting');
+    if (bounce) { const at = getComputedStyle(big).translate; bounce.cancel(); move(big, [{ translate: at }, { translate: '0 0' }], 140); }
+  }
+  stopListening(); // from here on, clicks belong to the dhaba again
+  // the first hit, now. `lag` is how long the speakers need, so his hands wait for the sound
+  const lag = !muted && ear ? Math.min(.2, ear.outputLatency || ear.baseLatency || 0) : 0;
+  beatStart = performance.now(); joinBeat(); big.classList.add('happy'); drumAlong(BEAT, lag);
+  await wait(beatStart + (LAST_HIT + lag) * 1000 - performance.now()); // the dhaba appears right on the last hit
   opening = false;
   if (!calm.matches) {
     document.body.classList.add('entering');
-    const go = (el, target) => { const a = el.getBoundingClientRect(), b = target.getBoundingClientRect(); return b.width ? move(el, [{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width},${b.height / a.height})` }], 850, { delay: 120, fill: 'both', easing: 'cubic-bezier(.5,0,.2,1)' }) : move(el, [{ opacity: 1 }, { opacity: 0 }], 400, { fill: 'both' }); };
-    ['#bed', '#trayArea', '#counter', '#bill', '#steps'].forEach((q, i) => move($(q), small.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }], 420, { delay: 120 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }));
-    await Promise.all([move(w.querySelector('.sky'), [{ opacity: 1 }, { opacity: 0 }], 500, { fill: 'both' }), go(big, $('#dholi')), go(sign, $('h1'))]);
+    const go = (el, target) => { const a = el.getBoundingClientRect(), b = target.getBoundingClientRect(); return b.width ? move(el, [{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width},${b.height / a.height})` }], 620, { fill: 'both', easing: 'cubic-bezier(.5,0,.2,1)' }) : move(el, [{ opacity: 1 }, { opacity: 0 }], 400, { fill: 'both' }); };
+    ['#bed', '#trayArea', '#counter', '#bill', '#steps'].forEach((q, i) => move($(q), small.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }], 260, { delay: i * 35, fill: 'backwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+    await Promise.all([move(w.querySelector('.sky'), [{ opacity: 1 }, { opacity: 0 }], 160, { fill: 'both' }), go(big, $('#dholi')), go(sign, $('h1'))]);
   }
   document.body.classList.remove('welcoming', 'entering'); w.remove(); behind.forEach(q => { $(q).inert = false; }); showBill(false);
   if (document.activeElement === document.body) $('#stepTitle').focus({ preventScroll: true });
