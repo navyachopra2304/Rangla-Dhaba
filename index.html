@@ -78,16 +78,17 @@ const MENU = [
    ================================================================== */
 :root {
   color-scheme: light;
-  --pink: #ee1f85; --yellow: #ffd21f; --blue: #1747b8; --blue-dark: #0c2a78; --teal: #0aa6a0; --orange: #ff7a1a; --purple: #6d2bb0; --lime: #a6d72b;
+  --pink: #f78fbf; --hot: #d3106f; --yellow: #ffd21f; --blue: #1747b8; --blue-dark: #0c2a78; --teal: #0aa6a0; --orange: #ff7a1a; --purple: #6d2bb0; --lime: #a6d72b;
   --cream: #fff8e6; --ink: #2a1036; --pen: #1f3f8f;
-  --edge: 18px; /* width of the yellow page border */
+  --edge: 10px; /* width of the yellow page border */
   --sign: 'Bowlby One', 'Arial Black', Impact, sans-serif;
   --body: 'Baloo Paaji 2', 'Trebuchet MS', system-ui, sans-serif;
   --hand: 'Kalam', 'Bradley Hand', 'Comic Sans MS', cursive;
 }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; min-height: 100vh; background: var(--pink) var(--wall); color: var(--ink); font: 500 16px/1.3 var(--body); position: relative; padding: var(--edge) var(--edge) calc(var(--edge) + 50px); overflow-x: clip; -webkit-tap-highlight-color: transparent; }
-body::after { content: ''; position: absolute; inset: 0 0 46px; border: var(--edge) solid var(--yellow); border-image: var(--frame) 20 round; box-shadow: inset 0 0 0 3px var(--ink), inset 0 6px 18px #5a003488; pointer-events: none; z-index: 8; }
+html, body { height: 100%; overflow: hidden; } /* the page itself never scrolls */
+body { margin: 0; background: var(--pink); color: var(--ink); font: 500 16px/1.3 var(--body); -webkit-tap-highlight-color: transparent; }
+#frame { position: fixed; inset: 0; border: var(--edge) solid var(--yellow); border-image: var(--frame) 20 round; box-shadow: inset 0 0 0 2px var(--ink); pointer-events: none; z-index: 8; }
 h1, h2, p, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -95,7 +96,7 @@ canvas { display: block; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 4px solid var(--blue-dark); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 [tabindex="-1"]:focus { outline: none; box-shadow: none; }
-.only-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.only-heard { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- blue scalloped nameplates with chunky yellow capitals ---- */
 .plate { --r: 9px; position: relative; display: inline-block; isolation: isolate; padding: 12px 24px 11px; font: 400 21px/1.05 var(--sign); text-transform: uppercase; letter-spacing: .5px; color: var(--yellow); text-shadow: 0 2px 0 var(--blue-dark), 0 3px 0 var(--ink); text-align: center; }
@@ -106,13 +107,22 @@ canvas { display: block; }
 .plate::after { background: radial-gradient(circle at 50% 0, #3f77f0, var(--blue) 65%); }
 
 /* ---- top of the page ---- */
-#tassels { position: absolute; inset: var(--edge) var(--edge) auto; height: 74px; background: var(--tassels) 50% 0 / 180px 74px repeat-x; z-index: 0; }
-header { position: relative; padding-right: 60px !important; height: 168px; display: flex; align-items: flex-end; justify-content: center; z-index: 2; padding: 0 0 10px; }
-.sign { text-align: center; margin: 0 6px; }
-h1.plate { --r: 14px; font-size: 53px; padding: 24px 40px 21px; white-space: nowrap; text-shadow: 0 2px 0 #ff9d1a, 0 4px 0 #e0127a, 0 6px 0 var(--ink); -webkit-text-stroke: 1px #ffe98a; }
-.tagline { display: inline-block; position: relative; margin-top: -7px; padding: 5px 16px 3px; background: var(--lime); border: 3px solid var(--ink); border-radius: 99px; font-weight: 700; font-size: 16px; line-height: 1.1; z-index: 2; }
-#auntie, #drummer { height: 150px; margin-bottom: -13px; flex: none; }
-#mute { position: absolute; top: 10px; right: 10px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 50px; padding: 0; min-height: 48px; }
+header { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+h1.plate { --r: 11px; font-size: clamp(27px, 5.2vh, 46px); padding: .48em .8em .42em; white-space: nowrap; flex: none; text-shadow: 0 2px 0 #ff9d1a, 0 3px 0 #e0127a, 0 5px 0 var(--ink); -webkit-text-stroke: 1px #ffe98a; margin-left: 164px; }
+.tools { display: flex; align-items: center; gap: 10px; flex: none; }
+.demo { width: fit-content; padding: 6px 12px 4px; background: var(--ink); color: var(--yellow); border-radius: 99px; font-weight: 700; font-size: 15px; line-height: 1.15; }
+#mute { display: flex; align-items: center; justify-content: center; width: 46px; padding: 0; min-height: 44px; flex: none; }
+
+/* ---- the 4 decorations: tucked behind the edges, always behind everything ---- */
+#decor { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+#decor svg { position: absolute; height: auto; rotate: var(--tilt); animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.6deg) } to { transform: rotate(1.6deg) } }
+.d-umbrella { --tilt: 15deg; width: 205px; right: -42px; top: -8px; transform-origin: 50% 0; }
+.d-dhol { --tilt: 20deg; width: 128px; right: -40px; top: calc(50% - 78px); animation-duration: 8.5s !important; }
+.d-fan { --tilt: -24deg; width: 104px; left: -24px; top: 14px; transform-origin: 50% 100%; animation-duration: 9s !important; }
+.d-truck { --tilt: -3deg; width: 168px; animation: none !important; }
+#truckBox { position: absolute; left: 0; bottom: -22px; width: 168px; height: 82px; z-index: -1; pointer-events: none; animation: roll 6s ease-in-out infinite alternate; } #truckBox svg { rotate: -3deg; width: 100%; height: auto; display: block; }
+@keyframes roll { from { transform: translateX(-3px) } to { transform: translateX(4px) } }
 
 /* people change expression when a "mood" class is added */
 .eyes-happy, .mouth-open { display: none; }
@@ -123,16 +133,20 @@ h1.plate { --r: 14px; font-size: 53px; padding: 24px 40px 21px; white-space: now
 .happy .head, .wow .head { animation: nod .5s ease-in-out 2; transform-origin: 50% 80%; transform-box: fill-box; }
 .arm { transform-origin: 190px 195px; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .happy .arm { transform: translateY(-9px) rotate(-7deg); } .cheers .arm { transform: translateY(-17px) rotate(-13deg); }
-.wave { transform-origin: 20px 165px; } .happy .wave { animation: wave .45s ease-in-out 4; }
-.stick1, .stick2 { transform-origin: 40px 150px; } .stick2 { transform-origin: 160px 150px; }
-.happy .stick1 { animation: beat .24s ease-in-out 7; } .happy .stick2 { animation: beat2 .24s ease-in-out .12s 7; }
+.wave { transform-origin: 24px 205px; } .happy .wave { animation: wave .45s ease-in-out 4; }
+/* the girl blinks now and then; her parandi and earrings swing when food lands */
+.eye { transform-box: fill-box; transform-origin: 50% 40%; animation: blink 4.6s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: none } 96% { transform: scaleY(.06) } }
+.parandi { transform-origin: 164px 158px; animation: hang 5s ease-in-out infinite alternate; }
+@keyframes hang { from { transform: rotate(-1deg) } to { transform: rotate(1.4deg) } }
+.happy .parandi { animation: swing 2.2s ease-out; } .happy .jhumka { animation: swing 1.6s ease-out; }
+@keyframes swing { 0% { transform: none } 15% { transform: rotate(9deg) } 35% { transform: rotate(-8deg) } 55% { transform: rotate(5deg) } 75% { transform: rotate(-3deg) } 100% { transform: none } }
 @keyframes nod { 50% { transform: translateY(4px) rotate(2deg) } }
 @keyframes wave { 50% { transform: rotate(14deg) } }
-@keyframes beat { 50% { transform: rotate(13deg) } } @keyframes beat2 { 50% { transform: rotate(-13deg) } }
-#host { position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; height: 208px; pointer-events: none; z-index: -1; }
-#owner { height: 208px; position: absolute; left: 4px; bottom: 0; }
-#bubble { position: absolute; left: 238px; top: 6px; width: 112px; padding: 9px 8px 7px; background: #fff; border: 3px solid var(--ink); border-radius: 18px; font-weight: 700; font-size: 16px; line-height: 1.1; text-align: center; }
-#bubble::before { content: ''; position: absolute; left: -13px; top: 50px; width: 18px; height: 14px; background: var(--ink); clip-path: polygon(0 100%, 100% 0, 100% 80%); }
+#host { position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; height: var(--owner); pointer-events: none; z-index: -1; }
+#owner { height: 100%; position: absolute; left: 34px; bottom: 0; }
+#bubble { position: absolute; left: calc(34px + var(--owner) * 1.18); right: 0; top: 0; width: fit-content; max-width: 124px; padding: 7px 8px 5px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; font-weight: 700; font-size: 15px; line-height: 1.1; text-align: center; }
+#girl { grid-area: side; align-self: end; justify-self: end; width: auto; height: min(275px, 43vh); max-width: 100%; margin-bottom: -2px; z-index: 2; pointer-events: none; }
 
 /* ---- buttons painted like truck panels ---- */
 .btn { min-height: 46px; padding: 7px 18px 5px; border: 3px solid var(--ink); border-radius: 14px; font-weight: 700; font-size: 17px; line-height: 1.15; background: linear-gradient(#ffe25e, var(--yellow) 60%, #f2b400); box-shadow: 0 4px 0 var(--ink); transition: transform .12s; }
@@ -143,53 +157,58 @@ h1.plate { --r: 14px; font-size: 53px; padding: 24px 40px 21px; white-space: now
 .btn:focus-visible { outline-offset: 4px; }
 
 /* ---- the 6 steps ---- */
-#steps { position: relative; z-index: 2; }
-#steps ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px; border-radius: 18px; background: var(--purple); border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px var(--yellow), 0 5px 0 #7a0a4577; }
-#steps button { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: none; color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+#steps { grid-area: steps; position: relative; z-index: 2; }
+#steps ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: var(--purple); border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px var(--yellow), 0 3px 0 #7a0a4555; }
+#steps button { width: 100%; min-height: 36px; border: 0; border-radius: 11px; background: none; color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 #steps button:hover { background: #ffffff22; }
 #steps button[aria-current] { background: var(--yellow); color: var(--ink); }
-#steps .dot { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--purple); border: 2px solid var(--ink); padding-top: 2px; }
-#steps .dot canvas { width: 28px; height: 28px; object-fit: contain; margin-top: -2px; }
+#steps .dot { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--purple); border: 2px solid var(--ink); padding-top: 2px; }
+#steps .dot canvas { width: 24px; height: 24px; object-fit: contain; margin-top: -2px; }
 
-/* ---- layout: menu | tray | bill ---- */
-.wrap { max-width: 1340px; margin: 0 auto; padding: 0 14px; }
-main { margin-top: 16px; display: grid; gap: 0 20px; grid-template-columns: 358px minmax(0, 1fr) 300px; position: relative; z-index: 2; }
-@media (min-width: 1121px) { header, #steps { margin-left: 378px; } }
-#bed { grid-area: 1 / 2 / 2 / 4; position: relative; filter: drop-shadow(0 10px 8px #5a003488); }
+/* ---- layout: everything fits in one window ----
+   The tray is the only thing that stretches. Its width is worked out from
+   the height that is left (and the width that is left), so nothing spills over. */
+:root { --pad: 18px; --gap: 9px; --head: clamp(58px, 11vh, 104px); --bar: 50px; --owner: clamp(140px, 25vh, 230px); --menu: 322px; --paper: 262px; --side: 172px; --ctl: 92px;
+  --main: calc(100dvh - 2 * var(--pad) - var(--head) - var(--bar) - 2 * var(--gap));
+  --tray: min(calc((var(--main) - 64px - var(--ctl)) * 1.4468), calc(100vw - 2 * var(--pad) - var(--menu) - var(--paper) - var(--side) - 104px), 780px); }
+.wrap { position: relative; z-index: 1; height: 100dvh; padding: var(--pad); display: grid; justify-content: center; column-gap: 16px; row-gap: var(--gap);
+  grid-template: 'menu head head side' var(--head) 'menu steps steps side' var(--bar) 'menu tray bill side' minmax(0, 1fr) / var(--menu) calc(var(--tray) + 42px) calc(var(--paper) + 14px) var(--side); }
+main { display: contents; }
+#bed { grid-area: 3 / 2 / 4 / 4; position: relative; filter: drop-shadow(0 7px 6px #5a003455); }
 #bed canvas { position: absolute; width: 100%; height: 100%; }
-#counter { grid-area: 1 / 1; }
+#counter { grid-area: menu; margin-top: var(--owner); min-height: 0; }
 #counter, #trayArea { position: relative; z-index: 1; }
-#trayArea { grid-area: 1 / 2; padding: 40px 0 38px 42px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-#bill { grid-area: 1 / 3; margin: 36px 40px 38px 0; z-index: 1; }
+#trayArea { grid-area: tray; padding: 28px 8px 28px 34px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+#bill { grid-area: bill; margin: 27px 30px 29px 0; z-index: 1; min-height: 0; }
 
 /* ---- menu counter ---- */
 .panel { background: var(--cream); border-radius: 18px; border: 3px solid var(--ink); position: relative; box-shadow: inset 0 0 0 4px var(--teal), 0 6px 0 #7a0a4577; }
-#counter { display: flex; flex-direction: column; gap: 7px; padding: 0 13px 13px; }
+#counter { display: flex; flex-direction: column; gap: 6px; padding: 0 11px 12px; }
 .headrow { display: flex; flex-direction: column; align-items: center; margin: -9px -6px 0; }
-#counter h2 { font-size: 20px; padding: 13px 20px 11px; }
-.where { font-size: 14px; display: flex; gap: 14px; justify-content: center; margin-top: 7px; font-weight: 700; }
+#counter h2 { font-size: 17px; padding: 10px 18px 8px; --r: 8px; }
+.where { font-size: 14px; display: flex; gap: 14px; justify-content: center; margin-top: 5px; font-weight: 700; }
 .leaf { width: 17px; height: 17px; vertical-align: -3px; flex: none; }
-#cards { display: grid; gap: 6px; flex: 1; }
-.card { --c: var(--lime); position: relative; width: 100%; min-height: 77px; display: grid; grid-template-columns: 98px 1fr auto; align-items: center; gap: 9px; text-align: left; border: 2.5px solid var(--ink); border-radius: 14px; padding: 0 9px 0 0; background: #fff; box-shadow: 0 3px 0 var(--ink); transition: transform .15s; overflow: hidden; }
+#cards { display: grid; gap: 6px; flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(max-content, 1fr); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 4px 2px; margin: 0 -4px 0 -2px; scrollbar-width: thin; scrollbar-color: var(--purple) #0000; }
+.card { --c: var(--lime); position: relative; width: 100%; min-height: 60px; display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 9px; text-align: left; border: 2.5px solid var(--ink); border-radius: 14px; padding: 0 9px 0 0; background: #fff; box-shadow: 0 3px 0 var(--ink); transition: transform .15s; overflow: hidden; }
 .card:nth-child(5n+2) { --c: var(--orange); } .card:nth-child(5n+3) { --c: #2fd0c8; } .card:nth-child(5n+4) { --c: #b98aec; } .card:nth-child(5n) { --c: #ff8cc0; }
-.card:hover { transform: translateY(-2px); }
+.card:hover { filter: brightness(1.04); }
 .card[aria-pressed=true] { background: #e6f7b8; box-shadow: inset 0 0 0 3px #4c8a1e, 0 3px 0 var(--ink); }
-.pic { position: relative; height: 100%; min-height: 72px; touch-action: none; cursor: grab; background: radial-gradient(circle, #fff9 0 34%, #0000 70%), var(--c); }
+.pic { position: relative; height: 100%; min-height: 54px; touch-action: none; cursor: grab; background: radial-gradient(circle, #fff9 0 34%, #0000 70%), var(--c); }
 .pic canvas { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; pointer-events: none; }
-.pic .leaf { position: absolute; left: 4px; top: 4px; width: 25px; height: 25px; padding: 4px; background: #fff; border: 2px solid #1d5a16; border-radius: 50%; pointer-events: none; z-index: 1; }
-.card b { display: block; font-size: 17px; line-height: 1.08; }
+.pic .leaf { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; padding: 3px; background: #fff; border: 2px solid #1d5a16; border-radius: 50%; pointer-events: none; z-index: 1; }
+.card b { display: block; font-size: 16px; line-height: 1.08; }
 .card .about { display: block; font-size: 14px; line-height: 1.12; margin-top: 2px; color: #4b3355; }
 .price { padding: 4px 8px 2px; border-radius: 9px; background: var(--purple); color: #fff; font-weight: 700; font-size: 16px; }
 .card[aria-pressed=true] .price { background: #376b12; }
 .nav { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 2px; }
-.bye { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; padding: 10px; }
-.bye strong { font: 400 33px/1.1 var(--sign); text-transform: uppercase; color: var(--pink); text-shadow: 2px 2px 0 var(--yellow), 3px 4px 0 var(--ink); }
-.bye .pic { width: 210px; height: 200px; background: none; touch-action: auto; cursor: auto; }
+.bye { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; padding: 10px; }
+.bye strong { font: 400 33px/1.1 var(--sign); text-transform: uppercase; color: var(--hot); text-shadow: 2px 2px 0 var(--yellow), 3px 4px 0 var(--ink); }
+.bye .pic { width: 190px; height: min(200px, 24vh); min-height: 0; background: none; touch-action: auto; cursor: auto; }
 
 /* ---- the steel tray ---- */
-#tray { position: relative; aspect-ratio: 680 / 470; width: 100%; max-width: 680px; margin: 0 auto; container-type: inline-size; }
+#tray { position: relative; aspect-ratio: 680 / 470; width: var(--tray); flex: none; margin: 0 auto; container-type: inline-size; }
 #tray > canvas { position: absolute; width: 100%; height: 100%; filter: drop-shadow(3px 11px 8px #2a0c00aa); }
-#tray.ready::after { content: ''; position: absolute; inset: -7px; border-radius: 8%; border: 5px dashed var(--pink); pointer-events: none; z-index: 9; }
+#tray.ready::after { content: ''; position: absolute; inset: -7px; border-radius: 8%; border: 5px dashed var(--hot); pointer-events: none; z-index: 9; }
 .slot { position: absolute; display: grid; place-items: center; border-radius: 16%; }
 .slot .label { font: 400 max(12px, 3.3cqw)/1 var(--sign); text-transform: uppercase; color: #6a5d58; text-shadow: 0 1px 0 #fff9; }
 .slot.now .label { color: #b00c62; }
@@ -214,14 +233,14 @@ main { margin-top: 16px; display: grid; gap: 0 20px; grid-template-columns: 358p
 .spark { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--orange); z-index: 8; pointer-events: none; }
 
 /* ---- spice lever and butter ---- */
-#controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; width: 100%; max-width: 680px; margin: 0 auto; align-items: stretch; }
-#lever { position: relative; display: flex; flex-direction: column; justify-content: center; border: 3px solid var(--ink); border-radius: 18px; background: linear-gradient(#12bdb6, #07807b); box-shadow: inset 0 0 0 3px var(--yellow), 0 4px 0 var(--ink); padding: 7px 10px 6px; color: #fff; }
+#controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; width: 100%; max-width: 640px; height: var(--ctl); flex: none; margin: 0 auto; align-items: stretch; }
+#lever { position: relative; display: flex; flex-direction: column; justify-content: center; border: 3px solid var(--ink); border-radius: 18px; background: linear-gradient(#12bdb6, #07807b); box-shadow: inset 0 0 0 3px var(--yellow), 0 4px 0 var(--ink); padding: 3px 10px 4px; color: #fff; }
 #lever .what { display: block; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track { position: relative; height: 46px; margin-top: 11px; }
-.groove { position: absolute; left: 7%; right: 7%; top: 24px; height: 13px; border-radius: 9px; border: 3px solid var(--ink); background: linear-gradient(90deg, var(--lime), var(--yellow) 36%, var(--orange) 68%, #e3170f); }
-.stop { position: absolute; top: 20px; width: 21px; height: 21px; margin-left: -10.5px; border-radius: 50%; background: var(--cream); border: 3px solid var(--ink); }
+.track { position: relative; height: 38px; margin-top: 5px; }
+.groove { position: absolute; left: 7%; right: 7%; top: 20px; height: 12px; border-radius: 9px; border: 3px solid var(--ink); background: linear-gradient(90deg, var(--lime), var(--yellow) 36%, var(--orange) 68%, #e3170f); }
+.stop { position: absolute; top: 16px; width: 20px; height: 20px; margin-left: -10.5px; border-radius: 50%; background: var(--cream); border: 3px solid var(--ink); }
 .stick { position: absolute; top: 0; left: calc(12.5% + 25% * var(--at, 0)); width: 0; height: 100%; transition: left .32s cubic-bezier(.3, 1.5, .5, 1); }
-.stick svg { position: absolute; left: -27px; top: -15px; width: 54px; height: 62px; overflow: visible; transform-origin: 50% 80%; transform: rotate(calc((var(--at, 0) - 1.5) * 9deg)); transition: transform .32s; }
+.stick svg { position: absolute; left: -23px; top: -13px; width: 46px; height: 53px; overflow: visible; transform-origin: 50% 80%; transform: rotate(calc((var(--at, 0) - 1.5) * 9deg)); transition: transform .32s; }
 .names { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; text-align: center; font-weight: 700; font-size: 14px; line-height: 1; }
 .names span { padding: 4px 0 1px; border-radius: 8px; white-space: nowrap; }
 .names .on { background: var(--ink); color: var(--yellow); }
@@ -231,60 +250,52 @@ main { margin-top: 16px; display: grid; gap: 0 20px; grid-template-columns: 358p
 .track-box { container-type: inline-size; position: static; }
 #lever:focus-within:has(:focus-visible) { outline: 4px solid var(--blue-dark); outline-offset: 3px; }
 #lever.idle { background: linear-gradient(#8fb5b2, #6a8c8a); } #lever.idle .stick, #lever.idle .groove { filter: saturate(.35); } #lever.idle #spice { cursor: not-allowed; }
-#butterBtn { display: grid; justify-items: center; align-content: center; padding: 2px 12px 3px; width: 142px; }
-#butterBtn canvas { width: 62px; height: 46px; object-fit: contain; }
+#butterBtn { display: grid; justify-items: center; align-content: center; padding: 0 6px; width: 132px; font-size: 16px; }
+#butterBtn canvas { width: 46px; height: 32px; object-fit: contain; }
 #butterBtn small { display: block; font-size: 13px; font-weight: 500; line-height: 1.05; }
 
 /* ---- the paper bill pad ---- */
-#bill { position: relative; display: flex; flex-direction: column; background: linear-gradient(#fffef6, #fdf3d8); transform: rotate(1.2deg); border-radius: 4px 4px 3px 3px; box-shadow: 0 1px 0 #d9c698, 2px 4px 0 #f5e8c4, 2px 5px 0 #cdb888, 4px 8px 0 #f3e4bd, 4px 9px 0 #c4ad7a, 10px 18px 18px #2a0c0088; padding: 39px 10px 14px; }
-#bill::before { content: ''; position: absolute; inset: 0 0 auto; height: 30px; border-radius: 4px 4px 0 0; background: linear-gradient(#0002, #0000 30%, #0003), var(--stitch) 50% 2px / 48px 24px, var(--purple); box-shadow: 0 2px 3px #0005; }
-#bill h2 { align-self: center; font-size: 18px; padding: 10px 18px 8px; }
-#bill .sub { text-align: center; font-size: 14px; border-bottom: 2px solid var(--purple); padding: 6px 0 2px; }
-#lines { --lh: 32px; flex: 1 1 226px; min-height: 226px; max-height: 330px; overflow-y: auto; background: repeating-linear-gradient(#0000 0 calc(var(--lh) - 1px), #7aa3c477 calc(var(--lh) - 1px) var(--lh)) local; font: 400 16.5px/1 var(--hand); color: var(--pen); }
+#bill { position: relative; display: flex; flex-direction: column; background: linear-gradient(#fffef6, #fdf3d8); transform: rotate(1.2deg); border-radius: 4px 4px 3px 3px; box-shadow: 0 1px 0 #d9c698, 2px 4px 0 #f5e8c4, 2px 5px 0 #cdb888, 4px 8px 0 #f3e4bd, 4px 9px 0 #c4ad7a, 10px 18px 18px #2a0c0088; padding: 33px 10px 11px; }
+#bill::before { content: ''; position: absolute; inset: 0 0 auto; height: 26px; border-radius: 4px 4px 0 0; background: linear-gradient(#0002, #0000 30%, #0003), var(--stitch) 50% 1px / 48px 24px, var(--purple); box-shadow: 0 2px 3px #0005; }
+#bill h2 { align-self: center; font-size: 16px; padding: 9px 16px 7px; --r: 7px; }
+#bill .sub { border-bottom: 2px solid var(--purple); height: 9px; font-size: 0; }
+#closeBill { display: none; }
+#lines { --lh: 30px; flex: 1 1 0; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: repeating-linear-gradient(#0000 0 calc(var(--lh) - 1px), #7aa3c477 calc(var(--lh) - 1px) var(--lh)) local; font: 400 16.5px/1 var(--hand); color: var(--pen); }
 #lines li { display: grid; grid-template-columns: 1fr auto 28px; align-items: center; min-height: var(--lh); position: relative; padding-left: 3px; gap: 3px; }
 #lines .words { padding-top: 5px; }
 #lines .cost { padding-top: 5px; font-weight: 700; }
 #lines li.gone { color: #75606a; }
 #lines li.gone::after { content: ''; position: absolute; left: 0; right: 30px; top: 50%; height: 9px; margin-top: -4px; background: var(--strike) 0 50% / 100% 100% no-repeat; }
 #lines del { text-decoration: none; }
-#lines li button { width: 28px; height: 32px; padding: 0; border: 0; background: none; display: grid; place-items: center; border-radius: 6px; }
+#lines li button { width: 28px; height: 30px; padding: 0; border: 0; background: none; display: grid; place-items: center; border-radius: 6px; }
 #lines li button svg { width: 12px; height: 12px; stroke: #c30f4f; stroke-width: 3; stroke-linecap: round; }
 #lines li button:hover { background: #c30f4f22; }
 #lines .empty { display: block; padding: 4px; color: #6a5a6e; line-height: var(--lh); font-size: 17px; }
 .pencil { position: absolute; width: 58px; height: 58px; bottom: 4px; pointer-events: none; z-index: 5; }
-.sum { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--purple); border-bottom: 5px double var(--purple); padding: 8px 4px 1px; margin-bottom: 11px; font: 700 24px/1.1 var(--hand); color: var(--pen); }
+.sum { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--purple); border-bottom: 5px double var(--purple); padding: 5px 4px 0; margin-bottom: 9px; font: 700 23px/1.1 var(--hand); color: var(--pen); }
 .sum output { font-size: 30px; display: inline-block; }
 #paidNote { font: 400 16px/1.2 var(--hand); color: var(--pen); margin: -6px 4px 8px; }
 #stamp { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-14deg); border: 6px solid #d3122b; color: #d3122b; border-radius: 12px; padding: 11px 16px 8px; text-align: center; font: 400 52px/.95 var(--sign); background: #fffaead9; box-shadow: inset 0 0 0 3px #fffaea, inset 0 0 0 5px #d3122b; z-index: 6; white-space: nowrap; }
 #stamp small { display: block; font-size: 17px; line-height: 1.5; }
 
-/* ---- collage strip and edges ---- */
-#collage { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 26px 26px 16px; position: relative; z-index: 1; }
-#collage svg { flex: 0 1 auto; height: auto; max-height: 190px; filter: drop-shadow(0 5px 0 #7a0a4566); }
-.d-truck { width: 330px; } .d-umbrella { width: 185px; } .d-fan { width: 122px; } .d-dhol { width: 150px; } .d-jutti { width: 160px; } .d-shades { width: 175px; align-self: center; }
-
-/* ---- always-on notice ---- */
-#demoBar { position: fixed; inset: auto 0 0; z-index: 20; min-height: 46px; padding: 6px max(16px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--ink); color: var(--yellow); border-top: 3px solid var(--yellow); font-weight: 700; }
-#demoBar button { display: none; }
-
 /* ---- pretend payment ---- */
-dialog { width: min(720px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); overflow: auto; padding: 44px 24px 20px; color: var(--ink); margin: auto; }
+dialog { width: min(700px, calc(100vw - 20px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 40px 22px 14px; color: var(--ink); margin: auto; }
 dialog.panel { box-shadow: inset 0 0 0 5px var(--teal); background: var(--stitch) 50% 5px / 48px 24px repeat-x, var(--cream); }
-dialog h2 { font-size: 23px; }
+.payhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 4px 14px; }
+dialog h2 { font-size: 20px; }
 dialog::backdrop { background: #3a0526d9; }
-.demo { width: fit-content; margin: 13px 0 14px; padding: 5px 12px 3px; background: var(--ink); color: var(--yellow); border-radius: 8px; font-weight: 700; }
 .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 4px 2px 20px; }
 .ways .btn { display: grid; justify-items: center; gap: 8px; padding: 16px 8px 12px; font: 400 24px var(--sign); }
 .ways .btn + .btn { background: linear-gradient(#c9ef62, var(--lime)); }
 .ways svg { width: 140px; height: 92px; }
-.row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin: 18px 2px 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin: 14px 2px 5px; }
 #notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: center; justify-items: center; }
 .note { border: 0; padding: 0; background: none; border-radius: 9px; touch-action: none; cursor: grab; width: 100%; }
 .note.round { width: 74px; border-radius: 50%; }
 .note svg, .change svg { display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 1px #0004); pointer-events: none; }
 .note:disabled { opacity: .4; cursor: not-allowed; }
-#cashbox { position: relative; margin-top: 16px; min-height: 148px; border-radius: 16px; padding: 14px; background: linear-gradient(#ff9440, #e85f0a); border: 3px solid var(--ink); box-shadow: inset 0 0 0 4px var(--yellow), inset 0 0 0 7px var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-#cashbox.ready { outline: 5px dashed var(--pink); outline-offset: 3px; }
+#cashbox { position: relative; margin-top: 12px; min-height: 148px; border-radius: 16px; padding: 14px; background: linear-gradient(#ff9440, #e85f0a); border: 3px solid var(--ink); box-shadow: inset 0 0 0 4px var(--yellow), inset 0 0 0 7px var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#cashbox.ready { outline: 5px dashed var(--hot); outline-offset: 3px; }
 .pile { position: relative; min-height: 116px; border-radius: 9px; background: #33113f; box-shadow: inset 0 5px 12px #000; overflow: hidden; color: #fff; }
 .pile > span { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 10px; }
 .pile div { position: absolute; width: 122px; left: 50%; top: 50%; } .pile .c { width: 48px; }
@@ -301,69 +312,61 @@ dialog::backdrop { background: #3a0526d9; }
 .ghost { position: fixed; left: 0; top: 0; z-index: 99; pointer-events: none; width: 150px; margin: -65px 0 0 -75px; filter: drop-shadow(4px 14px 6px #0006); }
 .ghost canvas, .ghost svg { width: 100%; height: auto; }
 
-/* ---- wide screens: decorations move out to the side walls ---- */
-@media (min-width: 1720px) {
-  #collage { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; padding: 0; }
-  #collage svg { position: absolute; }
-  .d-umbrella { left: 26px; top: 130px; } .d-dhol { left: 40px; top: 440px; } .d-jutti { left: 34px; top: 640px; }
-  .d-fan { right: 48px; top: 120px; } .d-shades { right: 28px; top: 390px; } .d-truck { width: 185px; right: 22px; top: 560px; }
+/* ---- bigger computer windows ---- */
+@media (min-width: 1500px) { :root { --paper: 284px; --menu: 340px; --side: 200px; } #girl { height: min(330px, 42vh); } }
+@media (min-width: 1500px) and (min-height: 850px) {
+  :root { --menu: 366px; --side: 215px; --ctl: 104px; --bar: 58px; } #steps button { min-height: 44px; } .card { grid-template-columns: 104px 1fr auto; } .card b { font-size: 18px; } .card .about { font-size: 15px; }
+  #counter h2 { font-size: 20px; } h1.plate { margin-left: 238px; } #truckBox { width: 215px; height: 105px; left: 16px; } .d-umbrella { width: 270px; right: -30px; } .d-fan { width: 150px; left: -20px; top: 60px; } .d-dhol { width: 175px; top: auto; bottom: 330px; right: -40px; } #lines { font-size: 18px; --lh: 34px; }
 }
-/* ---- short laptop screens: squeeze so everything fits at once ---- */
-@media (min-width: 1121px) and (max-height: 880px) {
-  header { height: 128px; padding-bottom: 8px; } #auntie, #drummer { height: 122px; margin-bottom: -11px; }
-  h1.plate { font-size: 42px; padding: 19px 34px 18px; --r: 12px; } .tagline { font-size: 15px; padding: 4px 14px 2px; }
-  #tassels { height: 50px; background-size: 122px 50px; }
-  #host, #owner { height: 186px; } #bubble { left: 218px; width: 132px; }
-  main { margin-top: 12px; } #trayArea { padding: 34px 0 32px 38px; gap: 10px; } #bill { margin: 30px 36px 34px 0; padding-top: 36px; }
-  .card { min-height: 73px; } .pic { min-height: 68px; } #counter h2 { font-size: 18px; padding: 11px 18px 9px; } .where { margin-top: 5px; }
-  #lines { --lh: 30px; min-height: 212px; flex-basis: 212px; } #lines li button { height: 30px; }
-}
-/* ---- tablets ---- */
-@media (max-width: 1120px) {
-  main { grid-template-columns: minmax(0, 1fr) 280px; row-gap: 118px; }
-  #bed { grid-area: 1 / 1 / 2 / 3; } #trayArea { grid-area: 1 / 1; padding: 40px 0 40px 38px; }
-  #bill { grid-area: 1 / 2; margin: 36px 38px 38px 0; } #counter { grid-area: 2 / 1 / 3 / 3; }
-  #lines { max-height: none; } .names span { white-space: normal; }
-  #cards { grid-template-columns: repeat(5, 1fr); }
-  .card { display: flex; flex-direction: column; align-items: stretch; text-align: center; padding: 0 0 8px; gap: 5px; }
-  .card .pic { height: 92px; flex: none; } .card .txt { padding: 0 6px; flex: 1; } .price { align-self: center; }
-  #host { left: 10px; right: auto; height: 126px; } #owner { height: 126px; } #bubble { left: 165px; top: 34px; width: 170px; }
-  #bubble::before { top: 24px; }
-  h1.plate { font-size: 42px; } #auntie, #drummer { height: 128px; } #drummer { display: none; }
-  #collage svg { max-height: 130px; } .d-dhol, .d-jutti { display: none; }
-}
-/* ---- phones ---- */
-@media (max-width: 760px) {
-  :root { --edge: 9px; }
-  body { padding-bottom: calc(var(--edge) + 60px); } body::after { inset: 0 0 56px; }
-  .wrap { padding: 0 6px; }
-  #tassels { height: 36px; background-size: 88px 36px; }
-  header { height: 98px; padding: 0 0 8px !important; } #auntie { display: none; }
-  h1.plate { --r: 9px; font-size: 27px; padding: 14px 20px 13px; text-shadow: 0 1px 0 #ff9d1a, 0 3px 0 #e0127a, 0 4px 0 var(--ink); } .tagline { font-size: 14px; margin-top: -5px; padding: 3px 12px 1px; border-width: 2px; }
-  #mute { top: 2px; right: 0; width: 44px; min-height: 44px; }
-  #steps ol { padding: 3px; gap: 1px; border-radius: 14px; } #steps button { flex-direction: column; gap: 0; font-size: 14px; padding: 3px 0 0; min-height: 48px; } #steps .dot { width: 26px; height: 26px; } #steps .dot canvas { width: 22px; height: 22px; }
-  main { grid-template-columns: minmax(0, 1fr); margin-top: 10px; row-gap: 15px; }
-  #bed { grid-area: 1 / 1; } #trayArea { display: contents; } #tray { grid-area: 1 / 1; width: auto; margin: 20px 19px 23px; z-index: 1; }
-  #counter { grid-area: 2 / 1; padding: 0 8px 9px; gap: 6px; } #controls { grid-area: 3 / 1; }
-  .headrow { align-items: flex-start; margin: -11px 0 0; } #counter h2 { font-size: 15px; padding: 11px 13px 9px; --r: 7px; } .where { margin-top: 6px; }
-  #host { left: auto; right: 6px; width: 94px; height: 75px; bottom: calc(100% - 26px); z-index: 0; } #owner { height: 75px; left: 0; } #bubble { display: none; }
-  /* five choices in a row you can swipe; drag a picture UP to the tray */
-  #cards { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -5px; padding: 2px 5px 7px; scrollbar-width: thin; scrollbar-color: var(--purple) #0000; }
-  .card { flex: 0 0 132px; scroll-snap-align: center; padding-bottom: 6px; gap: 3px; } .card .pic { height: 74px; touch-action: pan-x; } .card b { font-size: 15.5px; }
-  .off { top: -9%; right: -9%; } .off span { width: 22px; height: 22px; } .off svg { width: 10px; height: 10px; }
-  #controls { gap: 8px; } #butterBtn { width: 104px; padding: 2px 6px; font-size: 15px; } #butterBtn canvas { width: 46px; height: 34px; } .names { font-size: 13px; } .names span { white-space: normal; } #lever { padding: 7px 6px 6px; } #lever .what { font-size: 14px; }
-  #bill { grid-area: 4 / 1; margin: 2px 10px 6px; } #lines { --lh: 44px; max-height: none; min-height: 132px; flex-basis: auto; font-size: 17.5px; }
-  #lines li { grid-template-columns: 1fr auto 44px; } #lines li button { width: 44px; height: 44px; } #lines li.gone::after { right: 46px; }
-  #collage { justify-content: space-around; padding: 16px 12px 10px; } #collage svg { display: none; } #collage .d-truck, #collage .d-umbrella { display: block; } .d-truck { width: 200px; } .d-umbrella { width: 92px; }
-  #demoBar { min-height: 56px; justify-content: space-between; font-size: 14px; } #demoBar button { display: block; min-height: 44px; padding: 4px 12px 2px; border: 0; border-radius: 10px; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 16px; white-space: nowrap; }
-  .bye { padding: 4px; gap: 6px; } .bye .pic { height: 120px; } .bye strong { font-size: 27px; }
-  dialog { padding: 40px 15px 14px; } dialog h2 { font-size: 18px; padding: 11px 16px 9px; } #notes { grid-template-columns: repeat(6, 1fr); gap: 8px; } .note { grid-column: span 3; } .note.round { grid-column: span 2; width: 62px; } .note:not(.round) { width: 132px; }
+@media (min-width: 1850px) { .d-dhol { right: auto; left: -38px; bottom: 110px; --tilt: -18deg; } }
+/* ---- small computer windows: the girl steps out to leave room for the food ---- */
+@media (max-width: 1239px) { :root { --side: 0px; --menu: 290px; --paper: 236px; } .wrap { column-gap: 12px; } #girl, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .card { grid-template-columns: 72px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 15.5px; } #steps button { font-size: 15px; } #butterBtn { width: 126px; font-size: 15px; } .names { font-size: 13px; } .names span { white-space: normal; line-height: 1; } }
+
+/* ---- phones and tablets: one screen, top to bottom ---- */
+@media (max-width: 979px) {
+  :root { --edge: 6px; --pad: 11px; --gap: 6px; --head: 48px; --bar: 45px; --ctl: 88px; --row: 142px; --foot: 48px; --main: 0px;
+    --tray: min(calc((100dvh - 2 * var(--pad) - var(--head) - var(--bar) - var(--ctl) - var(--row) - var(--foot) - 5 * var(--gap) - 12px) * 1.4468), calc(100vw - 44px)); }
+  .wrap { grid-template: 'head' var(--head) 'steps' var(--bar) 'tray' minmax(0, 1fr) 'ctl' var(--ctl) 'menu' var(--row) 'foot' var(--foot) / minmax(0, 1fr); justify-content: stretch; }
+  #bed, #truckBox, #girl { display: none; }
+  header { gap: 6px; padding-left: 49px; } h1.plate { --r: 7px; margin: 0; font-size: clamp(13px, 4vw, 28px); padding: 10px 10px 9px; text-shadow: 0 1px 0 #ff9d1a, 0 2px 0 #e0127a, 0 3px 0 var(--ink); -webkit-text-stroke: .5px #ffe98a; }
+  .tools { gap: 6px; } .tools .demo { font-size: 13px; width: 94px; text-align: center; padding: 5px 4px 3px; border-radius: 11px; line-height: 1.05; } #mute { width: 44px; border-width: 2px; }
+  #host { position: fixed; left: 9px; top: 9px; bottom: auto; right: auto; width: 47px; height: 50px; z-index: 3; overflow: hidden; } #owner { left: -4px; } #bubble { display: none; }
+  #steps ol { padding: 2px; gap: 1px; border-radius: 12px; border-width: 2px; } #steps button { flex-direction: column; gap: 0; font-size: 13px; padding: 1px 0 0; min-height: 37px; line-height: 1; border-radius: 9px; } #steps .dot { width: 21px; height: 21px; font-size: 13px; border-width: 1.5px; } #steps .dot canvas { width: 18px; height: 18px; }
+  #trayArea { display: contents; } #tray { grid-area: tray; place-self: center; z-index: 2; } #controls { grid-area: ctl; z-index: 1; gap: 7px; }
+  #lever { padding: 0 6px 1px; border-radius: 14px; } #lever .what { font-size: 13px; } .track { height: 33px; margin-top: 4px; } .groove { top: 17px; height: 11px; } .stop { top: 13px; width: 18px; height: 18px; } .stick svg { top: -11px; left: -20px; width: 40px; height: 46px; } .names { font-size: 13px; } .names span { padding: 2px 1px 0; white-space: normal; line-height: .95; }
+  #butterBtn { width: 112px; padding: 0 2px; font-size: 14px; border-radius: 14px; min-height: 0; } #butterBtn canvas { width: 36px; height: 24px; } #butterBtn small { font-size: 13px; line-height: 1; }
+  /* the menu card melts away: heading, a row to swipe, and the buttons */
+  #counter { grid-area: menu; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; display: block; position: static; }
+  .headrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #cards { display: flex; gap: 7px; height: var(--row); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; margin: 0 -5px; padding: 1px 5px 6px; }
+  .card { flex: 1 0 122px; height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: center; padding: 0 0 5px; gap: 2px; scroll-snap-align: center; } .card .pic { height: 58px; flex: 1 1 58px; min-height: 0; touch-action: pan-x; } .card .txt { padding: 0 4px; } .card b { font-size: 15px; white-space: nowrap; letter-spacing: -.2px; } .card .about { font-size: 13px; line-height: 1.05; min-height: 27px; margin-top: 0; } .price { align-self: center; font-size: 14px; padding: 2px 8px 0; }
+  .nav { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); height: var(--foot); margin: 0; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); gap: 7px; padding-bottom: 4px; } .nav .btn { min-height: 0; padding: 3px 11px 1px; font-size: 15px; line-height: 1.05; }
+  #seeBill { display: block; background: linear-gradient(#fff, #ffeec4); }
+  .off { top: -10%; right: -10%; } .off span { width: 22px; height: 22px; } .off svg { width: 10px; height: 10px; }
+  /* tap the total and the paper bill slides up over the page */
+  #bill { display: none; } #shade { position: fixed; inset: 0; background: #3a0526b0; z-index: 29; }
+  .bill-open #bill { display: flex; position: fixed; z-index: 30; margin: 0; left: max(18px, 50vw - 220px); right: max(18px, 50vw - 220px); top: 64px; bottom: 26px; transform: none; padding: 36px 16px 16px; }
+  .bill-open #closeBill { display: grid; place-items: center; position: absolute; right: 6px; top: 31px; width: 44px; height: 44px; padding: 0; border: 0; background: none; } #closeBill span { font-size: 26px; font-weight: 700; line-height: 1; }
+  .bill-open .tools { z-index: 31; position: relative; } .bill-open .wrap { z-index: auto; }
+  #lines { --lh: 44px; font-size: 17.5px; } #lines li { grid-template-columns: 1fr auto 44px; } #lines li button { width: 44px; height: 44px; } #lines li.gone::after { right: 46px; }
+  .bye { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0; } .bye .pic { width: 92px; height: 116px; flex: none; } .bye strong { font-size: 22px; } .bye p { display: none; }
+  .d-umbrella { display: block; width: 118px; right: -46px; top: 96px; } .d-fan { width: 66px; left: -26px; top: auto; bottom: 330px; } .d-dhol { display: none; }
+  dialog { padding: 36px 13px 10px; } dialog h2 { font-size: 15px; padding: 10px 14px 8px; --r: 7px; } .payhead { margin: 0 3px 12px; gap: 8px; } .payhead .demo { font-size: 13px; text-align: center; border-radius: 11px; line-height: 1.05; }
+  #notes { grid-template-columns: repeat(6, 1fr); gap: 7px; } .note { grid-column: span 3; } .note.round { grid-column: span 2; width: 56px; } .note:not(.round) { width: 124px; }
   #cashbox { padding: 12px; gap: 9px; } .tally { padding: 6px 8px; } .tally dl { font-size: 15px; } .tally .big { font-size: 18px; } .pile div { width: 96px; } .pile .c { width: 42px; } .change { gap: 4px; } .change > svg { width: 54px; } .change > svg.coin { width: 30px; }
-  .row { gap: 10px; margin-top: 14px; } .row .btn { padding: 7px 12px 5px; font-size: 16px; }
-  .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; } .qr svg { max-width: 210px; }
-  .ways svg { width: 100px; height: 66px; } .ways .btn { font-size: 20px; }
+  .row { gap: 10px; margin-top: 11px; } .row .btn { padding: 7px 12px 5px; font-size: 16px; }
+  .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; } .qr svg { max-width: min(200px, 30vh); }
+  .ways { gap: 14px; } .ways svg { width: 100px; height: 66px; } .ways .btn { font-size: 20px; }
 }
-@media (max-width: 350px) { h1.plate { font-size: 22px; } #controls { grid-template-columns: minmax(0, 1fr); } #butterBtn { width: 100%; grid-template-columns: auto auto; gap: 8px; } }
+@media (min-width: 980px) { #seeBill, #shade { display: none; } }
+@media (min-width: 600px) and (max-width: 979px) { :root { --head: 74px; --bar: 60px; --ctl: 96px; --row: 190px; --foot: 56px; } header { padding-left: 96px; } #host { width: 92px; height: 74px; } #owner { left: 0; } .tools .demo { width: auto; font-size: 15px; padding: 6px 12px 4px; } #steps button { flex-direction: row; gap: 7px; font-size: 16px; min-height: 50px; } #steps .dot { width: 28px; height: 28px; } .card b { font-size: 16px; white-space: normal; } #butterBtn { width: 130px; } .nav .btn { font-size: 17px; } .d-umbrella { width: 190px; right: -60px; top: 150px; } .d-fan { width: 110px; left: -36px; bottom: 420px; } }
+@media (min-width: 1240px) and (max-width: 1340px) { .names span { white-space: normal; line-height: 1; } }
+@media (max-width: 385px) { header { gap: 4px; padding-left: 44px; } h1.plate { padding: 9px 8px 8px; } #host { height: 44px; width: 42px; } .tools { gap: 4px; } }
+@media (max-width: 599px) and (max-height: 730px) { dialog h2 { font-size: 13.5px; } .payhead { margin-bottom: 9px; } #notes { gap: 5px; } .note:not(.round) { width: 106px; } .note.round { width: 46px; } #cashbox { grid-template-columns: 1fr 1.25fr; padding: 10px; min-height: 0; margin-top: 8px; } .pile div { width: 78px; } .change { gap: 3px; } .change > svg { width: 44px; } .change > svg.coin { width: 25px; } .tally dl { font-size: 14px; } .row { margin-top: 8px; } }
+@media (max-width: 599px) { .row { flex-wrap: nowrap; } .row .btn { font-size: 15px; padding: 7px 10px 5px; } .payhead .demo { width: 106px; flex: none; padding: 5px 4px 3px; } }
+@media (max-width: 340px) { h1.plate { font-size: 10.5px; padding: 9px 7px 8px; } .tools .demo { width: 82px; font-size: 12px; } #butterBtn { width: 92px; } .names { font-size: 12px; } #lever { padding: 0 2px; } #lever .what { font-size: 12px; } .note:not(.round) { width: 92px; } .note.round { width: 40px; } #cashbox { padding: 7px; } dialog { padding: 34px 11px 7px; } }
+/* Very short windows (a phone on its side) cannot hold it all, so only there the page may scroll. */
+@media (max-height: 499px) { html, body { overflow: auto; height: auto; } .wrap { height: 640px; } :root { --tray: min(300px, calc(100vw - 44px)); } }
 /* People who ask their device for less motion get a still page. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -372,13 +375,14 @@ dialog::backdrop { background: #3a0526d9; }
 </style>
 </head>
 <body>
-<div id="tassels" aria-hidden="true"></div>
+<div id="frame" aria-hidden="true"></div>
+<div id="decor" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-  <svg id="auntie" viewBox="0 0 160 174" aria-hidden="true"></svg>
-  <div class="sign"><h1 class="plate">Rangla Dhaba</h1><br><p class="tagline">Build your own Punjabi platter</p></div>
-  <svg id="drummer" viewBox="0 0 204 178" aria-hidden="true"></svg>
-  <button class="btn plain" id="mute" type="button" aria-pressed="false" aria-label="Mute sounds"></button>
+  <div id="truckBox" aria-hidden="true"></div>
+  <h1 class="plate">Rangla Dhaba</h1>
+  <div class="tools"><p class="demo">Demo only, no real payment</p>
+  <button class="btn plain" id="mute" type="button" aria-pressed="false" aria-label="Mute sounds"></button></div>
 </header>
 
 <nav id="steps" aria-label="Platter steps"><ol></ol></nav>
@@ -387,11 +391,12 @@ dialog::backdrop { background: #3a0526d9; }
   <div id="bed" aria-hidden="true"><canvas></canvas></div>
 
   <section id="counter" class="panel" aria-labelledby="stepTitle">
-    <div id="host" aria-hidden="true"><svg id="owner" viewBox="0 0 290 232"></svg><div id="bubble">Welcome, friend!</div></div>
+    <div id="host" aria-hidden="true"><svg id="owner" viewBox="0 0 290 232"></svg><div id="bubble">Welcome! Build your own platter.</div></div>
     <div class="headrow"><h2 class="plate" id="stepTitle" tabindex="-1"></h2><p class="where"><span id="where"></span><span id="leafKey"></span></p></div>
     <div id="cards"></div>
     <div class="nav" id="nav">
       <button class="btn plain" id="back" type="button">Back</button>
+      <button class="btn" id="seeBill" type="button"></button>
       <button class="btn go" id="next" type="button">Skip</button>
     </div>
   </section>
@@ -412,7 +417,8 @@ dialog::backdrop { background: #3a0526d9; }
 
   <section id="bill" aria-labelledby="billTitle">
     <h2 class="plate" id="billTitle" tabindex="-1">Your bill</h2>
-    <p class="sub">Rangla Dhaba</p>
+    <button id="closeBill" type="button" aria-label="Close the bill"><span aria-hidden="true">&times;</span></button>
+    <p class="sub"></p>
     <ul id="lines"></ul>
     <p class="sum"><span>Total</span><output id="total">$0.00</output></p>
     <p id="paidNote" hidden></p>
@@ -421,10 +427,9 @@ dialog::backdrop { background: #3a0526d9; }
     <div id="stamp" hidden>PAID<small>Come back soon!</small></div>
   </section>
 </main>
+<svg id="girl" viewBox="0 0 220 344" aria-hidden="true"></svg>
 </div>
-<div id="collage" aria-hidden="true"></div>
-
-<footer id="demoBar"><span>Demo only, no real payment</span><button type="button" id="seeBill"></button></footer>
+<div id="shade" hidden></div>
 <dialog id="pay" class="panel" aria-labelledby="payTitle"></dialog>
 <p id="say" class="only-heard" role="status" aria-live="polite"></p>
 <noscript><p>Rangla Dhaba needs JavaScript switched on to serve food.</p></noscript>
@@ -1004,7 +1009,7 @@ function marigold(x, y, r, c = '#ff8a12', d = '#e85d04') {
 }
 const mirror = (x, y, r, ring = '#ffd21f') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${ring}" stroke="${INK}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="#cfeef7"/><path d="M${x - r * .4} ${y + r * .1}L${x + r * .1} ${y - r * .42}" stroke="#fff" stroke-width="${r * .24}" stroke-linecap="round"/>`;
 
-/* patterns: page border, embroidery strip, tassels, crossed-out squiggle, pink wall */
+/* patterns: page border, embroidery strip, crossed-out squiggle */
 setVar('--frame', asImage(60, 60, `<rect width="60" height="60" fill="#ffd21f"/>${[[10, 10], [30, 10], [50, 10], [10, 30], [50, 30], [10, 50], [30, 50], [50, 50]].map(([x, y], i) => `<path d="M${x} ${y - 8}L${x + 8} ${y}L${x} ${y + 8}L${x - 8} ${y}z" fill="${i % 2 ? '#1747b8' : '#f0641a'}"/><path d="M${x} ${y - 4}L${x + 4} ${y}L${x} ${y + 4}L${x - 4} ${y}z" fill="#fff8e6"/><circle cx="${x}" cy="${y}" r="1.600" fill="#e0127a"/>`).join('')}<path d="M0 1h60M0 59h60M1 0v60M59 0v60M0 19.500h60M0 40.500h60M19.500 0v60M40.500 0v60" stroke="#6d2bb0" stroke-width="1.500"/><rect x="20" y="20" width="20" height="20" fill="#e0127a"/>`));
 setVar('--stitch', (() => {
   let s = '<rect width="48" height="24" fill="#6d2bb0"/>'; const st = (x1, y1, x2, y2, c) => s += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="1.3"/>`;
@@ -1015,22 +1020,6 @@ setVar('--stitch', (() => {
   return asImage(48, 24, s);
 })());
 setVar('--strike', `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 9" preserveAspectRatio="none"><path d="M1 5C30 1 50 8 85 4S140 7 199 3M4 7C60 4 120 8 190 6" fill="none" stroke="#d3122b" stroke-width="1.8" stroke-linecap="round"/></svg>')}")`);
-function tassel(x, len, c, d) { // cord, bead, fringe
-  let s = `<path d="M${x} 0v${len}" stroke="#ffd21f" stroke-width="2.500"/>${[0, 1].map(i => `<circle cx="${x}" cy="${len * .35 + i * 9}" r="3.600" fill="${i ? '#fff8e6' : d}" stroke="${INK}" stroke-width="1"/>`).join('')}<path d="M${x - 7} ${len + 7}L${x - 9} ${len + 29}h18L${x + 7} ${len + 7}z" fill="${c}" stroke="${INK}" stroke-width="1.500"/>`;
-  for (let i = -2; i <= 2; i++) s += `<path d="M${x + i * 2.6} ${len + 10}L${x + i * 3.4} ${len + 28}" stroke="${d}" stroke-width="1.300"/>`;
-  return s + `<circle cx="${x}" cy="${len + 2}" r="7" fill="${c}" stroke="${INK}" stroke-width="1.500"/><path d="M${x - 6} ${len + 8}h12" stroke="#ffd21f" stroke-width="3"/>`;
-}
-setVar('--tassels', asImage(180, 74, `<path d="M0 0Q30 15 60 0T120 0T180 0" fill="none" stroke="#ffd21f" stroke-width="3"/>${tassel(15, 20, '#0aa6a0', '#7be3dc')}${tassel(45, 34, '#ff7a1a', '#ffc27a')}${tassel(75, 20, '#6d2bb0', '#c79af0')}${tassel(105, 34, '#a6d72b', '#e4f8a0')}${tassel(135, 20, '#1747b8', '#8fb2ff')}${tassel(165, 34, '#ffd21f', '#fff3b0')}`));
-(() => { // hot pink wall: rough paint with a faint stamped flower print
-  const n = 260, c = newCanvas(n, n), g = c.getContext('2d'), rnd = seeded(4);
-  g.fillStyle = '#ee1f85'; g.fillRect(0, 0, n, n);
-  const petal = (x, y, r, col) => { g.fillStyle = col; for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(x + Math.cos(i * TAU / 8) * r * .6, y + Math.sin(i * TAU / 8) * r * .6, r * .38, r * .19, i * TAU / 8, 0, TAU); g.fill(); } g.beginPath(); g.arc(x, y, r * .2, 0, TAU); g.fill(); };
-  petal(65, 65, 30, '#d3106f'); petal(195, 195, 30, '#d3106f'); petal(195, 65, 15, '#ff4fa3'); petal(65, 195, 15, '#ff4fa3');
-  for (let i = 0; i < 26; i++) { g.fillStyle = '#ff59a8'; g.beginPath(); g.arc((i * 130 / 6.5) % n, i < 13 ? 130 : 0, 2.2, 0, TAU); g.fill(); }
-  const im = g.getImageData(0, 0, n, n), d = im.data;
-  for (let i = 0; i < n * n; i++) { const x = i % n, y = i / n | 0, k = (rnd() - .5) * 26 + (noise(x * .06 % 256, y * .9) - .5) * 14; d[i * 4] += k; d[i * 4 + 1] += k; d[i * 4 + 2] += k; }
-  g.putImageData(im, 0, 0); setVar('--wall', `url(${c.toDataURL('image/png')})`);
-})();
 
 /* ---- the people ----
    One set of face parts, so everybody belongs to the same painting.
@@ -1067,13 +1056,39 @@ $('#owner').innerHTML = `<g class="body"><path d="M22 232C24 184 52 164 96 156h5
     beard: beardShape(88, '#3b2430', '#7a5a62'), moustache: tash('#4d3040', 38),
     smile: `<path d="M-14 27Q0 45 14 27z" fill="#8a1230" ${LINE}/><path d="M-10 28.500h20l-3 4h-14z" fill="#fff"/>`, open: `<ellipse cy="34" rx="11" ry="11" fill="#8a1230" ${LINE}/><path d="M-7 41q7-6 14 0-7 5-14 0z" fill="#ff7a8a"/>` })}${turban('#ffd21f', '#fff0a0', '#e09a06', '#ff7a1a')}</g></g>`;
 
-$('#auntie').innerHTML = `<path d="M50 74Q34 20 84 14Q134 20 118 74L132 130H36z" fill="#789f16"/>
-  <path d="M14 172C16 134 42 124 68 118h32c28 6 52 16 54 54z" fill="#6d2bb0" ${LINE}/><path d="M71 92v24q-3 5-9 6 22 26 44 0-6-1-9-6V92z" fill="${SKIN}" ${LINE}/><path d="M72 98q12 13 25 0v9q-12 9-25 0z" fill="${SKIN2}" opacity=".6"/>
-  <path d="M30 128Q56 116 64 122Q74 152 96 172H60Q36 154 30 128z" fill="#a6d72b" ${LINE}/><path d="M37 130q12 26 34 42" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-dasharray="3 5"/>
-  <path d="M84 6C38 6 28 44 34 78L22 132Q38 138 50 124Q44 60 58 40Q84 26 110 40Q124 60 118 124Q130 138 146 130L134 78C140 44 130 6 84 6Z" fill="#a6d72b" ${LINE}/><path d="M49 118Q44 58 58 38Q84 24 110 38Q124 58 119 118" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-dasharray="4 5"/>
-  <g transform="translate(84 74) scale(.84)"><path d="M-40-4Q-40-44 0-46Q40-44 40-4Q30-32 0-38Q-30-32-40-4z" fill="#2b1526" ${LINE}/>${face({ chin: 34, brow: 15, browW: 3.6, eye: 5, lashes: `<path d="M-21-8l-5-3M21-8l5-3" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/>`, smile: `<path d="M-13 22Q0 38 13 22Q0 27-13 22z" fill="#d3124f" ${LINE}/>`, open: `<path d="M-13 21Q0 44 13 21z" fill="#8a1230" ${LINE}/><path d="M-9 22.500h18l-3 4h-12z" fill="#fff"/>` })}<path d="M-36-22Q-18-40 0-39Q18-40 36-22Q22-31 0-33Q-22-31-36-22z" fill="#2b1526"/>${[-39, 39].map(x => `<circle cx="${x}" cy="20" r="4" fill="#ffd21f" ${LINE}/><path d="M${x - 8} 36q8-20 16 0z" fill="#ffd21f" ${LINE}/>`).join('')}</g>
-  ${[0, 1, 2, 3, 4].map(i => `<path d="M${112 + i * 1.500} ${112 + i * 11}q12-4 18 4-2 12-14 12-10-4-4-16z" fill="#2b1526" stroke="#6b4860" stroke-width="2"/>`).join('')}<path d="M116 165h20l3 9h-26z" fill="#ff2f92" ${LINE}/>
-  <g class="wave"><path d="M20 172Q2 150 6 122l18 2q0 22 18 40z" fill="#6d2bb0" ${LINE}/><path d="M6 124q-6-14-2-28 3-5 6 0l1 8 1-15q3-5 6 0l1 14 3-12q4-3 6 1l-2 17 5-5q5 0 4 5l-10 17z" fill="${SKIN}" ${LINE}/>${['#ffd21f', '#ff2f92'].map((c, i) => `<path d="M5 ${123 + i * 5}l20 2" stroke="${c}" stroke-width="4"/>`).join('')}</g>`;
+// The girl: big eyes, one long braid, and a parandi (bright threads and tassels) woven into it.
+$('#girl').innerHTML = (() => {
+  const skin = '#d3935f', shade = '#b06f3e', hair = '#33182b', shine = '#6d4560';
+  const eye = x => `<g class="eye"><ellipse cx="${x}" cy="112" rx="12.500" ry="14.500" fill="#fff" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="113" rx="9.800" ry="12.300" fill="#6b3518"/><ellipse cx="${x}" cy="117" rx="7" ry="7" fill="#a85f2a"/><ellipse cx="${x}" cy="112" rx="5.800" ry="7.800" fill="${INK}"/><circle cx="${x + 3.6}" cy="106.500" r="4" fill="#fff"/><circle cx="${x - 4}" cy="117.500" r="2.100" fill="#fff"/></g>`;
+  const lash = (x, d) => `<path d="M${x - 13 * d} 107Q${x - 2 * d} 92 ${x + 14 * d} 106" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/><path d="M${x + 13 * d} 105l${7 * d}-5M${x + 10 * d} 101l${5 * d}-7" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+  const jhumka = x => `<g class="jhumka" style="transform-origin:${x}px 134px"><circle cx="${x}" cy="135" r="4.500" fill="#ffd21f" ${LINE}/><path d="M${x - 10} 154q2-14 10-14t10 14z" fill="#ffd21f" ${LINE}/><path d="M${x - 6} 148h12" stroke="#ff2f92" stroke-width="2.500"/>${[-7, 0, 7].map(k => `<circle cx="${x + k}" cy="158" r="2.600" fill="#fff8e6" stroke="${INK}" stroke-width="1.500"/>`).join('')}</g>`;
+  const phul = (x, y, k, c = '#ff2f92') => `<path d="M${x} ${y - k}l${k} ${k}l-${k} ${k}l-${k}-${k}z" fill="${c}"/><path d="M${x} ${y - k * .45}l${k * .45} ${k * .45}l-${k * .45} ${k * .45}l-${k * .45}-${k * .45}z" fill="#fff8e6"/>`;
+  // braid: plump crossing pieces of hair that turn into colored thread
+  let braid = ''; const Bx = i => 164 + Math.sin(i * .5) * 5, thread = ['#ff2f92', '#ffd21f', '#19c2ba'];
+  for (let i = 0; i < 9; i++) { const x = Bx(i), y = 160 + i * 13, w = 13.5 - i * .5, dyed = i > 5, c = dyed ? thread[i % 3] : hair, l = dyed ? '#ffffffaa' : shine;
+    braid += `<path d="M${x} ${y + 15}Q${x - w - 5} ${y + 10} ${x - w} ${y}Q${x - w * .4} ${y - 5} ${x + 2} ${y + 4}z" fill="${c}" ${LINE}/><path d="M${x} ${y + 15}Q${x + w + 5} ${y + 10} ${x + w} ${y}Q${x + w * .4} ${y - 5} ${x - 2} ${y + 4}z" fill="${dyed ? thread[(i + 1) % 3] : c}" ${LINE}/><path d="M${x - w + 3} ${y + 4}q3 5 8 7M${x + w - 3} ${y + 4}q-3 5-8 7" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/>`; }
+  const tassel = (x, y, r, c, l) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0-14V2" stroke="#ffd21f" stroke-width="4"/><path d="M-8 8Q-13 26-12 42Q0 47 12 42Q13 26 8 8z" fill="${c}" ${LINE}/><path d="M-5 14l-3 27M0 14v29M5 14l3 27" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><circle cy="3" r="8.500" fill="${c}" ${LINE}/><path d="M-8 10h16" stroke="#fff8e6" stroke-width="4"/></g>`;
+  return `
+  <path d="M62 116C48 52 78 20 118 20C158 20 188 52 174 116L190 196H46z" fill="#d99a06"/>
+  <path d="M68 108Q60 170 84 176h68Q176 170 168 108z" fill="${hair}"/>
+  <path d="M42 330Q58 288 56 250Q42 226 46 206Q58 188 98 182h40q40 6 52 24 4 20-10 44-2 38 14 80z" fill="#6d2bb0" ${LINE}/>
+  <path d="M56 252q62 22 124 0l2 12q-64 22-126 0z" fill="#ffd21f" stroke="${INK}" stroke-width="2"/>${[70, 94, 118, 142, 166].map((x, i) => `<circle cx="${x}" cy="${264 + [0, 4, 5, 4, 0][i] - 3}" r="3" fill="#ff2f92"/>`).join('')}
+  <path d="M102 160v20q-4 5-10 7 26 30 52 0-6-2-10-7v-20z" fill="${skin}" ${LINE}/><path d="M103 164q15 14 30 0v9q-15 11-30 0z" fill="${shade}" opacity=".6"/><path d="M90 188q28 32 56 0" fill="none" stroke="#ffd21f" stroke-width="5"/><circle cx="118" cy="207" r="5" fill="#19c2ba" ${LINE}/>
+  <path d="M182 206q20 12 26 44 2 26-24 38l-22 6-4-14 26-14q4-8-8-26z" fill="#6d2bb0" ${LINE}/><path d="M164 278l5 16" stroke="#ffd21f" stroke-width="5"/><path d="M158 280l5 16" stroke="#ff2f92" stroke-width="5"/><path d="M160 279q-16-3-24 4-4 8 4 13 12 6 24 0z" fill="${skin}" ${LINE}/>
+  <path d="M118 12C66 12 46 54 56 112Q58 158 34 208Q52 222 76 206Q84 178 72 150Q58 74 90 44Q118 28 146 44Q178 74 164 150Q160 166 164 190Q180 206 200 200Q182 158 180 112C190 54 170 12 118 12Z" fill="#ffd21f" ${LINE}/>
+  <path d="M70 160Q54 72 88 42Q118 24 148 42Q182 72 167 152" fill="none" stroke="#19a8a1" stroke-width="5"/><path d="M70 160Q54 72 88 42Q118 24 148 42Q182 72 167 152" fill="none" stroke="#fff8e6" stroke-width="2" stroke-dasharray="3 5"/>
+  ${[[118, 23, 7], [92, 28, 6, '#19a8a1'], [144, 28, 6, '#19a8a1'], [72, 44, 7], [164, 44, 7], [63, 68, 5, '#ff7a1a'], [173, 68, 5, '#ff7a1a'], [60.5, 95, 4], [175.5, 95, 4], [63, 125, 4.5, '#19a8a1'], [173, 125, 4.5, '#19a8a1'], [63, 157, 6], [59, 184, 7, '#ff7a1a'], [177, 158, 5.5], [183, 182, 6, '#ff7a1a']].map(p => phul(...p)).join('')}
+  <path d="M118 44C80 44 66 74 68 108C70 142 92 164 118 164C144 164 166 142 168 108C170 74 156 44 118 44Z" fill="${skin}" ${LINE}/>
+  <path d="M118 42C82 40 64 66 67 104Q72 78 92 70Q110 62 118 46Q126 62 144 70Q164 78 169 104C172 66 154 40 118 42Z" fill="${hair}" ${LINE}/><path d="M78 74q8-14 24-20M158 74q-8-14-24-20" fill="none" stroke="${shine}" stroke-width="3.500" stroke-linecap="round"/>
+  <ellipse cx="81" cy="135" rx="11" ry="7.500" fill="#ff5f7d" opacity=".6"/><ellipse cx="155" cy="135" rx="11" ry="7.500" fill="#ff5f7d" opacity=".6"/><path d="M76 133l3 4M82 132l3 4M151 132l3 4M157 133l3 4" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>
+  <path class="brows" d="M83 88q10-7 21-2M153 88q-10-7-21-2" fill="none" stroke="${INK}" stroke-width="3.600" stroke-linecap="round"/>
+  <g class="eyes-open">${eye(95)}${eye(141)}${lash(95, -1)}${lash(141, 1)}</g><path class="eyes-happy" d="M81 115q14-19 28 0M127 115q14-19 28 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M114 128q4 4 8 0" fill="none" stroke="${shade}" stroke-width="3.500" stroke-linecap="round"/>
+  <g class="mouth-smile"><path d="M107 144Q118 160 129 144z" fill="#f0447a"/><path d="M101 139Q118 158 135 139" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M99 137q2 1 3 4M137 137q-2 1-3 4" fill="none" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/></g><g class="mouth-open"><path d="M102 139Q118 166 134 139z" fill="#8a1230" ${LINE}/><path d="M106 141h24l-4 5h-16z" fill="#fff"/><path d="M111 152q7-5 14 0-7 5-14 0z" fill="#ff7a8a"/></g>
+  ${jhumka(68)}${jhumka(168)}
+  <g class="parandi">${braid}<path d="M${Bx(8) - 9} 280h18" stroke="#ffd21f" stroke-width="7" stroke-linecap="round"/>${tassel(Bx(8) - 15, 292, 15, '#ff2f92', '#ffc0dc')}${tassel(Bx(8) + 15, 292, -15, '#19c2ba', '#c4f6f2')}${tassel(Bx(8), 296, 0, '#ffd21f', '#fff6c4')}</g>
+  <g class="wave"><path d="M50 206Q14 226 12 190L18 158l19 4-3 30q10-2 22 4z" fill="#6d2bb0" ${LINE}/><path d="M19 162Q10 150 12 138L8 118q0-6 5-5l5 14 0-20q3-6 7 0l2 19 5-17q5-4 7 1l-3 20 6-7q6-1 5 5l-9 22-1 14z" fill="${skin}" ${LINE}/>${['#ffd21f', '#ff2f92', '#19c2ba'].map((c, i) => `<path d="M${17 - i} ${156 + i * 6}l21 4" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${17 - i} ${156 + i * 6}l21 4" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>`;
+})();
 
 function dholDrum(x, y, s, r = 0) {
   let rope = ''; for (let i = 0; i < 7; i++) rope += `L${-40 + i * 13.3} ${i % 2 ? 27 : -27}`;
@@ -1081,13 +1096,7 @@ function dholDrum(x, y, s, r = 0) {
     <ellipse cx="-44" rx="11" ry="27" fill="#ffd21f" ${LINE}/><ellipse cx="-45" rx="7.500" ry="21" fill="#fff8e6" stroke="${INK}" stroke-width="2"/><ellipse cx="-45" rx="3.500" ry="9" fill="#6b3a1a"/><path d="M44-26q11 26 0 52" fill="none" stroke="#ffd21f" stroke-width="7"/><path d="M47-26q11 26 0 52" fill="none" ${LINE}/>
     ${[-20, 20].map((k, i) => `<g transform="translate(${k} 32)"><path d="M0 0v7M-5 8h10l3 16h-16z" fill="${i ? '#a6d72b' : '#ff2f92'}" ${LINE}/></g>`).join('')}</g>`;
 }
-$('#drummer').innerHTML = `<path d="M34 176C36 142 60 130 84 124h32c26 6 48 18 50 52z" fill="#a6d72b" ${LINE}/><path d="M60 134l26-10 14 52H52q0-26 8-42zM140 134l-26-10-14 52h48q0-26-8-42z" fill="#1747b8" ${LINE}/>
-  <g class="head"><g transform="translate(100 80) scale(.82)">${face({ chin: 38, brow: 14, browW: 5, beard: beardShape(56, '#2b1526', '#5e4354'), moustache: tash('#2b1526', 32), smile: `<path d="M-13 26Q0 42 13 26z" fill="#8a1230" ${LINE}/><path d="M-9 27.500h18l-3 4h-12z" fill="#fff"/>`, open: `<path d="M-13 26Q0 50 13 26z" fill="#8a1230" ${LINE}/><path d="M-9 27.500h18l-3 4h-12z" fill="#fff"/>` })}${turban('#ff7a1a', '#ffc27a', '#c23a0c', '#0aa6a0')}</g></g>
-  <path d="M66 128Q104 146 146 172" stroke="#ff2f92" stroke-width="8" fill="none"/>${dholDrum(102, 156, .95, 8)}
-  <g class="stick1"><path d="M42 146Q10 142 14 112l16-4q4 16 26 20z" fill="#a6d72b" ${LINE}/><path d="M24 100L52 150" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M24 100L52 150" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="104" r="10" fill="${SKIN}" ${LINE}/></g>
-  <g class="stick2"><path d="M158 146Q190 142 188 108l-16-4q-2 18-26 24z" fill="#a6d72b" ${LINE}/><path d="M180 92L156 146" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M180 92L156 146" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="98" r="10" fill="${SKIN}" ${LINE}/></g>`;
-
-/* ---- the collage pieces ---- */
+/* ---- the decorations (the sunglasses are worn by the flame and the $20 bill) ---- */
 const DECOR = {
   umbrella: [220, 250, () => { // mirror-work umbrella hung with marigolds
     const cols = ['#ff7a1a', '#0aa6a0', '#ffd21f', '#6d2bb0', '#a6d72b', '#1747b8'], X = i => 110 - Math.cos(i / 6 * Math.PI) * 98; let s = `<path d="M110 90v128q0 18-15 18t-15-14" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M110 90v128q0 18-15 18t-15-14" fill="none" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/>`;
@@ -1100,9 +1109,6 @@ const DECOR = {
     let frill = '', weave = ''; for (let i = 0; i < 22; i++) frill += `<circle cx="${75 + Math.cos(i / 22 * TAU) * 60}" cy="${72 + Math.sin(i / 22 * TAU) * 60}" r="11" fill="${i % 2 ? '#ff7a1a' : '#a6d72b'}" stroke="${INK}" stroke-width="2.500"/>`;
     for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.abs(x) + Math.abs(y) < 5) { const d = Math.abs(x) + Math.abs(y); weave += `<rect x="${x * 10 - 5}" y="${y * 10 - 5}" width="10" height="10" fill="${['#ff2f92', '#ffd21f', '#1747b8', '#fff8e6', '#ff7a1a'][d]}" stroke="#2a103644"/>`; }
     return `<path d="M75 120v82" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M75 120v82" stroke="#ffd21f" stroke-width="8.500" stroke-linecap="round" stroke-dasharray="9 5"/>${frill}<circle cx="75" cy="72" r="59" fill="#0aa6a0" ${LINE}/><g transform="translate(75 72)">${weave}</g>${[0, 1, 2, 3].map(i => mirror(75 + Math.cos(i * TAU / 4 + .785) * 46, 72 + Math.sin(i * TAU / 4 + .785) * 46, 6)).join('')}`; }],
-  jutti: [180, 130, () => { // a pair of embroidered shoes, seen from above
-    const shoe = (x, r, c) => `<g transform="translate(${x} 66) rotate(${r})"><path d="M-26 40C-34 8-30-26-6-50Q0-62 8-58Q16-52 6-46C32-24 34 10 26 40Q0 66-26 40Z" fill="${c}" ${LINE}/><path d="M-18 40C-24 16-18 4 0 2C18 4 24 16 18 40Q0 56-18 40Z" fill="#7a2a12" ${LINE}/><path d="M-13 40C-17 22-12 12 0 10C12 12 17 22 13 40Q0 50-13 40Z" fill="#ffb86b"/><path d="M-24 14C-16-4 16-4 24 14" fill="none" stroke="#ffd21f" stroke-width="4" stroke-dasharray="3 4"/>${flower(0, -20, 13, '#fff8e6', '#ffd21f')}${[[-17, -4], [17, -4], [0, -40]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#ffd21f"/>`).join('')}</g>`;
-    return shoe(52, -9, '#1747b8') + shoe(128, 9, '#1747b8'); }],
   shades: [190, 90, () => `<path d="M14 40Q4 20 18 10M176 40Q186 20 172 10" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M14 40Q4 20 18 10M176 40Q186 20 172 10" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/><path d="M82 42q13-12 26 0" fill="none" stroke="${INK}" stroke-width="12"/><path d="M82 42q13-12 26 0" fill="none" stroke="#ff7a1a" stroke-width="6"/>${[50, 140].map(x => `<circle cx="${x}" cy="48" r="38" fill="#ff7a1a" ${LINE}/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${x + Math.cos(i / 14 * TAU) * 33}" cy="${48 + Math.sin(i / 14 * TAU) * 33}" r="2.600" fill="${i % 2 ? '#ffd21f' : '#fff8e6'}"/>`).join('')}<circle cx="${x}" cy="48" r="27" fill="#6d2bb0" ${LINE}/><path d="M${x - 26} 50a26 26 0 0 0 52 0q-26 12-52 0z" fill="#ff2f92"/><path d="M${x - 15} 42q3-11 14-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join('')}`],
 };
 /* a painted highway truck */
@@ -1293,6 +1299,7 @@ function addDish(id) {
   say(`${lineText(line)} added, ${money(line.price)}. Total ${money(total())}.`);
   refresh(line); serve(s.step, item);
   react('happy', ['Great pick!', 'Fresh and hot!', 'My favorite!', 'Coming right up!', 'So good!'][line.n % 5]);
+  beat();
   if (line.spice === 3) setTimeout(() => { if (!line.gone && line.spice === 3) fireBurst(s.step); }, calm.matches ? 0 : 1300);
 }
 function crossOut(step) { lines.forEach(l => { if (l.step === step) l.gone = true; }); }
@@ -1317,11 +1324,9 @@ function addButter() {
   const pat = $(`.slot[data-step=${dish.step}] .butter`);
   move(pat, [{ transform: 'translateY(-190%) scale(.8)', opacity: 0 }, { transform: 'translateY(0) scale(.8)', opacity: 1, offset: .22, easing: 'ease-out' }, { transform: 'scale(.95,.7)', offset: .29 }, { transform: 'scale(.82)', offset: .36 }, { transform: 'scale(1.06)' }], 2200);
 }
-function goTo(i, quiet) {
+function goTo(i) {
   here = clamp(i, 0, MENU.length - 1); buildCards(); refresh();
   $('#stepTitle').focus({ preventScroll: true });
-  // on phones, line the page up so the tray and the choices are both in view
-  if (innerWidth <= 760 && quiet !== true) $('#steps').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
 }
 
 /* ------------------------------------------------------------------
@@ -1366,7 +1371,7 @@ function buildSteps() {
 function buildCards() {
   const s = MENU[here], box = $('#cards'); box.innerHTML = ''; box.className = '';
   $('#stepTitle').textContent = s.pick;
-  $('#where').textContent = `Step ${here + 1} of ${MENU.length}`; box.scrollLeft = 0;
+  $('#where').textContent = `Step ${here + 1} of ${MENU.length}`; box.scrollLeft = box.scrollTop = 0;
   $('#leafKey').innerHTML = LEAF + ' = vegetarian';
   s.items.forEach(item => {
     const b = make('button', 'card', '<span class="pic"></span><span class="txt"><b></b><span class="about"></span></span><span class="price"></span>');
@@ -1426,7 +1431,7 @@ function refresh(newLine, rewritten) {
   const st = spiceStep(), d = st && dishOn(st), lv = st ? spiceOf(st) : lastSpice, dial = $('#spice');
   $('#lever').classList.toggle('idle', !st); $('#lever').style.setProperty('--at', lv);
   dial.disabled = !st; dial.value = lv; dial.setAttribute('aria-valuetext', SPICE_LEVELS[lv]);
-  $('#spiceFor').textContent = !st ? 'Spice is for mains, lentils, samosas' : d ? `Spice for ${d.name.toLowerCase()}` : st === 'side' ? 'Spice for your samosa' : `Spice for your ${st === 'main' ? 'main' : 'lentils'}`;
+  $('#spiceFor').textContent = !st ? 'Spice: mains, lentils, samosa' : d ? `Spice for ${d.name.toLowerCase()}` : st === 'side' ? 'Spice for your samosa' : `Spice for your ${st === 'main' ? 'main' : 'lentils'}`;
   [...$('.names').children].forEach((n, i) => n.classList.toggle('on', i === lv));
   drawBill(newLine, rewritten);
 }
@@ -1449,7 +1454,7 @@ function drawBill(newLine, rewritten) {
   if (newLine) ul.scrollTop = ul.scrollHeight;
   const out = $('#total'), t = money(total());
   if (out.textContent !== t) { out.textContent = t; move(out, [{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], 380); }
-  $('#seeBill').textContent = `Bill ${t}`;
+  $('#seeBill').textContent = `Total ${t}`; $('#seeBill').setAttribute('aria-label', `Total ${t}. Open the bill`);
   $('#getBill').hidden = !!paid; $('#getBill').setAttribute('aria-disabled', !total());
   $('#again').hidden = $('#stamp').hidden = $('#paidNote').hidden = !paid;
 }
@@ -1506,16 +1511,16 @@ function fireBurst(step) {
   for (let i = 0; i < 12; i++) { const p = make('i', 'spark'), q = i / 12 * TAU; slot.append(p); move(p, [{ transform: 'scale(1.2)' }, { transform: `translate(${Math.cos(q) * 85}px,${Math.sin(q) * 70 - 26}px) scale(.3)`, opacity: 0 }], 700, { easing: 'ease-out', delay: 120, fill: 'backwards' }).then(() => p.remove()); }
 }
 
-/* ---- the owner and his friends react ---- */
+/* ---- the owner and the girl react ---- */
 let moodTimer = 0, beatTimer = 0;
 function react(mood, words, long = 1900) {
   const o = $('#owner'); clearTimeout(moodTimer); o.setAttribute('class', mood); $('#bubble').textContent = words;
   move($('#bubble'), [{ transform: 'scale(.8)' }, { transform: 'scale(1.06)', offset: .6 }, { transform: 'none' }], 260);
   moodTimer = setTimeout(() => o.setAttribute('class', ''), long);
 }
-function beat() { // the drummer plays and the woman waves
-  clearTimeout(beatTimer); for (const p of ['#drummer', '#auntie']) $(p).setAttribute('class', 'happy');
-  beatTimer = setTimeout(() => { for (const p of ['#drummer', '#auntie']) $(p).setAttribute('class', ''); }, 2200);
+function beat() { // the girl smiles, waves and her parandi swings
+  const g = $('#girl'); clearTimeout(beatTimer); g.setAttribute('class', ''); void g.getBoundingClientRect(); g.setAttribute('class', 'happy');
+  beatTimer = setTimeout(() => g.setAttribute('class', ''), 2300);
 }
 
 /* ---- drag and drop with a finger or a mouse. A plain tap still works. ---- */
@@ -1558,11 +1563,12 @@ function changeFor(amount) {
   return out;
 }
 function openPay() {
+  showBill(false);
   if (!total()) { say('Put something on your platter first.'); $('#lines .empty') && move($('#lines .empty'), [{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 260); return; }
   given = []; sound.paper(); payChoice(); if (!pay.open) pay.showModal();
 }
 function payScreen(title, html) {
-  pay.innerHTML = `<h2 class="plate" id="payTitle" tabindex="-1"></h2>${DEMO}${html}`; $('#payTitle').textContent = title;
+  pay.innerHTML = `<div class="payhead"><h2 class="plate" id="payTitle" tabindex="-1"></h2>${DEMO}</div>${html}`; $('#payTitle').textContent = title;
   if (pay.open) $('#payTitle').focus(); pay.scrollTop = 0;
 }
 function payChoice() {
@@ -1610,17 +1616,26 @@ function finish(way, gave) {
   paid = { way, gave, change: gave - total() }; pay.close();
   $('#paidNote').textContent = way === 'cash' ? `Cash ${money(gave)}, change ${money(paid.change)}` : 'Pretend QR, nothing charged';
   $('#nav').hidden = true; $('#stepTitle').textContent = 'Thank you!'; $('#where').textContent = '';
-  const box = $('#cards'); box.innerHTML = '<div class="bye"><span class="pic"></span><strong>Come back soon!</strong><p>Your table is always ready.</p></div>'; box.style.display = 'grid'; box.style.gridTemplateColumns = '1fr';
+  const box = $('#cards'); box.innerHTML = '<div class="bye"><span class="pic"></span><strong>Come back soon!</strong><p>Your table is always ready.</p></div>'; 
   box.querySelector('.pic').append(copyOf(foodArt('mangolassi')));
   $('#leafKey').innerHTML = ''; react('happy cheers', 'Thank you! Cheers!', 6000); beat();
-  refresh(); $('#bill').scrollIntoView({ block: innerWidth <= 760 ? 'center' : 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+  refresh(); showBill(true);
   $('#again').focus({ preventScroll: true }); sound.stamp(); setTimeout(() => sound.dhol(), 450);
   move($('#stamp'), [{ transform: 'translate(-50%,-50%) rotate(-28deg) scale(2.8)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(.94)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(1)' }], 420, { easing: 'ease-in' });
   say(`Bill paid, just pretend. ${way === 'cash' ? `Your change is ${money(paid.change)}. ` : ''}Come back soon!`);
 }
+// On phones the paper bill is tucked away until the total is tapped.
+// While it is open, everything behind it is switched off (inert).
+const small = matchMedia('(max-width: 979px)');
+function showBill(open) {
+  const on = open && small.matches; document.body.classList.toggle('bill-open', on); $('#shade').hidden = !on;
+  ['#steps', '#counter', '#tray', '#controls'].forEach(q => { $(q).inert = on; });
+  if (on) { $('#billTitle').focus({ preventScroll: true }); $('#lines').scrollTop = $('#lines').scrollHeight; }
+}
+small.onchange = () => showBill(false);
 function newOrder() {
   lines = []; paid = null; given = []; spice = {}; lastSpice = 0; $('#nav').hidden = false; $('#cards').style.cssText = ''; goTo(0); react('happy', 'Welcome back!');
-  $('#steps').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); say('New order started. Total $0.00.');
+  showBill(false); say('New order started. Total $0.00.');
 }
 
 /* ------------------------------------------------------------------
@@ -1635,7 +1650,9 @@ $('#back').onclick = () => goTo(here - 1);
 $('#next').onclick = () => here === MENU.length - 1 ? openPay() : goTo(here + 1);
 $('#butterBtn').onclick = addButter; $('#butterBtn').prepend(copyOf(foodArt('butter')));
 $('#getBill').onclick = openPay; $('#again').onclick = newOrder;
-$('#seeBill').onclick = () => { $('#bill').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); $('#billTitle').focus({ preventScroll: true }); };
+$('#seeBill').onclick = () => showBill(true);
+$('#closeBill').onclick = $('#shade').onclick = () => { showBill(false); $('#seeBill').focus({ preventScroll: true }); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('bill-open')) $('#closeBill').click(); });
 
 // The lever: a real slider sits invisibly on top, so pulling, tapping and
 // the arrow keys all work by themselves. We only draw the pretty handle.
@@ -1644,7 +1661,8 @@ $('.groove').insertAdjacentHTML('afterend', SPICE_LEVELS.map((_, i) => `<i class
 $('.stick').innerHTML = `<svg viewBox="0 0 54 62"><path d="M27 20V48" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M27 20V48" stroke="#ffd21f" stroke-width="9" stroke-linecap="round"/><path d="M27 24V48" stroke="#ff2f92" stroke-width="9" stroke-dasharray="4 5"/><circle cx="27" cy="19" r="17" fill="#ff2f92" ${LINE}/>${flower(27, 19, 13, '#ffd21f', '#1747b8')}<path d="M16 12q4-7 11-7" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg>`;
 $('#spice').oninput = e => setSpice(+e.target.value);
 
-$('#collage').innerHTML = ['umbrella', 'dhol', 'truck', 'shades', 'jutti', 'fan'].map(k => { const [w, h, draw] = DECOR[k]; return `<svg class="d-${k}" viewBox="0 0 ${w} ${h}">${draw()}</svg>`; }).join('');
+const decoration = k => { const [w, h, draw] = DECOR[k]; return `<svg class="d-${k}" viewBox="0 0 ${w} ${h}">${draw()}</svg>`; };
+$('#decor').innerHTML = ['umbrella', 'dhol', 'fan'].map(decoration).join(''); $('#truckBox').innerHTML = decoration('truck');
 drawMute(); buildTray(); buildSteps(); buildCards(); refresh();
 new ResizeObserver(paintBed).observe($('#bed'));
 </script>
