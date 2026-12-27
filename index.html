@@ -17,58 +17,57 @@
      name   what people see on the card and on the bill
      about  a few simple words about the dish
      price  dollars, like 3.50
-     veg    true = vegetarian, shows a small green leaf
-     spicy  true = the spice lever works on it
-     serve  how it arrives: 'tandoor' (clay oven), 'ladle' or 'drop'
+     spicy  true = the spice buttons work on it
+     serve  how it arrives: 'ladle' or 'drop'
      pour   the color of the sauce running off the ladle
      hot    true = gentle steam rises from it
    For each step, butter: true means extra butter can go on top.
    ================================================================== */
 const BUTTER_PRICE = 1;
-const SPICE_LEVELS = ['Mild', 'Medium', 'Hot', 'Punjabi Hot'];
+const SPICE_LEVELS = ['Mild', 'Medium', 'Hot', 'Extra Hot'];
 
 const MENU = [
   { step: 'bread', title: 'Bread', pick: 'Pick your bread', butter: true, items: [
-    { id: 'tandoori',   name: 'Tandoori roti',    about: 'whole wheat flatbread',      price: 2,    veg: true, serve: 'tandoor', hot: true },
-    { id: 'butternaan', name: 'Butter naan',      about: 'soft, buttery flatbread',    price: 3,    veg: true, serve: 'tandoor', hot: true },
-    { id: 'garlicnaan', name: 'Garlic naan',      about: 'soft bread with garlic',     price: 3.50, veg: true, serve: 'tandoor', hot: true },
-    { id: 'makki',      name: 'Corn roti',        about: 'golden cornmeal flatbread',  price: 3,    veg: true, serve: 'tandoor', hot: true },
-    { id: 'kulcha',     name: 'Amritsari kulcha', about: 'crispy potato-stuffed bread', price: 5,   veg: true, serve: 'tandoor', hot: true },
+    { id: 'tandoori',   name: 'Tandoori roti',    about: 'whole wheat flatbread',      price: 2,    serve: 'drop', hot: true },
+    { id: 'butternaan', name: 'Butter naan',      about: 'soft, buttery flatbread',    price: 3,    serve: 'drop', hot: true },
+    { id: 'garlicnaan', name: 'Garlic naan',      about: 'soft bread with garlic',     price: 3.50, serve: 'drop', hot: true },
+    { id: 'makki',      name: 'Corn roti',        about: 'golden cornmeal flatbread',  price: 3,    serve: 'drop', hot: true },
+    { id: 'kulcha',     name: 'Amritsari kulcha', about: 'crispy potato-stuffed bread', price: 5,   serve: 'drop', hot: true },
   ]},
   { step: 'main', title: 'Main', pick: 'Pick your main', butter: true, items: [
     { id: 'butterchicken', name: 'Butter chicken',   about: 'chicken in creamy tomato sauce', price: 12, spicy: true, serve: 'ladle', pour: '#dd5a18', hot: true },
-    { id: 'saag',          name: 'Saag',             about: 'slow-cooked mustard greens',     price: 10, veg: true, spicy: true, serve: 'ladle', pour: '#3c6a1e', hot: true },
-    { id: 'paneertikka',   name: 'Paneer tikka',     about: 'grilled cheese cubes and peppers', price: 11, veg: true, spicy: true, serve: 'drop', hot: true },
-    { id: 'soyachaap',     name: 'Spicy soya chaap', about: 'chewy soy bites in red sauce',   price: 10, veg: true, spicy: true, serve: 'ladle', pour: '#b92f14', hot: true },
-    { id: 'kadhi',         name: 'Kadhi pakora',     about: 'fritters in tangy yogurt curry', price: 9,  veg: true, spicy: true, serve: 'ladle', pour: '#efb01f', hot: true },
+    { id: 'saag',          name: 'Saag',             about: 'slow-cooked mustard greens',     price: 10, spicy: true, serve: 'ladle', pour: '#3c6a1e', hot: true },
+    { id: 'paneertikka',   name: 'Paneer tikka',     about: 'grilled cheese cubes and peppers', price: 11, spicy: true, serve: 'drop', hot: true },
+    { id: 'soyachaap',     name: 'Spicy soya chaap', about: 'chewy soy bites in red sauce',   price: 10, spicy: true, serve: 'ladle', pour: '#b92f14', hot: true },
+    { id: 'kadhi',         name: 'Kadhi pakora',     about: 'fritters in tangy yogurt curry', price: 9,  spicy: true, serve: 'ladle', pour: '#efb01f', hot: true },
   ]},
   { step: 'lentils', title: 'Lentils', pick: 'Lentils and beans', butter: true, items: [
-    { id: 'makhani',   name: 'Dal makhani',     about: 'creamy black lentils',        price: 8, veg: true, spicy: true, serve: 'ladle', pour: '#5e2513', hot: true },
-    { id: 'chole',     name: 'Chole',           about: 'chickpeas in spiced gravy',   price: 7, veg: true, spicy: true, serve: 'ladle', pour: '#96501f', hot: true },
-    { id: 'rajma',     name: 'Rajma',           about: 'red kidney bean curry',       price: 7, veg: true, spicy: true, serve: 'ladle', pour: '#98290f', hot: true },
-    { id: 'yellowdal', name: 'Yellow dal',      about: 'light lentils with cumin',    price: 6, veg: true, spicy: true, serve: 'ladle', pour: '#f0b826', hot: true },
-    { id: 'blackeyed', name: 'Black-eyed peas', about: 'tender peas in onion gravy',  price: 7, veg: true, spicy: true, serve: 'ladle', pour: '#a0581f', hot: true },
+    { id: 'makhani',   name: 'Dal makhani',     about: 'creamy black lentils',        price: 8, spicy: true, serve: 'ladle', pour: '#5e2513', hot: true },
+    { id: 'chole',     name: 'Chole',           about: 'chickpeas in spiced gravy',   price: 7, spicy: true, serve: 'ladle', pour: '#96501f', hot: true },
+    { id: 'rajma',     name: 'Rajma',           about: 'red kidney bean curry',       price: 7, spicy: true, serve: 'ladle', pour: '#98290f', hot: true },
+    { id: 'yellowdal', name: 'Yellow dal',      about: 'light lentils with cumin',    price: 6, spicy: true, serve: 'ladle', pour: '#f0b826', hot: true },
+    { id: 'blackeyed', name: 'Black-eyed peas', about: 'tender peas in onion gravy',  price: 7, spicy: true, serve: 'ladle', pour: '#a0581f', hot: true },
   ]},
   { step: 'side', title: 'Side', pick: 'Pick your side', items: [
-    { id: 'raita',       name: 'Raita',          about: 'cool yogurt with crispy pearls', price: 3,    veg: true, serve: 'ladle', pour: '#fff3da' },
-    { id: 'onions',      name: 'Pickled onions', about: 'tangy pink onions',              price: 1.50, veg: true, serve: 'drop' },
-    { id: 'pickle',      name: 'Mango pickle',   about: 'sour, salty and bold',           price: 1.50, veg: true, serve: 'drop' },
-    { id: 'samosa',      name: 'Samosa',         about: 'crispy potato pastries',         price: 4,    veg: true, spicy: true, serve: 'drop', hot: true },
-    { id: 'mintchutney', name: 'Mint chutney',   about: 'fresh green herb dip',           price: 1,    veg: true, serve: 'ladle', pour: '#4fa62c' },
+    { id: 'raita',       name: 'Raita',          about: 'cool yogurt with crispy pearls', price: 3,    serve: 'ladle', pour: '#fff3da' },
+    { id: 'onions',      name: 'Pickled onions', about: 'tangy pink onions',              price: 1.50, serve: 'drop' },
+    { id: 'pickle',      name: 'Mango pickle',   about: 'sour, salty and bold',           price: 1.50, serve: 'drop' },
+    { id: 'samosa',      name: 'Samosa',         about: 'crispy potato pastries',         price: 4,    spicy: true, serve: 'drop', hot: true },
+    { id: 'mintchutney', name: 'Mint chutney',   about: 'fresh green herb dip',           price: 1,    serve: 'ladle', pour: '#4fa62c' },
   ]},
   { step: 'sweet', title: 'Sweet', pick: 'Pick your sweet', items: [
-    { id: 'halwa',      name: 'Carrot halwa', about: 'warm, sweet carrot pudding',  price: 5, veg: true, serve: 'drop', hot: true },
-    { id: 'jalebi',     name: 'Jalebi',       about: 'crispy swirls in syrup',      price: 4, veg: true, serve: 'drop', hot: true },
-    { id: 'gulabjamun', name: 'Gulab jamun',  about: 'soft milk balls in syrup',    price: 4, veg: true, serve: 'drop', hot: true },
-    { id: 'kheer',      name: 'Kheer',        about: 'creamy rice pudding',         price: 5, veg: true, serve: 'ladle', pour: '#fff0cc' },
-    { id: 'pinni',      name: 'Pinni',        about: 'nutty wheat sweet balls',     price: 4, veg: true, serve: 'drop' },
+    { id: 'halwa',      name: 'Carrot halwa', about: 'warm, sweet carrot pudding',  price: 5, serve: 'drop', hot: true },
+    { id: 'jalebi',     name: 'Jalebi',       about: 'crispy swirls in syrup',      price: 4, serve: 'drop', hot: true },
+    { id: 'gulabjamun', name: 'Gulab jamun',  about: 'soft milk balls in syrup',    price: 4, serve: 'drop', hot: true },
+    { id: 'kheer',      name: 'Kheer',        about: 'creamy rice pudding',         price: 5, serve: 'ladle', pour: '#fff0cc' },
+    { id: 'pinni',      name: 'Pinni',        about: 'nutty wheat sweet balls',     price: 4, serve: 'drop' },
   ]},
   { step: 'drink', title: 'Drink', pick: 'Pick your drink', items: [
-    { id: 'mangolassi', name: 'Mango lassi',       about: 'mango yogurt smoothie',     price: 5, veg: true, serve: 'drop' },
-    { id: 'sweetlassi', name: 'Sweet lassi',       about: 'sweet yogurt drink',        price: 4, veg: true, serve: 'drop' },
-    { id: 'chai',       name: 'Masala chai',       about: 'spiced milk tea',           price: 3, veg: true, serve: 'drop', hot: true },
-    { id: 'chaas',      name: 'Salted buttermilk', about: 'cool, minty and savory',    price: 3, veg: true, serve: 'drop' },
-    { id: 'rosemilk',   name: 'Pink rose milk',    about: 'cold milk with rose syrup', price: 4, veg: true, serve: 'drop' },
+    { id: 'mangolassi', name: 'Mango lassi',       about: 'mango yogurt smoothie',     price: 5, serve: 'drop' },
+    { id: 'sweetlassi', name: 'Sweet lassi',       about: 'sweet yogurt drink',        price: 4, serve: 'drop' },
+    { id: 'chai',       name: 'Masala chai',       about: 'spiced milk tea',           price: 3, serve: 'drop', hot: true },
+    { id: 'chaas',      name: 'Salted buttermilk', about: 'cool, minty and savory',    price: 3, serve: 'drop' },
+    { id: 'rosemilk',   name: 'Pink rose milk',    about: 'cold milk with rose syrup', price: 4, serve: 'drop' },
   ]},
 ];
 </script>
@@ -133,20 +132,25 @@ h1.plate { --r: 11px; font-size: clamp(27px, 5.2vh, 46px); padding: .48em .8em .
 .happy .head, .wow .head { animation: nod .5s ease-in-out 2; transform-origin: 50% 80%; transform-box: fill-box; }
 .arm { transform-origin: 190px 195px; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .happy .arm { transform: translateY(-9px) rotate(-7deg); } .cheers .arm { transform: translateY(-17px) rotate(-13deg); }
-.wave { transform-origin: 24px 205px; } .happy .wave { animation: wave .45s ease-in-out 4; }
-/* the girl blinks now and then; her parandi and earrings swing when food lands */
-.eye { transform-box: fill-box; transform-origin: 50% 40%; animation: blink 4.6s infinite; }
+/* the dhol player: forearms swing from the elbow, and he blinks now and then */
+.dholi { overflow: visible; } .dholi .arm-bass, .dholi .arm-high { transform-origin: 42px 262px; } .dholi .bob { transform-origin: 160px 332px; }
+.dholi .eyes-open { transform-origin: 0 -4px; animation: blink 4.6s infinite; }
 @keyframes blink { 0%, 93%, 100% { transform: none } 96% { transform: scaleY(.06) } }
-.parandi { transform-origin: 164px 158px; animation: hang 5s ease-in-out infinite alternate; }
-@keyframes hang { from { transform: rotate(-1deg) } to { transform: rotate(1.4deg) } }
-.happy .parandi { animation: swing 2.2s ease-out; } .happy .jhumka { animation: swing 1.6s ease-out; }
-@keyframes swing { 0% { transform: none } 15% { transform: rotate(9deg) } 35% { transform: rotate(-8deg) } 55% { transform: rotate(5deg) } 75% { transform: rotate(-3deg) } 100% { transform: none } }
 @keyframes nod { 50% { transform: translateY(4px) rotate(2deg) } }
-@keyframes wave { 50% { transform: rotate(14deg) } }
 #host { position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; height: var(--owner); pointer-events: none; z-index: -1; }
 #owner { height: 100%; position: absolute; left: 34px; bottom: 0; }
 #bubble { position: absolute; left: calc(34px + var(--owner) * 1.18); right: 0; top: 0; width: fit-content; max-width: 124px; padding: 7px 8px 5px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; font-weight: 700; font-size: 15px; line-height: 1.1; text-align: center; }
-#girl { grid-area: side; align-self: end; justify-self: end; width: auto; height: min(275px, 43vh); max-width: 100%; margin-bottom: -2px; z-index: 2; pointer-events: none; }
+#dholi { grid-area: side; align-self: end; justify-self: end; width: calc(var(--side) + 16px); height: auto; margin: 0 -4px -2px 0; z-index: 2; pointer-events: none; }
+
+/* ---- the opening screen ---- */
+#welcome { position: fixed; inset: 0; z-index: 40; cursor: pointer; display: grid; grid-template-rows: auto auto minmax(0, 1fr); justify-items: center; align-content: end; gap: clamp(12px, 2.6vh, 24px); padding: calc(var(--pad) + var(--head) * .5 + 40px) 20px 0; overflow: hidden; }
+#welcome .sky { position: absolute; inset: 0; background: var(--pink); }
+#welcome .plate { --r: 14px; font-size: clamp(24px, min(8.2vw, 9.5vh), 78px); padding: .48em .8em .42em; white-space: nowrap; text-shadow: 0 2px 0 #ff9d1a, 0 4px 0 #e0127a, 0 7px 0 var(--ink); -webkit-text-stroke: 1px #ffe98a; transform-origin: 0 0; }
+#enter { position: relative; font-size: 22px; padding: 11px 30px 8px; border-radius: 99px; background: var(--ink); color: #fff8e6; border: 0; font-weight: 700; animation: glow 1.8s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 9px #fff6 } }
+#welcome .dholi { position: relative; height: 100%; max-width: 92vw; align-self: end; transform-origin: 0 0; pointer-events: none; margin-bottom: -2px; }
+.welcoming .wrap { z-index: auto; } .welcoming .tools { position: relative; z-index: 41; } .welcoming #frame { z-index: 42; }
+.welcoming header h1, .welcoming #dholi { visibility: hidden; }
 
 /* ---- buttons painted like truck panels ---- */
 .btn { min-height: 46px; padding: 7px 18px 5px; border: 3px solid var(--ink); border-radius: 14px; font-weight: 700; font-size: 17px; line-height: 1.15; background: linear-gradient(#ffe25e, var(--yellow) 60%, #f2b400); box-shadow: 0 4px 0 var(--ink); transition: transform .12s; }
@@ -168,7 +172,7 @@ h1.plate { --r: 11px; font-size: clamp(27px, 5.2vh, 46px); padding: .48em .8em .
 /* ---- layout: everything fits in one window ----
    The tray is the only thing that stretches. Its width is worked out from
    the height that is left (and the width that is left), so nothing spills over. */
-:root { --pad: 18px; --gap: 9px; --head: clamp(58px, 11vh, 104px); --bar: 50px; --owner: clamp(140px, 25vh, 230px); --menu: 322px; --paper: 262px; --side: 172px; --ctl: 92px;
+:root { --pad: 18px; --gap: 9px; --head: clamp(58px, 11vh, 104px); --bar: 50px; --owner: clamp(140px, 25vh, 230px); --menu: 322px; --paper: 262px; --side: 182px; --ctl: 46px;
   --main: calc(100dvh - 2 * var(--pad) - var(--head) - var(--bar) - 2 * var(--gap));
   --tray: min(calc((var(--main) - 64px - var(--ctl)) * 1.4468), calc(100vw - 2 * var(--pad) - var(--menu) - var(--paper) - var(--side) - 104px), 780px); }
 .wrap { position: relative; z-index: 1; height: 100dvh; padding: var(--pad); display: grid; justify-content: center; column-gap: 16px; row-gap: var(--gap);
@@ -187,7 +191,6 @@ main { display: contents; }
 .headrow { display: flex; flex-direction: column; align-items: center; margin: -9px -6px 0; }
 #counter h2 { font-size: 17px; padding: 10px 18px 8px; --r: 8px; }
 .where { font-size: 14px; display: flex; gap: 14px; justify-content: center; margin-top: 5px; font-weight: 700; }
-.leaf { width: 17px; height: 17px; vertical-align: -3px; flex: none; }
 #cards { display: grid; gap: 6px; flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(max-content, 1fr); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 4px 2px; margin: 0 -4px 0 -2px; scrollbar-width: thin; scrollbar-color: var(--purple) #0000; }
 .card { --c: var(--lime); position: relative; width: 100%; min-height: 60px; display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 9px; text-align: left; border: 2.5px solid var(--ink); border-radius: 14px; padding: 0 9px 0 0; background: #fff; box-shadow: 0 3px 0 var(--ink); transition: transform .15s; overflow: hidden; }
 .card:nth-child(5n+2) { --c: var(--orange); } .card:nth-child(5n+3) { --c: #2fd0c8; } .card:nth-child(5n+4) { --c: #b98aec; } .card:nth-child(5n) { --c: #ff8cc0; }
@@ -195,7 +198,6 @@ main { display: contents; }
 .card[aria-pressed=true] { background: #e6f7b8; box-shadow: inset 0 0 0 3px #4c8a1e, 0 3px 0 var(--ink); }
 .pic { position: relative; height: 100%; min-height: 54px; touch-action: none; cursor: grab; background: radial-gradient(circle, #fff9 0 34%, #0000 70%), var(--c); }
 .pic canvas { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; pointer-events: none; }
-.pic .leaf { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; padding: 3px; background: #fff; border: 2px solid #1d5a16; border-radius: 50%; pointer-events: none; z-index: 1; }
 .card b { display: block; font-size: 16px; line-height: 1.08; }
 .card .about { display: block; font-size: 14px; line-height: 1.12; margin-top: 2px; color: #4b3355; }
 .price { padding: 4px 8px 2px; border-radius: 9px; background: var(--purple); color: #fff; font-weight: 700; font-size: 16px; }
@@ -229,30 +231,23 @@ main { display: contents; }
 .steam path { fill: none; stroke: #fff; stroke-linecap: round; }
 @keyframes rise { 0% { opacity: 0; transform: translateY(26px) } 35% { opacity: var(--thick, .85) } 100% { opacity: 0; transform: translateY(-20px) } }
 .fx { position: absolute; pointer-events: none; z-index: 7; }
-.puff { position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fffe, #fff8 40%, #fff0 70%); pointer-events: none; z-index: 8; }
 .spark { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--orange); z-index: 8; pointer-events: none; }
 
-/* ---- spice lever and butter ---- */
-#controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; width: 100%; max-width: 640px; height: var(--ctl); flex: none; margin: 0 auto; align-items: stretch; }
-#lever { position: relative; display: flex; flex-direction: column; justify-content: center; border: 3px solid var(--ink); border-radius: 18px; background: linear-gradient(#12bdb6, #07807b); box-shadow: inset 0 0 0 3px var(--yellow), 0 4px 0 var(--ink); padding: 3px 10px 4px; color: #fff; }
-#lever .what { display: block; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track { position: relative; height: 38px; margin-top: 5px; }
-.groove { position: absolute; left: 7%; right: 7%; top: 20px; height: 12px; border-radius: 9px; border: 3px solid var(--ink); background: linear-gradient(90deg, var(--lime), var(--yellow) 36%, var(--orange) 68%, #e3170f); }
-.stop { position: absolute; top: 16px; width: 20px; height: 20px; margin-left: -10.5px; border-radius: 50%; background: var(--cream); border: 3px solid var(--ink); }
-.stick { position: absolute; top: 0; left: calc(12.5% + 25% * var(--at, 0)); width: 0; height: 100%; transition: left .32s cubic-bezier(.3, 1.5, .5, 1); }
-.stick svg { position: absolute; left: -23px; top: -13px; width: 46px; height: 53px; overflow: visible; transform-origin: 50% 80%; transform: rotate(calc((var(--at, 0) - 1.5) * 9deg)); transition: transform .32s; }
-.names { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; text-align: center; font-weight: 700; font-size: 14px; line-height: 1; }
-.names span { padding: 4px 0 1px; border-radius: 8px; white-space: nowrap; }
-.names .on { background: var(--ink); color: var(--yellow); }
-#spice { position: absolute; inset: 20px 10px 0; width: calc(100% - 20px); height: calc(100% - 20px); margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
-#spice::-webkit-slider-runnable-track { height: 100%; } #spice::-webkit-slider-thumb { -webkit-appearance: none; width: 25cqw; height: 100%; }
-#spice::-moz-range-thumb { width: 25cqw; height: 100%; border: 0; }
-.track-box { container-type: inline-size; position: static; }
-#lever:focus-within:has(:focus-visible) { outline: 4px solid var(--blue-dark); outline-offset: 3px; }
-#lever.idle { background: linear-gradient(#8fb5b2, #6a8c8a); } #lever.idle .stick, #lever.idle .groove { filter: saturate(.35); } #lever.idle #spice { cursor: not-allowed; }
-#butterBtn { display: grid; justify-items: center; align-content: center; padding: 0 6px; width: 132px; font-size: 16px; }
-#butterBtn canvas { width: 46px; height: 32px; object-fit: contain; }
-#butterBtn small { display: block; font-size: 13px; font-weight: 500; line-height: 1.05; }
+/* ---- spice and butter: one slim row ---- */
+#controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; max-width: 640px; height: var(--ctl); flex: none; margin: 0 auto; }
+#spice, #butterBtn { background: var(--cream); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 5px #2a0c0066; }
+#spice { display: flex; align-items: center; gap: 3px; padding: 3px 5px 3px 8px; }
+#spice .what { flex: none; display: flex; align-items: center; gap: 3px; font-weight: 700; font-size: 14.5px; margin-right: 2px; padding-top: 2px; }
+#spice .what svg { width: 17px; height: 17px; flex: none; margin-top: -3px; }
+#spice button { flex: 1 0 auto; height: 31px; border: 0; border-radius: 99px; padding: 2px 8px 0; background: none; font-weight: 600; font-size: 14px; line-height: 1; white-space: nowrap; color: #4b3355; transition: background .15s; }
+#spice button:hover { background: #2a103614; }
+#spice button[aria-pressed=true] { background: #9d2318; color: #fff; }
+#spice button[aria-pressed=true]:first-of-type { background: #5b6f33; } #spice button[aria-pressed=true]:nth-of-type(2) { background: #a65a12; } #spice button[aria-pressed=true]:nth-of-type(3) { background: #b53c17; }
+#spice.idle { background: #e9dfc8; } #spice.idle, #spice.idle button { color: #6a5f68; } #spice.idle button { cursor: not-allowed; background: none; }
+#butterBtn { display: flex; align-items: center; gap: 5px; padding: 2px 9px 0 5px; font-weight: 700; font-size: 14.5px; line-height: 1.05; text-align: left; }
+#butterBtn canvas { width: 34px; height: 26px; object-fit: contain; flex: none; margin-top: -2px; }
+#butterBtn small { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; }
+#butterBtn:hover { background: #fff; } #butterBtn[aria-disabled=true] { background: #e9dfc8; color: #6a5f68; cursor: not-allowed; }
 
 /* ---- the paper bill pad ---- */
 #bill { position: relative; display: flex; flex-direction: column; background: linear-gradient(#fffef6, #fdf3d8); transform: rotate(1.2deg); border-radius: 4px 4px 3px 3px; box-shadow: 0 1px 0 #d9c698, 2px 4px 0 #f5e8c4, 2px 5px 0 #cdb888, 4px 8px 0 #f3e4bd, 4px 9px 0 #c4ad7a, 10px 18px 18px #2a0c0088; padding: 33px 10px 11px; }
@@ -278,63 +273,77 @@ main { display: contents; }
 #stamp { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-14deg); border: 6px solid #d3122b; color: #d3122b; border-radius: 12px; padding: 11px 16px 8px; text-align: center; font: 400 52px/.95 var(--sign); background: #fffaead9; box-shadow: inset 0 0 0 3px #fffaea, inset 0 0 0 5px #d3122b; z-index: 6; white-space: nowrap; }
 #stamp small { display: block; font-size: 17px; line-height: 1.5; }
 
-/* ---- pretend payment ---- */
-dialog { width: min(700px, calc(100vw - 20px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 40px 22px 14px; color: var(--ink); margin: auto; }
-dialog.panel { box-shadow: inset 0 0 0 5px var(--teal); background: var(--stitch) 50% 5px / 48px 24px repeat-x, var(--cream); }
-.payhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 4px 14px; }
-dialog h2 { font-size: 20px; }
-dialog::backdrop { background: #3a0526d9; }
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 4px 2px 20px; }
-.ways .btn { display: grid; justify-items: center; gap: 8px; padding: 16px 8px 12px; font: 400 24px var(--sign); }
-.ways .btn + .btn { background: linear-gradient(#c9ef62, var(--lime)); }
-.ways svg { width: 140px; height: 92px; }
-.row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin: 14px 2px 5px; }
-#notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: center; justify-items: center; }
-.note { border: 0; padding: 0; background: none; border-radius: 9px; touch-action: none; cursor: grab; width: 100%; }
-.note.round { width: 74px; border-radius: 50%; }
-.note svg, .change svg { display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 1px #0004); pointer-events: none; }
-.note:disabled { opacity: .4; cursor: not-allowed; }
-#cashbox { position: relative; margin-top: 12px; min-height: 148px; border-radius: 16px; padding: 14px; background: linear-gradient(#ff9440, #e85f0a); border: 3px solid var(--ink); box-shadow: inset 0 0 0 4px var(--yellow), inset 0 0 0 7px var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-#cashbox.ready { outline: 5px dashed var(--hot); outline-offset: 3px; }
-.pile { position: relative; min-height: 116px; border-radius: 9px; background: #33113f; box-shadow: inset 0 5px 12px #000; overflow: hidden; color: #fff; }
-.pile > span { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 10px; }
-.pile div { position: absolute; width: 122px; left: 50%; top: 50%; } .pile .c { width: 48px; }
-.pile svg { display: block; width: 100%; }
-.tally { background: var(--cream); border-radius: 9px; border: 3px solid var(--ink); padding: 8px 12px; }
-.tally dl { margin: 0; display: grid; grid-template-columns: 1fr auto; font-weight: 700; font-size: 18px; gap: 1px 8px; }
-.tally dd { margin: 0; text-align: right; }
-.tally .big { color: #b00c62; font-size: 22px; }
-.change { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
-.change > svg { width: 76px; } .change > svg.coin { width: 40px; }
+/* ---- pretend payment: calm cream, dark wood, leather ---- */
+dialog { width: min(760px, calc(100vw - 20px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px 22px 16px; margin: auto; color: var(--ink); background: #fbf5e6; border: 1.5px solid #cdbb95; border-radius: 16px; box-shadow: 0 24px 60px #0008; }
+dialog::backdrop { background: #1d0a1ccc; }
+.payhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+dialog h2 { font: 700 26px/1.1 var(--body); }
+.payhead .demo { flex: none; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0 18px; }
+.way { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 18px 16px; background: #fffdf6; border: 1.5px solid #d9c9a6; border-radius: 14px; box-shadow: 0 1px 3px #4a2c1022; line-height: 1.15; font-size: 15px; color: #5a4a52; transition: border-color .15s, box-shadow .15s; }
+.way:hover { border-color: #8a6f4a; box-shadow: 0 3px 10px #4a2c1033; }
+.way b { display: block; font-size: 21px; color: var(--ink); }
+.way svg { width: 42px; height: 42px; flex: none; fill: none; stroke: #6b5236; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.row { display: flex; gap: 14px; justify-content: space-between; min-height: 44px; margin-top: 14px; }
+.quiet { min-height: 44px; padding: 8px 18px 5px; border-radius: 11px; border: 1.5px solid #bda77c; background: #fffdf6; font-weight: 700; font-size: 16px; }
+.quiet:hover { background: #fff; border-color: #8a6f4a; } .quiet.main { background: var(--ink); color: #fff8e6; border-color: var(--ink); margin-left: auto; }
+.tally { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 12px; }
+.tally div { padding: 0 14px; border-left: 1.5px solid #dccdaa; } .tally div:first-child { border: 0; padding-left: 2px; }
+.tally dt { font-size: 14px; color: #5a4a52; line-height: 1.1; } .tally dd { margin: 0; font-weight: 700; font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums; } .tally div:last-child dd { color: #8c1f45; }
+#desk { --peek: 41px; position: relative; overflow: hidden; border-radius: 12px; height: min(352px, calc(100dvh - 236px)); display: grid; grid-template-columns: 1.12fr 1fr; background: linear-gradient(#0000 60%, #0005), var(--grain), linear-gradient(#5b3a24, #472b19); background-size: auto, 600px 300px, auto; box-shadow: inset 0 0 0 1px #2a160b, inset 0 2px 10px #0008; }
+#spot { position: relative; margin: 30px 6px 10px 12px; border-radius: 10px; }
+#spot.ready { box-shadow: inset 0 0 0 2px #f0d9a8; background: #fff1; }
+.hint { position: absolute; inset: 20% 14%; display: grid; place-items: center; text-align: center; color: #ecd9b8; font-size: 16px; border: 1.5px dashed #b0926399; border-radius: 10px; padding: 8px; }
+.cash { position: absolute; padding: 0; border: 0; background: none; z-index: 3; filter: drop-shadow(1px 3px 3px #0009); border-radius: 3px; }
+.cash img, .wallet img { display: block; width: 100%; height: auto; pointer-events: none; } .cash.coin { border-radius: 50%; }
+button.cash:not(:disabled):hover { filter: drop-shadow(1px 5px 5px #000a) brightness(1.05); }
+/* the till: a wooden front with a brass pull, and a drawer that slides out of it */
+.till { position: absolute; left: 0; top: 0; width: 52.8%; height: 25px; z-index: 6; background: var(--grain), linear-gradient(#7c5233, #5a371f); border-bottom: 2px solid #26130a; border-right: 2px solid #26130a; border-radius: 0 0 8px 0; box-shadow: 0 3px 7px #000a; }
+.till b { position: absolute; left: 50%; top: 8px; width: 64px; height: 9px; margin-left: -32px; border-radius: 9px; background: linear-gradient(#f3dfa4, #b98d3e 55%, #7d5a20); box-shadow: 0 2px 2px #0008; }
+.drawer { position: absolute; left: 5%; top: 22px; width: 43%; height: 66px; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 5px; background: var(--grain), #6b452a; border: 2px solid #26130a; border-radius: 0 0 6px 6px; box-shadow: 0 6px 10px #000a; transform: translateY(-105%); transition: transform .38s cubic-bezier(.3, .8, .4, 1); }
+.drawer.open { transform: none; } .drawer i { background: linear-gradient(#1b0d06, #3a2213); border-radius: 3px; box-shadow: inset 0 4px 6px #000; }
+.hand { position: absolute; left: 12%; top: 0; width: 118px; z-index: 5; transform: translateY(-105%); pointer-events: none; filter: drop-shadow(3px 6px 5px #0008); } .hand svg { display: block; width: 100%; }
+/* the wallet: notes sit in the long pocket, each one peeking out above the next */
+.wallet { position: relative; margin: 12px 14px 12px 4px; clip-path: inset(-14px -14px 0); }
+.inside, .flap { position: absolute; left: 0; right: 0; background: var(--leather), linear-gradient(100deg, #7d4a29, #935a34 48%, #6b3d20 50%, #87512e); border-radius: 10px; box-shadow: 0 5px 12px #000a, inset 0 1px 0 #c48a5a88; }
+.inside { top: calc(var(--peek) * .55); bottom: 0; background: var(--leather), linear-gradient(#4a2914, #5d361c); }
+.inside::after, .flap::after { content: ''; position: absolute; inset: 5px; border: 1.5px dashed #d9ad7488; border-radius: 7px; pointer-events: none; }
+.note { position: absolute; left: 5%; width: 90%; top: calc(var(--i) * var(--peek)); padding: 0; border: 0; background: none; border-radius: 3px; touch-action: none; cursor: grab; filter: drop-shadow(0 -1px 2px #0007); transition: transform .18s; }
+.note:not(:disabled):hover { transform: translateY(-7px); } .wallet .empty { visibility: hidden; } .wallet button:disabled { cursor: default; }
+.flap { z-index: 2; top: calc(var(--peek) * 4); bottom: 0; border-radius: 4px 4px 10px 10px; }
+.coins { position: absolute; inset: 10px 14px; display: flex; align-items: center; justify-content: space-evenly; z-index: 1; border-radius: 8px; background: #0000002e; box-shadow: inset 0 3px 7px #0007; }
+.coins .coin { flex: none; padding: 0; border: 0; background: none; border-radius: 50%; touch-action: none; cursor: grab; filter: drop-shadow(0 2px 2px #000a); }
 .qr { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: center; }
 .qr svg { width: 100%; height: auto; display: block; }
 .qr p + p { margin-top: 8px; }
 .ghost { position: fixed; left: 0; top: 0; z-index: 99; pointer-events: none; width: 150px; margin: -65px 0 0 -75px; filter: drop-shadow(4px 14px 6px #0006); }
-.ghost canvas, .ghost svg { width: 100%; height: auto; }
+.ghost canvas, .ghost img { width: 100%; height: auto; display: block; } .ghost .small { width: 50px; margin: 40px auto 0; }
 
 /* ---- bigger computer windows ---- */
-@media (min-width: 1500px) { :root { --paper: 284px; --menu: 340px; --side: 200px; } #girl { height: min(330px, 42vh); } }
+@media (min-width: 1500px) { :root { --paper: 284px; --menu: 340px; --side: 212px; } }
 @media (min-width: 1500px) and (min-height: 850px) {
-  :root { --menu: 366px; --side: 215px; --ctl: 104px; --bar: 58px; } #steps button { min-height: 44px; } .card { grid-template-columns: 104px 1fr auto; } .card b { font-size: 18px; } .card .about { font-size: 15px; }
+  :root { --menu: 366px; --side: 250px; --ctl: 50px; --bar: 58px; } #steps button { min-height: 44px; } .card { grid-template-columns: 104px 1fr auto; } .card b { font-size: 18px; } .card .about { font-size: 15px; }
   #counter h2 { font-size: 20px; } h1.plate { margin-left: 238px; } #truckBox { width: 215px; height: 105px; left: 16px; } .d-umbrella { width: 270px; right: -30px; } .d-fan { width: 150px; left: -20px; top: 60px; } .d-dhol { width: 175px; top: auto; bottom: 330px; right: -40px; } #lines { font-size: 18px; --lh: 34px; }
 }
 @media (min-width: 1850px) { .d-dhol { right: auto; left: -38px; bottom: 110px; --tilt: -18deg; } }
-/* ---- small computer windows: the girl steps out to leave room for the food ---- */
-@media (max-width: 1239px) { :root { --side: 0px; --menu: 290px; --paper: 236px; } .wrap { column-gap: 12px; } #girl, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .card { grid-template-columns: 72px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 15.5px; } #steps button { font-size: 15px; } #butterBtn { width: 126px; font-size: 15px; } .names { font-size: 13px; } .names span { white-space: normal; line-height: 1; } }
+/* ---- small computer windows: the dhol player steps out to leave room for the food ---- */
+@media (max-width: 1499px) { #butterBtn canvas { display: none; } #butterBtn { padding-left: 10px; } }
+@media (max-width: 1345px) { #spice .what svg, #butterBtn small { display: none; } #spice { gap: 1px; padding: 3px 5px 3px 7px; } #spice .what { font-size: 13.5px; margin-right: 0; } #spice button { padding: 2px 5px 0; font-size: 13px; } #butterBtn { font-size: 13.5px; } }
+@media (max-width: 1239px) { :root { --side: 0px; --menu: 290px; --paper: 236px; } .wrap { column-gap: 12px; } #dholi, .d-dhol { display: none; } .d-umbrella { display: none; } h1.plate { margin-left: 124px; font-size: clamp(19px, calc(var(--tray) * .054), 34px); } #truckBox { width: 122px; height: 60px; } .demo { font-size: 14px; } #bubble { max-width: 100px; font-size: 14px; } .card { grid-template-columns: 72px 1fr auto; gap: 6px; } .card .about { font-size: 13px; } #lines { font-size: 15.5px; } #steps button { font-size: 15px; } #butterBtn canvas { display: none; } #butterBtn { padding-left: 9px; } #butterBtn, #spice button, #spice .what { font-size: 13px; } #spice { padding: 3px 3px 3px 7px; gap: 1px; } #spice button { padding: 2px 5px 0; } #spice .what svg { display: none; } #controls { gap: 6px; } #butterBtn small { display: none; } }
 
 /* ---- phones and tablets: one screen, top to bottom ---- */
 @media (max-width: 979px) {
-  :root { --edge: 6px; --pad: 11px; --gap: 6px; --head: 48px; --bar: 45px; --ctl: 88px; --row: 142px; --foot: 48px; --main: 0px;
+  :root { --edge: 6px; --pad: 11px; --gap: 6px; --head: 48px; --bar: 45px; --ctl: 46px; --row: 142px; --foot: 48px; --main: 0px;
     --tray: min(calc((100dvh - 2 * var(--pad) - var(--head) - var(--bar) - var(--ctl) - var(--row) - var(--foot) - 5 * var(--gap) - 12px) * 1.4468), calc(100vw - 44px)); }
   .wrap { grid-template: 'head' var(--head) 'steps' var(--bar) 'tray' minmax(0, 1fr) 'ctl' var(--ctl) 'menu' var(--row) 'foot' var(--foot) / minmax(0, 1fr); justify-content: stretch; }
-  #bed, #truckBox, #girl { display: none; }
+  #bed, #truckBox, #dholi { display: none; }
   header { gap: 6px; padding-left: 49px; } h1.plate { --r: 7px; margin: 0; font-size: clamp(13px, 4vw, 28px); padding: 10px 10px 9px; text-shadow: 0 1px 0 #ff9d1a, 0 2px 0 #e0127a, 0 3px 0 var(--ink); -webkit-text-stroke: .5px #ffe98a; }
   .tools { gap: 6px; } .tools .demo { font-size: 13px; width: 94px; text-align: center; padding: 5px 4px 3px; border-radius: 11px; line-height: 1.05; } #mute { width: 44px; border-width: 2px; }
   #host { position: fixed; left: 9px; top: 9px; bottom: auto; right: auto; width: 47px; height: 50px; z-index: 3; overflow: hidden; } #owner { left: -4px; } #bubble { display: none; }
   #steps ol { padding: 2px; gap: 1px; border-radius: 12px; border-width: 2px; } #steps button { flex-direction: column; gap: 0; font-size: 13px; padding: 1px 0 0; min-height: 37px; line-height: 1; border-radius: 9px; } #steps .dot { width: 21px; height: 21px; font-size: 13px; border-width: 1.5px; } #steps .dot canvas { width: 18px; height: 18px; }
   #trayArea { display: contents; } #tray { grid-area: tray; place-self: center; z-index: 2; } #controls { grid-area: ctl; z-index: 1; gap: 7px; }
-  #lever { padding: 0 6px 1px; border-radius: 14px; } #lever .what { font-size: 13px; } .track { height: 33px; margin-top: 4px; } .groove { top: 17px; height: 11px; } .stop { top: 13px; width: 18px; height: 18px; } .stick svg { top: -11px; left: -20px; width: 40px; height: 46px; } .names { font-size: 13px; } .names span { padding: 2px 1px 0; white-space: normal; line-height: .95; }
-  #butterBtn { width: 112px; padding: 0 2px; font-size: 14px; border-radius: 14px; min-height: 0; } #butterBtn canvas { width: 36px; height: 24px; } #butterBtn small { font-size: 13px; line-height: 1; }
+  #controls { gap: 6px; } #spice { padding: 3px 3px 3px 7px; gap: 1px; } #spice .what { font-size: 13.5px; margin-right: 1px; } #spice .what svg { display: none; } #spice button { height: 36px; padding: 2px 6px 0; font-size: 13.5px; }
+  #butterBtn { width: 86px; padding: 2px 6px 0; font-size: 13.5px; text-align: center; justify-content: center; } #butterBtn canvas, #butterBtn small { display: none; }
   /* the menu card melts away: heading, a row to swipe, and the buttons */
   #counter { grid-area: menu; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; display: block; position: static; }
   .headrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -351,20 +360,21 @@ dialog::backdrop { background: #3a0526d9; }
   #lines { --lh: 44px; font-size: 17.5px; } #lines li { grid-template-columns: 1fr auto 44px; } #lines li button { width: 44px; height: 44px; } #lines li.gone::after { right: 46px; }
   .bye { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0; } .bye .pic { width: 92px; height: 116px; flex: none; } .bye strong { font-size: 22px; } .bye p { display: none; }
   .d-umbrella { display: block; width: 118px; right: -46px; top: 96px; } .d-fan { width: 66px; left: -26px; top: auto; bottom: 330px; } .d-dhol { display: none; }
-  dialog { padding: 36px 13px 10px; } dialog h2 { font-size: 15px; padding: 10px 14px 8px; --r: 7px; } .payhead { margin: 0 3px 12px; gap: 8px; } .payhead .demo { font-size: 13px; text-align: center; border-radius: 11px; line-height: 1.05; }
-  #notes { grid-template-columns: repeat(6, 1fr); gap: 7px; } .note { grid-column: span 3; } .note.round { grid-column: span 2; width: 56px; } .note:not(.round) { width: 124px; }
-  #cashbox { padding: 12px; gap: 9px; } .tally { padding: 6px 8px; } .tally dl { font-size: 15px; } .tally .big { font-size: 18px; } .pile div { width: 96px; } .pile .c { width: 42px; } .change { gap: 4px; } .change > svg { width: 54px; } .change > svg.coin { width: 30px; }
-  .row { gap: 10px; margin-top: 11px; } .row .btn { padding: 7px 12px 5px; font-size: 16px; }
+  dialog { padding: 12px 13px 12px; } dialog h2 { font-size: 20px; } .payhead { margin-bottom: 10px; gap: 8px; } .payhead .demo { font-size: 13px; }
+  .tally { margin-bottom: 8px; } .tally div { padding: 0 9px; } .tally dt { font-size: 13px; } .tally dd { font-size: 19px; } .row { margin-top: 10px; }
   .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; } .qr svg { max-width: min(200px, 30vh); }
-  .ways { gap: 14px; } .ways svg { width: 100px; height: 66px; } .ways .btn { font-size: 20px; }
 }
 @media (min-width: 980px) { #seeBill, #shade { display: none; } }
-@media (min-width: 600px) and (max-width: 979px) { :root { --head: 74px; --bar: 60px; --ctl: 96px; --row: 190px; --foot: 56px; } header { padding-left: 96px; } #host { width: 92px; height: 74px; } #owner { left: 0; } .tools .demo { width: auto; font-size: 15px; padding: 6px 12px 4px; } #steps button { flex-direction: row; gap: 7px; font-size: 16px; min-height: 50px; } #steps .dot { width: 28px; height: 28px; } .card b { font-size: 16px; white-space: normal; } #butterBtn { width: 130px; } .nav .btn { font-size: 17px; } .d-umbrella { width: 190px; right: -60px; top: 150px; } .d-fan { width: 110px; left: -36px; bottom: 420px; } }
-@media (min-width: 1240px) and (max-width: 1340px) { .names span { white-space: normal; line-height: 1; } }
-@media (max-width: 385px) { header { gap: 4px; padding-left: 44px; } h1.plate { padding: 9px 8px 8px; } #host { height: 44px; width: 42px; } .tools { gap: 4px; } }
-@media (max-width: 599px) and (max-height: 730px) { dialog h2 { font-size: 13.5px; } .payhead { margin-bottom: 9px; } #notes { gap: 5px; } .note:not(.round) { width: 106px; } .note.round { width: 46px; } #cashbox { grid-template-columns: 1fr 1.25fr; padding: 10px; min-height: 0; margin-top: 8px; } .pile div { width: 78px; } .change { gap: 3px; } .change > svg { width: 44px; } .change > svg.coin { width: 25px; } .tally dl { font-size: 14px; } .row { margin-top: 8px; } }
-@media (max-width: 599px) { .row { flex-wrap: nowrap; } .row .btn { font-size: 15px; padding: 7px 10px 5px; } .payhead .demo { width: 106px; flex: none; padding: 5px 4px 3px; } }
-@media (max-width: 340px) { h1.plate { font-size: 10.5px; padding: 9px 7px 8px; } .tools .demo { width: 82px; font-size: 12px; } #butterBtn { width: 92px; } .names { font-size: 12px; } #lever { padding: 0 2px; } #lever .what { font-size: 12px; } .note:not(.round) { width: 92px; } .note.round { width: 40px; } #cashbox { padding: 7px; } dialog { padding: 34px 11px 7px; } }
+@media (min-width: 600px) and (max-width: 979px) { :root { --head: 74px; --bar: 60px; --ctl: 50px; --row: 190px; --foot: 56px; } header { padding-left: 96px; } #host { width: 92px; height: 74px; } #owner { left: 0; } .tools .demo { width: auto; font-size: 15px; padding: 6px 12px 4px; } #steps button { flex-direction: row; gap: 7px; font-size: 16px; min-height: 50px; } #steps .dot { width: 28px; height: 28px; } .card b { font-size: 16px; white-space: normal; } #butterBtn { width: auto; padding: 2px 12px 0; } #butterBtn canvas { display: block; } #spice button { font-size: 16px; } .nav .btn { font-size: 17px; } .d-umbrella { width: 190px; right: -60px; top: 150px; } .d-fan { width: 110px; left: -36px; bottom: 420px; } }
+@media (max-width: 385px) { #spice button { padding: 2px 4.5px 0; } header { gap: 4px; padding-left: 44px; } h1.plate { padding: 9px 8px 8px; } #host { height: 44px; width: 42px; } .tools { gap: 4px; } }
+@media (max-width: 599px) {
+  .payhead .demo { width: 106px; text-align: center; border-radius: 11px; padding: 5px 4px 3px; line-height: 1.05; }
+  .ways { grid-template-columns: 1fr; gap: 10px; }
+  /* wallet below the counter, like holding it in your lap */
+  #desk { --peek: clamp(33px, 5.6vh, 41px); height: min(520px, calc(100dvh - 206px)); grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) calc(var(--peek) * 4 + 76px); } #spot { margin: 28px 10px 4px; } .wallet { margin: 2px 12px 10px; } .coins { inset: 8px 12px; }
+  .till { width: 100%; border-right: 0; border-radius: 0; } .drawer { left: 25%; width: 50%; height: 56px; } .hand { width: 92px; left: 34%; } .hint { inset: 12% 10%; }
+}
+@media (max-width: 340px) { dialog h2 { font-size: 16.5px; } h1.plate { font-size: 10.5px; padding: 9px 7px 8px; } .tools .demo { width: 82px; font-size: 12px; } #butterBtn { width: 74px; font-size: 12.5px; } #spice .what { position: absolute; clip-path: inset(50%); } #spice { padding-left: 3px; } #spice button { font-size: 12.5px; padding: 2px 4px 0; } }
 /* Very short windows (a phone on its side) cannot hold it all, so only there the page may scroll. */
 @media (max-height: 499px) { html, body { overflow: auto; height: auto; } .wrap { height: 640px; } :root { --tray: min(300px, calc(100vw - 44px)); } }
 /* People who ask their device for less motion get a still page. */
@@ -392,7 +402,7 @@ dialog::backdrop { background: #3a0526d9; }
 
   <section id="counter" class="panel" aria-labelledby="stepTitle">
     <div id="host" aria-hidden="true"><svg id="owner" viewBox="0 0 290 232"></svg><div id="bubble">Welcome! Build your own platter.</div></div>
-    <div class="headrow"><h2 class="plate" id="stepTitle" tabindex="-1"></h2><p class="where"><span id="where"></span><span id="leafKey"></span></p></div>
+    <div class="headrow"><h2 class="plate" id="stepTitle" tabindex="-1"></h2><p class="where"><span id="where"></span></p></div>
     <div id="cards"></div>
     <div class="nav" id="nav">
       <button class="btn plain" id="back" type="button">Back</button>
@@ -404,14 +414,8 @@ dialog::backdrop { background: #3a0526d9; }
   <section id="trayArea" aria-label="Your platter">
     <div id="tray"><canvas aria-hidden="true"></canvas></div>
     <div id="controls">
-      <div id="lever"><label class="what" for="spice" id="spiceFor"></label>
-        <div class="track-box">
-          <div class="track" aria-hidden="true"><div class="groove"></div><div class="stick"></div></div>
-          <div class="names" aria-hidden="true"></div>
-          <input type="range" id="spice" min="0" max="3" step="1" value="0">
-        </div>
-      </div>
-      <button class="btn plain" id="butterBtn" type="button"><span id="butterText"></span></button>
+      <div id="spice" role="group" aria-label="Spice"><span class="what"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7Q13 4 16 9T22 19Q12 21 8 14Q6 10 7 7z" fill="#b3261a"/><path d="M8 7Q5 6 5 2" fill="none" stroke="#5b6f33" stroke-width="2.400" stroke-linecap="round"/></svg>Spice</span></div>
+      <button id="butterBtn" type="button"><span id="butterText"></span></button>
     </div>
   </section>
 
@@ -427,10 +431,11 @@ dialog::backdrop { background: #3a0526d9; }
     <div id="stamp" hidden>PAID<small>Come back soon!</small></div>
   </section>
 </main>
-<svg id="girl" viewBox="0 0 220 344" aria-hidden="true"></svg>
+<svg id="dholi" class="dholi" viewBox="14 0 292 332" aria-hidden="true"></svg>
 </div>
 <div id="shade" hidden></div>
-<dialog id="pay" class="panel" aria-labelledby="payTitle"></dialog>
+<div id="welcome"><div class="sky"></div><p class="plate" aria-hidden="true">Rangla Dhaba</p><button id="enter" type="button">Tap to enter</button><svg class="dholi" viewBox="14 0 292 332" aria-hidden="true"></svg></div>
+<dialog id="pay" aria-labelledby="payTitle"></dialog>
 <p id="say" class="only-heard" role="status" aria-live="polite"></p>
 <noscript><p>Rangla Dhaba needs JavaScript switched on to serve food.</p></noscript>
 
@@ -654,7 +659,7 @@ function bread(a, x, y, o) {
   }
 }
 
-// Sliced and whole red chilies, flakes and spicy red oil: laid over a dish by the spice lever.
+// Sliced and whole red chilies, flakes and spicy red oil: laid over a dish by the spice buttons.
 function chilies(a, level) {
   scatter(a, [0, 8, 20, 34][level], 8, (x, y) => a.blob({ x, y, rx: 2 + a.rnd() * (2 + level), ry: 1.6 + a.rnd() * 3, rot: a.rnd() * 3, h: .9, c: '#e02408', gloss: 1.3, alpha: .8 }), .84);
   scatter(a, [0, 26, 60, 110][level], 3, (x, y) => a.blob({ x, y, rx: 1.7, ry: 1, rot: a.rnd() * 3, h: 1.2, c: a.rnd() < .7 ? '#c3150a' : '#f0a63a', gloss: .5 }), .84);
@@ -1056,38 +1061,45 @@ $('#owner').innerHTML = `<g class="body"><path d="M22 232C24 184 52 164 96 156h5
     beard: beardShape(88, '#3b2430', '#7a5a62'), moustache: tash('#4d3040', 38),
     smile: `<path d="M-14 27Q0 45 14 27z" fill="#8a1230" ${LINE}/><path d="M-10 28.500h20l-3 4h-14z" fill="#fff"/>`, open: `<ellipse cy="34" rx="11" ry="11" fill="#8a1230" ${LINE}/><path d="M-7 41q7-6 14 0-7 5-14 0z" fill="#ff7a8a"/>` })}${turban('#ffd21f', '#fff0a0', '#e09a06', '#ff7a1a')}</g></g>`;
 
-// The girl: big eyes, one long braid, and a parandi (bright threads and tassels) woven into it.
-$('#girl').innerHTML = (() => {
-  const skin = '#d3935f', shade = '#b06f3e', hair = '#33182b', shine = '#6d4560';
-  const eye = x => `<g class="eye"><ellipse cx="${x}" cy="112" rx="12.500" ry="14.500" fill="#fff" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="113" rx="9.800" ry="12.300" fill="#6b3518"/><ellipse cx="${x}" cy="117" rx="7" ry="7" fill="#a85f2a"/><ellipse cx="${x}" cy="112" rx="5.800" ry="7.800" fill="${INK}"/><circle cx="${x + 3.6}" cy="106.500" r="4" fill="#fff"/><circle cx="${x - 4}" cy="117.500" r="2.100" fill="#fff"/></g>`;
-  const lash = (x, d) => `<path d="M${x - 13 * d} 107Q${x - 2 * d} 92 ${x + 14 * d} 106" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/><path d="M${x + 13 * d} 105l${7 * d}-5M${x + 10 * d} 101l${5 * d}-7" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
-  const jhumka = x => `<g class="jhumka" style="transform-origin:${x}px 134px"><circle cx="${x}" cy="135" r="4.500" fill="#ffd21f" ${LINE}/><path d="M${x - 10} 154q2-14 10-14t10 14z" fill="#ffd21f" ${LINE}/><path d="M${x - 6} 148h12" stroke="#ff2f92" stroke-width="2.500"/>${[-7, 0, 7].map(k => `<circle cx="${x + k}" cy="158" r="2.600" fill="#fff8e6" stroke="${INK}" stroke-width="1.500"/>`).join('')}</g>`;
-  const phul = (x, y, k, c = '#ff2f92') => `<path d="M${x} ${y - k}l${k} ${k}l-${k} ${k}l-${k}-${k}z" fill="${c}"/><path d="M${x} ${y - k * .45}l${k * .45} ${k * .45}l-${k * .45} ${k * .45}l-${k * .45}-${k * .45}z" fill="#fff8e6"/>`;
-  // braid: plump crossing pieces of hair that turn into colored thread
-  let braid = ''; const Bx = i => 164 + Math.sin(i * .5) * 5, thread = ['#ff2f92', '#ffd21f', '#19c2ba'];
-  for (let i = 0; i < 9; i++) { const x = Bx(i), y = 160 + i * 13, w = 13.5 - i * .5, dyed = i > 5, c = dyed ? thread[i % 3] : hair, l = dyed ? '#ffffffaa' : shine;
-    braid += `<path d="M${x} ${y + 15}Q${x - w - 5} ${y + 10} ${x - w} ${y}Q${x - w * .4} ${y - 5} ${x + 2} ${y + 4}z" fill="${c}" ${LINE}/><path d="M${x} ${y + 15}Q${x + w + 5} ${y + 10} ${x + w} ${y}Q${x + w * .4} ${y - 5} ${x - 2} ${y + 4}z" fill="${dyed ? thread[(i + 1) % 3] : c}" ${LINE}/><path d="M${x - w + 3} ${y + 4}q3 5 8 7M${x + w - 3} ${y + 4}q-3 5-8 7" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/>`; }
-  const tassel = (x, y, r, c, l) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0-14V2" stroke="#ffd21f" stroke-width="4"/><path d="M-8 8Q-13 26-12 42Q0 47 12 42Q13 26 8 8z" fill="${c}" ${LINE}/><path d="M-5 14l-3 27M0 14v29M5 14l3 27" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><circle cy="3" r="8.500" fill="${c}" ${LINE}/><path d="M-8 10h16" stroke="#fff8e6" stroke-width="4"/></g>`;
-  return `
-  <path d="M62 116C48 52 78 20 118 20C158 20 188 52 174 116L190 196H46z" fill="#d99a06"/>
-  <path d="M68 108Q60 170 84 176h68Q176 170 168 108z" fill="${hair}"/>
-  <path d="M42 330Q58 288 56 250Q42 226 46 206Q58 188 98 182h40q40 6 52 24 4 20-10 44-2 38 14 80z" fill="#6d2bb0" ${LINE}/>
-  <path d="M56 252q62 22 124 0l2 12q-64 22-126 0z" fill="#ffd21f" stroke="${INK}" stroke-width="2"/>${[70, 94, 118, 142, 166].map((x, i) => `<circle cx="${x}" cy="${264 + [0, 4, 5, 4, 0][i] - 3}" r="3" fill="#ff2f92"/>`).join('')}
-  <path d="M102 160v20q-4 5-10 7 26 30 52 0-6-2-10-7v-20z" fill="${skin}" ${LINE}/><path d="M103 164q15 14 30 0v9q-15 11-30 0z" fill="${shade}" opacity=".6"/><path d="M90 188q28 32 56 0" fill="none" stroke="#ffd21f" stroke-width="5"/><circle cx="118" cy="207" r="5" fill="#19c2ba" ${LINE}/>
-  <path d="M182 206q20 12 26 44 2 26-24 38l-22 6-4-14 26-14q4-8-8-26z" fill="#6d2bb0" ${LINE}/><path d="M164 278l5 16" stroke="#ffd21f" stroke-width="5"/><path d="M158 280l5 16" stroke="#ff2f92" stroke-width="5"/><path d="M160 279q-16-3-24 4-4 8 4 13 12 6 24 0z" fill="${skin}" ${LINE}/>
-  <path d="M118 12C66 12 46 54 56 112Q58 158 34 208Q52 222 76 206Q84 178 72 150Q58 74 90 44Q118 28 146 44Q178 74 164 150Q160 166 164 190Q180 206 200 200Q182 158 180 112C190 54 170 12 118 12Z" fill="#ffd21f" ${LINE}/>
-  <path d="M70 160Q54 72 88 42Q118 24 148 42Q182 72 167 152" fill="none" stroke="#19a8a1" stroke-width="5"/><path d="M70 160Q54 72 88 42Q118 24 148 42Q182 72 167 152" fill="none" stroke="#fff8e6" stroke-width="2" stroke-dasharray="3 5"/>
-  ${[[118, 23, 7], [92, 28, 6, '#19a8a1'], [144, 28, 6, '#19a8a1'], [72, 44, 7], [164, 44, 7], [63, 68, 5, '#ff7a1a'], [173, 68, 5, '#ff7a1a'], [60.5, 95, 4], [175.5, 95, 4], [63, 125, 4.5, '#19a8a1'], [173, 125, 4.5, '#19a8a1'], [63, 157, 6], [59, 184, 7, '#ff7a1a'], [177, 158, 5.5], [183, 182, 6, '#ff7a1a']].map(p => phul(...p)).join('')}
-  <path d="M118 44C80 44 66 74 68 108C70 142 92 164 118 164C144 164 166 142 168 108C170 74 156 44 118 44Z" fill="${skin}" ${LINE}/>
-  <path d="M118 42C82 40 64 66 67 104Q72 78 92 70Q110 62 118 46Q126 62 144 70Q164 78 169 104C172 66 154 40 118 42Z" fill="${hair}" ${LINE}/><path d="M78 74q8-14 24-20M158 74q-8-14-24-20" fill="none" stroke="${shine}" stroke-width="3.500" stroke-linecap="round"/>
-  <ellipse cx="81" cy="135" rx="11" ry="7.500" fill="#ff5f7d" opacity=".6"/><ellipse cx="155" cy="135" rx="11" ry="7.500" fill="#ff5f7d" opacity=".6"/><path d="M76 133l3 4M82 132l3 4M151 132l3 4M157 133l3 4" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>
-  <path class="brows" d="M83 88q10-7 21-2M153 88q-10-7-21-2" fill="none" stroke="${INK}" stroke-width="3.600" stroke-linecap="round"/>
-  <g class="eyes-open">${eye(95)}${eye(141)}${lash(95, -1)}${lash(141, 1)}</g><path class="eyes-happy" d="M81 115q14-19 28 0M127 115q14-19 28 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-  <path d="M114 128q4 4 8 0" fill="none" stroke="${shade}" stroke-width="3.500" stroke-linecap="round"/>
-  <g class="mouth-smile"><path d="M107 144Q118 160 129 144z" fill="#f0447a"/><path d="M101 139Q118 158 135 139" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M99 137q2 1 3 4M137 137q-2 1-3 4" fill="none" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/></g><g class="mouth-open"><path d="M102 139Q118 166 134 139z" fill="#8a1230" ${LINE}/><path d="M106 141h24l-4 5h-16z" fill="#fff"/><path d="M111 152q7-5 14 0-7 5-14 0z" fill="#ff7a8a"/></g>
-  ${jhumka(68)}${jhumka(168)}
-  <g class="parandi">${braid}<path d="M${Bx(8) - 9} 280h18" stroke="#ffd21f" stroke-width="7" stroke-linecap="round"/>${tassel(Bx(8) - 15, 292, 15, '#ff2f92', '#ffc0dc')}${tassel(Bx(8) + 15, 292, -15, '#19c2ba', '#c4f6f2')}${tassel(Bx(8), 296, 0, '#ffd21f', '#fff6c4')}</g>
-  <g class="wave"><path d="M50 206Q14 226 12 190L18 158l19 4-3 30q10-2 22 4z" fill="#6d2bb0" ${LINE}/><path d="M19 162Q10 150 12 138L8 118q0-6 5-5l5 14 0-20q3-6 7 0l2 19 5-17q5-4 7 1l-3 20 6-7q6-1 5 5l-9 22-1 14z" fill="${skin}" ${LINE}/>${['#ffd21f', '#ff2f92', '#19c2ba'].map((c, i) => `<path d="M${17 - i} ${156 + i * 6}l21 4" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${17 - i} ${156 + i * 6}l21 4" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>`;
+// The dhol player: a cheerful young Sardar. The two forearms are their own
+// groups (.arm-bass and .arm-high) so they can swing from the elbow on each beat.
+const DHOLI = (() => {
+  const kurta = '#fff3d6', fold = '#d9c39a', vest = '#8c1f45', gold = '#f2b632', wood = '#b8582a';
+  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // a hand wrapped around a stick: palm, four fingers, thumb on top
+  const fist = `<path d="M38 180Q36 170 46 168L58 168Q68 170 67 182L65 202Q60 210 50 209L42 207Q37 200 38 180Z" fill="${SKIN}" ${LINE}/>`;
+  const fingers = [176, 184.5, 193, 201].map((y, i) => `<path d="M${45 + i * .8} ${y}q9-3 ${19 - i} 1" fill="none" stroke="${INK}" stroke-width="10.500" stroke-linecap="round"/><path d="M${45 + i * .8} ${y}q9-3 ${19 - i} 1" fill="none" stroke="${SKIN}" stroke-width="6.500" stroke-linecap="round"/>`).join('') + `<path d="M44 190Q38 176 52 168" fill="none" stroke="${INK}" stroke-width="11.500" stroke-linecap="round"/><path d="M44 190Q38 176 52 168" fill="none" stroke="${SKIN}" stroke-width="7.500" stroke-linecap="round"/>`;
+  const forearm = stick => `<path d="M24 262Q20 240 36 212L65 214Q70 246 58 268Q50 280 36 278Q26 274 24 262Z" fill="${kurta}" ${LINE}/><path d="M34 262q10 2 16-8M32 246q8 3 14-3" fill="none" stroke="${fold}" stroke-width="3" stroke-linecap="round"/><path d="M37 213l29 3" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M37 213l29 3" stroke="${gold}" stroke-width="7" stroke-linecap="round"/>${fist}${stick}${fingers}`;
+  const upperArm = `<path d="M118 178Q92 184 78 208L32 248Q20 262 32 276Q46 286 62 272L112 240z" fill="${kurta}" ${LINE}/><path d="M84 214q10 8 20 6M70 228q8 8 18 8" fill="none" stroke="${fold}" stroke-width="3" stroke-linecap="round"/>`;
+  const vestSide = `<path d="M141 167L117 176Q103 184 103 212L100 332H152L156 212Z" fill="${vest}" ${LINE}/><path d="M144 172L156 211L152 332" fill="none" stroke="${gold}" stroke-width="4"/><path d="M110 196q6-8 14-9" fill="none" stroke="#c14a72" stroke-width="4" stroke-linecap="round"/>`;
+  const flip = x => `<g transform="translate(320 0) scale(-1 1)">${x}</g>`;
+  let rope = ''; for (let i = 0; i <= 10; i++) rope += `${i ? 'L' : 'M'}${96 + i * 12.8} ${i % 2 ? 303 + Math.sin(i / 10 * Math.PI) * 7 : 233 - Math.sin(i / 10 * Math.PI) * 7}`;
+  const drum = `<path d="M84 229Q160 208 236 229V307Q160 328 84 307Z" fill="${wood}" ${LINE}/><path d="M92 236Q160 217 228 236V246Q160 228 92 246Z" fill="#e79a5e" opacity=".8"/><path d="M86 288Q160 308 234 288V305Q160 326 86 305Z" fill="#6f2a10" opacity=".45"/><path d="${rope}" fill="none" stroke="#fff3d6" stroke-width="3.200" stroke-linejoin="round"/>
+    <path d="M150 217.500q10-.6 20 0v101q-10 .6-20 0z" fill="#0aa6a0" stroke="${INK}" stroke-width="2"/>${[238, 268, 298].map(y => mirror(160, y, 6)).join('')}
+    <path d="M236 229q14 39 0 78" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M236 229q14 39 0 78" fill="none" stroke="${gold}" stroke-width="7.500" stroke-linecap="round"/>
+    <ellipse cx="84" cy="268" rx="14" ry="41" fill="${gold}" ${LINE}/><ellipse cx="82.500" cy="268" rx="10" ry="34" fill="#fbeccb" stroke="${INK}" stroke-width="2"/><ellipse cx="82" cy="268" rx="4.500" ry="14" fill="#5d3218"/>
+    ${[[206, '#ff7a1a'], [220, '#ffd21f']].map(([x, c]) => `<path d="M${x} 312v8" stroke="${INK}" stroke-width="3"/><path d="M${x - 5} 320h10l3 13h-16z" fill="${c}" ${LINE}/>`).join('')}`;
+  return `<g class="bob">${upperArm}${flip(upperArm)}
+    <path d="M96 332C94 270 92 214 106 188Q120 172 142 166h36Q200 172 214 188C228 214 226 270 224 332Z" fill="${kurta}" ${LINE}/>
+    <path d="M144 146h32v24l-16 17-16-17z" fill="${SKIN2}" ${LINE}/><path d="M138 165l22 24 22-24 5 8-25 30h-4l-25-30z" fill="${kurta}" ${LINE}/><path d="M160 200v132" stroke="${fold}" stroke-width="3"/>
+    ${vestSide}${flip(vestSide)}
+    <path d="M128 170L98 232M192 170L222 232" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M128 170L98 232M192 170L222 232" stroke="#1747b8" stroke-width="8" stroke-linecap="round"/><path d="M128 170L98 232M192 170L222 232" stroke="${gold}" stroke-width="2" stroke-dasharray="3 5"/>
+    ${drum}
+    <g class="head"><g transform="translate(160 105) scale(.96)">${face({ chin: 38, brow: 14, browW: 5, eye: 5,
+      beard: `<path d="M-40-6C-47 26-36 48-17 55Q0 61 17 55C36 48 47 26 40-6C36 12 29 21 17 21Q0 17-17 21C-29 21-36 12-40-6Z" fill="#33202b" ${LINE}/><path d="M-30 24q3 14 12 20M30 24q-3 14-12 20M-7 47v5M7 47v5" fill="none" stroke="#6d4f5b" stroke-width="2.400" stroke-linecap="round"/>`,
+      moustache: `<path d="M0 16C-7 11-17 12-25 19C-28 21-30 20-31 17C-30 27-13 26 0 20C13 26 30 27 31 17C30 20 28 21 25 19C17 12 7 11 0 16Z" fill="#33202b" ${LINE}/>`,
+      smile: `<path d="M-15 25Q0 46 15 25z" fill="#8a1230" ${LINE}/><path d="M-11 27h22l-4 5h-14z" fill="#fff"/>`, open: `<path d="M-16 25Q0 54 16 25z" fill="#8a1230" ${LINE}/><path d="M-12 27h24l-4 6h-16z" fill="#fff"/><path d="M-6 41q6-5 12 0-6 5-12 0z" fill="#ff7a8a"/>` })}${turban('#1d9c8f', '#7fe0d2', '#0c645f', '#ffd21f')}</g></g>
+    <g class="arm-bass">${forearm(line('M44 160Q48 196 60 216T86 238', '#8a4a22', 6))}</g>
+    ${flip(`<g class="arm-high">${forearm(line('M46 158L82 240', '#f0cf94', 2.6))}</g>`)}</g>`;
+})();
+
+// The owner's hand, seen from above, reaching over the counter for the money.
+const HAND = (() => {
+  const f = (d, w) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5.5}" stroke-linecap="round" stroke-linejoin="round"/>`, g = (d, w) => `<path d="${d}" fill="none" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const fingers = [['M52 214L42 252L44 276', 15], ['M67 218L62 264L64 290', 16], ['M83 218L83 266L83 293', 16], ['M98 214L103 256L101 280', 14.5]], thumb = ['M46 176Q22 192 20 222L28 238', 17];
+  return `<svg viewBox="0 0 140 310" aria-hidden="true"><path d="M30-6L38 118h72L120-6z" fill="#0aa6a0" ${LINE}/><path d="M94-6l-2 124h18L120-6z" fill="#04706c" opacity=".5"/><path d="M36 106h76l-1 18H37z" fill="#ffd21f" ${LINE}/>
+    ${f(...thumb)}${fingers.map(x => f(...x)).join('')}<path d="M52 124h46Q106 150 110 184Q112 212 102 224H48Q38 210 40 184Q42 150 52 124Z" fill="${SKIN}" ${LINE}/>${g(...thumb)}${fingers.map(x => g(...x)).join('')}<path d="M50 130h50q6 28 8 56 1 22-6 32H50q-8-12-7-34 2-28 7-54z" fill="${SKIN}"/>
+    <path d="M59 212q2 10 0 18M75 214q1 10 0 18M91 213q-1 10 1 17" fill="none" stroke="${SKIN2}" stroke-width="2.500" stroke-linecap="round"/><path d="M40 270q3 6 7 5M60 284q4 5 8 0M79 287q4 5 8 0M98 274q3 5 7 1" fill="none" stroke="#f0c39a" stroke-width="3.500" stroke-linecap="round"/></svg>`;
 })();
 
 function dholDrum(x, y, s, r = 0) {
@@ -1096,7 +1108,7 @@ function dholDrum(x, y, s, r = 0) {
     <ellipse cx="-44" rx="11" ry="27" fill="#ffd21f" ${LINE}/><ellipse cx="-45" rx="7.500" ry="21" fill="#fff8e6" stroke="${INK}" stroke-width="2"/><ellipse cx="-45" rx="3.500" ry="9" fill="#6b3a1a"/><path d="M44-26q11 26 0 52" fill="none" stroke="#ffd21f" stroke-width="7"/><path d="M47-26q11 26 0 52" fill="none" ${LINE}/>
     ${[-20, 20].map((k, i) => `<g transform="translate(${k} 32)"><path d="M0 0v7M-5 8h10l3 16h-16z" fill="${i ? '#a6d72b' : '#ff2f92'}" ${LINE}/></g>`).join('')}</g>`;
 }
-/* ---- the decorations (the sunglasses are worn by the flame and the $20 bill) ---- */
+/* ---- the decorations (the sunglasses are worn by the flame) ---- */
 const DECOR = {
   umbrella: [220, 250, () => { // mirror-work umbrella hung with marigolds
     const cols = ['#ff7a1a', '#0aa6a0', '#ffd21f', '#6d2bb0', '#a6d72b', '#1747b8'], X = i => 110 - Math.cos(i / 6 * Math.PI) * 98; let s = `<path d="M110 90v128q0 18-15 18t-15-14" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M110 90v128q0 18-15 18t-15-14" fill="none" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/>`;
@@ -1165,33 +1177,51 @@ function paintBed() {
   }
 }
 
-/* play money: silly, made-up "dhaba dollars" that copy no real bill or coin.
-   Amounts are in cents: 2000 means $20.00. */
-const MONEY = { 2000: ['#6d2bb0', '#ecdcff', 'shades'], 1000: ['#0a8f8a', '#cdf5f1', 'mango'], 500: ['#e35a00', '#ffe3c4', 'samosa'], 100: ['#d3106f', '#ffd9ea', 'chili'], 25: ['#ffb020', '#8a4a00'], 10: ['#b9d9ee', '#23507a'], 5: ['#ffa07a', '#8a2f10'], 1: ['#e8925a', '#6b2c0c'] };
-const PICTURES = {
-  shades: () => `<g transform="translate(62 25) scale(.4)">${DECOR.shades[2]()}</g>`,
-  mango: () => `<path d="M76 54C70 34 88 20 104 22C126 24 130 44 118 58C104 72 82 72 76 54z" fill="#ffb020" ${LINE}/><path d="M104 22q2-9 10-10 6 6-3 11z" fill="#a6d72b" ${LINE}/><path d="M86 48q2-12 13-16" stroke="#fff3b0" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-  samosa: () => `<path d="M100 18Q107 18 112 27L133 60Q134 67 126 68Q100 74 74 68Q66 67 67 60L88 27Q93 18 100 18z" fill="#f2a93c" ${LINE}/><path d="M82 52q8-16 14-20" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M71 64q6-7 9 1 5-7 9 2 5-7 9 1 5-7 9 1 5-8 9 0 5-7 9-1" fill="none" stroke="#b86a1c" stroke-width="3"/>`,
-  chili: () => `<path d="M72 34Q92 26 108 42T134 62Q104 74 86 56Q76 48 72 34z" fill="#e3170f" ${LINE}/><path d="M73 35q-9-5-8-13" stroke="#4e9a26" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M86 41q12 0 20 12" stroke="#ffb3a8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-};
-function moneyArt(v) {
-  const big = 'font-family="Bowlby One,sans-serif"', small = `font-family="'Baloo Paaji 2',sans-serif" font-weight="700" fill="${INK}"`;
-  if (v < 100) { const [c, d] = MONEY[v]; let edge = ''; for (let i = 0; i < 12; i++) edge += `<circle cx="${46 + Math.cos(i / 12 * TAU) * 36}" cy="${46 + Math.sin(i / 12 * TAU) * 36}" r="9" fill="${c}" stroke="${d}" stroke-width="2.500"/>`;
-    return `<svg class="coin" viewBox="0 0 92 92" role="img" aria-label="${v} cent play coin">${edge}<circle cx="46" cy="46" r="34" fill="${c}"/><circle cx="46" cy="46" r="31" fill="none" stroke="${d}" stroke-width="2.500" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M22 38q6-14 20-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><text x="46" y="54" text-anchor="middle" ${big} font-size="23" fill="${d}">${v}¢</text><text x="46" y="68" text-anchor="middle" ${small} font-size="13">Play</text></svg>`; }
-  const [d, l, pic] = MONEY[v]; let wave = ''; for (let i = 0; i < 5; i++) wave += `<path d="M6 ${18 + i * 14}q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0 20 0" fill="none" stroke="${d}" opacity=".22" stroke-width="2"/>`;
-  return `<svg viewBox="0 0 200 92" role="img" aria-label="${v / 100} dollar play bill"><rect x="1" y="1" width="198" height="90" rx="9" fill="${l}" stroke="${d}" stroke-width="2"/>${wave}<rect x="6" y="6" width="188" height="80" rx="6" fill="none" stroke="${d}" stroke-width="4" stroke-dasharray="1 7.500" stroke-linecap="round"/><circle cx="100" cy="46" r="36" fill="#fff8e6" stroke="${d}" stroke-width="3"/>${PICTURES[pic]()}
-  <text x="13" y="57" ${big} font-size="27" fill="${d}">$${v / 100}</text><text x="188" y="43" text-anchor="end" ${small} font-size="16">Play</text><text x="188" y="59" text-anchor="end" ${small} font-size="16">money</text></svg>`;
+/* Play money. An original design on soft green-gray paper: fine wavy lines, a
+   rosette and an ear of wheat. Every note and coin says DEMO, and none of it
+   copies real money. Amounts are in cents: 2000 means $20.00. */
+const NOTES = { 2000: ['#ccd6bf', '#a9b99d', '#38503f'], 1000: ['#cbd3cc', '#a7b3ac', '#3d4f4c'], 500: ['#d3d6d6', '#afb6b8', '#434d55'], 100: ['#d6d5c6', '#b6b5a1', '#525039'] };
+const COINS = { 25: ['#f4f5f6', '#a9aeb4', '#5a6068', 46], 10: ['#ffffff', '#b9bfc6', '#646b74', 37], 5: ['#efece4', '#aaa498', '#5f594e', 42], 1: ['#f0b48c', '#b0683c', '#5e2d12', 38] };
+const moneySrc = {};
+function moneyPicture(v) {
+  if (moneySrc[v]) return moneySrc[v];
+  const serif = 'font-family="Georgia,\'Times New Roman\',serif" font-weight="700"', wave = (n, f) => { let d = ''; for (let i = 0; i <= n; i++) d += (i ? 'L' : 'M') + f(i / n).map(q => q.toFixed(1)).join(' '); return d; };
+  let w = 240, h = 104, s;
+  if (v < 100) {
+    const [light, mid, dark] = COINS[v]; w = h = 100; let ticks = '';
+    for (let i = 0; i < 72; i++) { const q = i / 72 * TAU; ticks += `M${(50 + Math.cos(q) * 45).toFixed(1)} ${(50 + Math.sin(q) * 45).toFixed(1)}L${(50 + Math.cos(q) * 48.5).toFixed(1)} ${(50 + Math.sin(q) * 48.5).toFixed(1)}`; }
+    s = `<defs><linearGradient id="m" x2="1" y2="1"><stop stop-color="${light}"/><stop offset=".3" stop-color="${mid}"/><stop offset=".48" stop-color="${light}"/><stop offset=".7" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="n" x1="1" y1="1" x2="0" y2="0"><stop stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
+      <circle cx="50" cy="50" r="49" fill="url(#m)" stroke="${dark}"/><path d="${ticks}" stroke="${dark}" stroke-width="1.200" opacity=".6"/><circle cx="50" cy="50" r="42" fill="url(#n)"/><circle cx="50" cy="50" r="39.500" fill="url(#m)"/>
+      <g ${serif} text-anchor="middle"><text x="50.800" y="58.800" font-size="31" fill="#fff" opacity=".8">${v}¢</text><text x="50" y="58" font-size="31" fill="${dark}">${v}¢</text><text x="50" y="75" font-size="12" letter-spacing="2" fill="${dark}">DEMO</text></g><path d="M34 27q16-9 32 0" fill="none" stroke="${dark}" stroke-width="1.500" opacity=".7"/>`;
+  } else {
+    const [a, b, ink] = NOTES[v]; let lines = '', rose = '', wheat = '';
+    for (let i = 0; i < 17; i++) lines += wave(60, t => [8 + t * 224, 8 + i * 5.5 + Math.sin(t * 15 + i * .55) * 3.4]);
+    for (let k = 0; k < 7; k++) rose += wave(150, t => { const r = 27 + 8.5 * Math.sin(t * TAU * 12 + k * .9); return [120 + Math.cos(t * TAU) * r * 1.35, 63 + Math.sin(t * TAU) * r]; });
+    for (let i = 0; i < 6; i++) for (const d of [-1, 1]) wheat += `<ellipse cx="${120 + d * 5}" cy="${48 + i * 5}" rx="2.300" ry="5" transform="rotate(${d * 32} ${120 + d * 5} ${48 + i * 5})"/>`;
+    s = `<defs><linearGradient id="p" x2="1" y2="1"><stop stop-color="${a}"/><stop offset=".48" stop-color="${b}"/><stop offset=".53" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .22  0 0 0 0 .18  0 0 0 .5 -.16"/></filter></defs>
+      <rect width="240" height="104" rx="3" fill="url(#p)"/><rect width="240" height="104" rx="3" filter="url(#g)" opacity=".4"/><path d="${lines}" fill="none" stroke="${ink}" stroke-width=".5" opacity=".34"/>
+      <rect x="5" y="5" width="230" height="94" fill="none" stroke="${ink}" stroke-width="1.400" opacity=".75"/><rect x="8" y="8" width="224" height="88" fill="none" stroke="${ink}" stroke-width=".6" opacity=".75"/>
+      <path d="M78 9h84v20H78zM9 9h38v26H9zM193 9h38v26h-38z" fill="${a}"/><ellipse cx="120" cy="63" rx="49" ry="33" fill="${a}" opacity=".85"/><path d="${rose}" fill="none" stroke="${ink}" stroke-width=".55" opacity=".6"/><ellipse cx="120" cy="63" rx="24" ry="19" fill="${a}"/><path d="M120 40v42" stroke="${ink}" stroke-width="1.300"/><g fill="${ink}">${wheat}<ellipse cx="120" cy="43" rx="2.300" ry="5"/></g>
+      <g fill="${ink}" ${serif}><text x="13" y="30" font-size="23">${v / 100}</text><text x="227" y="30" font-size="23" text-anchor="end">${v / 100}</text><text x="123" y="25" font-size="16" letter-spacing="6" text-anchor="middle">DEMO</text><text x="15" y="90" font-size="6.500" letter-spacing=".5">RANGLA DHABA</text><text x="225" y="90" font-size="6.500" letter-spacing=".5" text-anchor="end">PLAY MONEY</text></g>`;
+  }
+  return moneySrc[v] = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${h * 2}" viewBox="0 0 ${w} ${h}">${s}</svg>`)}`;
 }
+const moneyArt = v => `<img src="${moneyPicture(v)}" alt="" draggable="false">`;
 
-/* a pretend QR: just embroidery squares. It has none of the three corner
-   markers a real QR needs, so no phone can read it. */
+/* textures for the counter and the wallet: grain made from smooth random noise */
+const texture = (w, h, freq, tint) => asImage(w, h, `<filter id="t" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="4" seed="4" stitchTiles="stitch"/><feColorMatrix values="${tint}"/></filter><rect width="${w}" height="${h}" filter="url(#t)"/>`);
+setVar('--grain', texture(600, 300, '.006 .11', '0 0 0 0 .07  0 0 0 0 .03  0 0 0 0 .01  1.6 0 0 0 -.45'));
+setVar('--leather', texture(200, 200, '.55', '0 0 0 0 .12  0 0 0 0 .05  0 0 0 0 .02  1.3 0 0 0 -.5'));
+
+/* a pretend QR: just diamonds. It has none of the three corner markers a
+   real QR needs, so no phone can read it. */
 function fakeQR() {
   const r = seeded(42); let s = '';
   for (let y = 0; y < 17; y++) for (let x = 0; x < 17; x++) {
     if ((x < 4 || x > 12) && (y < 4 || y > 12)) continue;
-    if (r() < .52) s += `<rect x="${x * 12 + 19}" y="${y * 12 + 19}" width="8.500" height="8.500" fill="${['#1747b8', '#0a8f8a', '#d3106f'][Math.floor(r() * 3)]}" transform="rotate(45 ${x * 12 + 23} ${y * 12 + 23})"/>`;
+    if (r() < .52) s += `<rect x="${x * 12 + 19}" y="${y * 12 + 19}" width="8.500" height="8.500" fill="${['#4a3b52', '#6d5f73', '#8a6f5a'][Math.floor(r() * 3)]}" transform="rotate(45 ${x * 12 + 23} ${y * 12 + 23})"/>`;
   }
-  return `<svg viewBox="0 0 240 240" role="img" aria-label="Made-up QR picture marked Demo. It cannot be scanned."><rect width="240" height="240" rx="14" fill="#fff"/><rect x="5" y="5" width="230" height="230" rx="10" fill="none" stroke="#1747b8" stroke-width="4"/>${s}${[[41, 41], [199, 41], [41, 199], [199, 199]].map(p => flower(...p, 25, '#ff2f92')).join('')}<g transform="rotate(-14 120 120)"><rect x="18" y="88" width="204" height="64" rx="10" fill="#1747b8" stroke="#fff" stroke-width="5"/><text x="120" y="138" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="46" fill="#ffd21f">Demo</text></g></svg>`;
+  return `<svg viewBox="0 0 240 240" role="img" aria-label="Made-up QR picture marked Demo. It cannot be scanned."><rect x="1" y="1" width="238" height="238" rx="14" fill="#fffdf6" stroke="#cdbb95" stroke-width="2"/>${s}${[[41, 41], [199, 41], [41, 199], [199, 199]].map(p => flower(...p, 23, '#b59a7a', '#fffdf6')).join('')}<g transform="rotate(-14 120 120)"><rect x="22" y="92" width="196" height="56" rx="8" fill="#2a1036" stroke="#fffdf6" stroke-width="5"/><text x="120" y="133" text-anchor="middle" font-family="'Baloo Paaji 2',sans-serif" font-weight="700" font-size="40" letter-spacing="3" fill="#fff8e6">Demo</text></g></svg>`;
 }
 
 /* ------------------------------------------------------------------
@@ -1236,20 +1266,79 @@ const sound = {
   pencil(w = 0) { for (let i = 0; i < 6; i++) hiss(w + i * .095, .075, 2600 + (i % 2) * 1100, .13, 1.6); },
   cross() { hiss(0, .2, 2300, .22, 1.4, 3900); },
   butter() { ping(0, 210, .14, .25, 'sine', 90); hiss(.1, .8, 5200, .07, .7); },
-  paper() { hiss(0, .12, 3500, .16, .8, 5200); hiss(.12, .1, 2500, .1, .8); },
+  paper() { hiss(0, .3, 1900, .1, .5, 3600); hiss(.05, .12, 5200, .05, .7); hiss(.27, .06, 1300, .13, .8); }, // a note sliding on wood
+  coin(w = 0) { [[3150, .3, .07], [4870, .2, .05], [6900, .12, .03]].forEach(([f, l, v]) => ping(w, f, l, v)); hiss(w, .03, 900, .15, 1); },
+  drawer() { hiss(0, .32, 420, .3, .8, 760); ping(.3, 120, .1, .25, 'sine', 70); ping(.02, 2093, .7, .06); ping(.02, 4190, .4, .03); },
   fire() { hiss(0, .9, 300, .45, .6, 1500, 'lowpass'); for (let i = 0; i < 14; i++) hiss(.1 + Math.random() * .8, .03, 1800 + Math.random() * 3000, .28, 3); ping(0, 90, .5, .3, 'sawtooth', 260); },
-  lever(n) { ping(0, 160 + n * 45, .08, .3, 'square', 90); hiss(.03, .05, 1800, .4, 2); ping(.06, 900 + n * 160, .12, .08); },
-  dhol() { [0, .22, .33, .55, .77, .88].forEach((t, i) => { ping(t, i % 2 ? 260 : 115, i % 2 ? .1 : .24, i % 2 ? .22 : .5, 'sine', i % 2 ? 180 : 60); hiss(t, .03, i % 2 ? 2600 : 700, .2, 1); }); },
+  tick() { hiss(0, .03, 2200, .2, 2); ping(0, 420, .05, .06); },
   stamp() { ping(0, 130, .25, .7, 'sine', 45); hiss(0, .08, 700, .5, .7); this.clink(.25); },
 };
+
+/* THE DHOL. A drum skin does not ring at one note like a beep. It wobbles in
+   several shapes at once, each at its own pitch, and each fades at its own
+   speed. So we add up those wobbles, then add the smack of the stick.
+     bass side (dagga):  low skin, the pitch dips just after the hit, long boom
+     high side (tilli):  tight skin and a thin cane, sharp crack, gone quickly */
+const SKINS = {
+  bass: { note: 80, dip: 75, dipTime: .03, ring: .15, wobbles: [[1, 1], [1.59, .7], [2.14, .5], [2.65, .35], [3.6, .28], [5.1, .16]], smack: .9, smackTime: .01, soft: .45, push: 2.2, long: .7 },
+  high: { note: 410, dip: 110, dipTime: .005, ring: .062, wobbles: [[1, .3], [1.59, .7], [2.14, .9], [2.92, .9], [3.5, .8], [4.6, .7], [6.1, .5], [8.3, .3]], smack: 1.9, smackTime: .012, soft: 1, push: 1.5, long: .28 },
+};
+function drumHit(side, rate, tune = 1) { // returns the hit as a plain list of numbers
+  const k = SKINS[side], out = new Float32Array(Math.floor(rate * k.long)), turn = k.wobbles.map(() => 0); let low = 0, rnd = seeded(side === 'bass' ? 11 : 23), top = 0;
+  for (let i = 0; i < out.length; i++) {
+    const t = i / rate, f = (k.note + k.dip * Math.exp(-t / k.dipTime)) * tune; let v = 0;
+    k.wobbles.forEach(([ratio, loud], w) => { turn[w] += TAU * f * ratio / rate; v += Math.sin(turn[w]) * loud * Math.exp(-t * ratio ** .8 / k.ring); });
+    low += ((rnd() * 2 - 1) - low) * k.soft; v += low * k.smack * Math.exp(-t / k.smackTime) * 1.6; // the stick
+    v = Math.tanh(v * k.push) * Math.min(1, i / (rate * .0008)) * Math.min(1, (out.length - i) / (rate * .02)); // push it a little, like a loud drum
+    out[i] = v; top = Math.max(top, Math.abs(v));
+  }
+  return out.map(v => v / top);
+}
+/* One bhangra "chaal", played with a swing: b = bass, h = high, B = both hands.
+   Each letter is one half-beat; a dot is a rest. Then a quick roll and a big finish. */
+const BEAT = (() => {
+  const step = .172, swing = .036, hits = [], add = (t, c, loud) => { if (c !== '.') hits.push([t, c, loud]); };
+  [...'BhhbhhBhBhhbhh'].forEach((c, i) => add(i * step + (i % 2 ? swing : 0), c, i % 8 === 0 || c === 'B' ? 1 : .72));
+  [0, 1, 2, 3].forEach(i => add(14 * step + i * step / 2, 'h', .6 + i * .1)); add(16 * step, 'B', 1);
+  return hits;
+})();
+const BEAT_SHORT = [[0, 'B', 1], [.21, 'h', .7], [.34, 'h', .7], [.52, 'b', .85], [.73, 'h', .7], [.86, 'B', 1]];
+function drumRoom(a) { // the drums go through a small echo and a limiter
+  if (a.drums) return a.drums;
+  const g = a.createGain(), hall = a.createConvolver(), wet = a.createGain(), limit = a.createDynamicsCompressor(), n = Math.floor(a.sampleRate * .45), buf = a.createBuffer(2, n, a.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / a.sampleRate / .085); }
+  hall.buffer = buf; wet.gain.value = .16; limit.threshold.value = -10; limit.ratio.value = 5; limit.attack.value = .004; limit.release.value = .12;
+  g.connect(limit); g.connect(hall).connect(wet).connect(limit); limit.connect(a.out);
+  a.hits = {}; for (const side of ['bass', 'high']) a.hits[side] = [1, 1.035].map(tune => { const h = drumHit(side, a.sampleRate, tune), b = a.createBuffer(1, h.length, a.sampleRate); b.copyToChannel(h, 0); return b; });
+  return a.drums = g;
+}
+// Plays a beat, and swings his arms so each stick lands with its sound.
+let drumTimers = [];
+async function playDhol(beat, loud = 1) {
+  drumTimers.forEach(clearTimeout); drumTimers = [];
+  const a = audio();
+  if (a) {
+    if (a.state !== 'running') await Promise.race([a.resume().catch(() => {}), new Promise(ok => setTimeout(ok, 250))]);
+    const into = drumRoom(a), t0 = a.currentTime + .07;
+    beat.forEach(([t, c, v], i) => [['bass', 'bB', .95], ['high', 'hB', .62]].forEach(([side, keys, mix]) => {
+      if (!keys.includes(c)) return;
+      const s = a.createBufferSource(), g = a.createGain(); s.buffer = a.hits[side][i % 2]; g.gain.value = v * mix * loud; s.connect(g).connect(into); s.start(t0 + t);
+    }));
+  }
+  if (!calm.matches) drumTimers = beat.map(([t, c]) => setTimeout(() => { if (c !== 'h') strike('bass'); if (c !== 'b') strike('high'); }, t * 1000));
+}
+function strike(side) {
+  document.querySelectorAll('.dholi .arm-' + side).forEach(arm => { arm.getAnimations().forEach(x => x.cancel()); move(arm, [{ transform: 'rotate(-7deg)' }, { transform: `rotate(${side === 'bass' ? 13 : 9}deg)`, offset: .38, easing: 'ease-out' }, { transform: 'none' }], 185, { easing: 'ease-in' }); });
+  if (side === 'bass') document.querySelectorAll('.dholi .bob').forEach(b => move(b, [{ transform: 'none' }, { transform: 'translateY(5px) rotate(.8deg)', offset: .35 }, { transform: 'none' }], 230));
+}
 
 /* ------------------------------------------------------------------
    PART D: THE ORDER. This is the only place the maths happens.
 
    `lines` is the bill, exactly as written on the pad. Removing a dish
-   does not delete its line, it marks it gone (crossed out).
+   marks its line gone (crossed out). Two seconds later it fades away.
    The total is always added up fresh from the lines not crossed out,
-   so it can never drift away from what the pad shows.
+   so it changes right away and can never drift from what the pad shows.
 
    Money is counted in whole CENTS (450 means $4.50). Computers are a bit
    clumsy with decimals like 3.50, but never with whole numbers.
@@ -1262,12 +1351,12 @@ const dishOn = step => lines.find(l => !l.gone && !l.butter && l.step === step);
 const butterOn = step => lines.find(l => !l.gone && l.butter && l.step === step);
 const findItem = id => { for (const s of MENU) for (const i of s.items) if (i.id === id) return [s, i]; };
 
-/* The spice lever. Every step remembers its own spice level, and a step you
-   have not set yet starts wherever you last left the lever. */
+/* The spice buttons. Every step remembers its own spice level, and a step you
+   have not set yet starts at the last level you chose. */
 let spice = {}, lastSpice = 0;
 const spiceOf = step => spice[step] ?? lastSpice;
 const isSpicy = l => !l.butter && !!findItem(l.id)[1].spicy;
-// Which step does the lever work on right now? null means nothing to spice.
+// Which step do the spice buttons work on right now? null means nothing to spice.
 function spiceStep() {
   const s = MENU[here], on = dishOn(s.step);
   if (on ? isSpicy(on) : s.items.some(i => i.spicy)) return s.step;
@@ -1278,7 +1367,7 @@ function setSpice(level) {
   const step = spiceStep(); if (!step || paid) return;
   const before = spiceOf(step), dish = dishOn(step); if (before === level) return;
   spice[step] = lastSpice = level;
-  sound.lever(level);
+  sound.tick();
   if (dish) dish.spice = level; // same dish, same price: the bill line is just rewritten
   refresh(null, dish);
   react(level === 3 ? 'wow' : 'happy', ['Nice and gentle.', 'A little kick!', 'Now we are cooking!', 'Wow, brave choice!'][level]);
@@ -1297,17 +1386,31 @@ function addDish(id) {
   if (item.spicy) { line.spice = spice[s.step] = spiceOf(s.step); }
   lines.push(line);
   say(`${lineText(line)} added, ${money(line.price)}. Total ${money(total())}.`);
-  refresh(line); serve(s.step, item);
+  refresh(line); tidyBill(); serve(s.step, item);
   react('happy', ['Great pick!', 'Fresh and hot!', 'My favorite!', 'Coming right up!', 'So good!'][line.n % 5]);
   beat();
   if (line.spice === 3) setTimeout(() => { if (!line.gone && line.spice === 3) fireBurst(s.step); }, calm.matches ? 0 : 1300);
 }
 function crossOut(step) { lines.forEach(l => { if (l.step === step) l.gone = true; }); }
+// Crossed-out lines stay for 2 seconds, then fade and the gap closes.
+const CROSSED_FOR = 2000;
+function tidyBill() {
+  lines.filter(l => l.gone && !l.leaving).forEach(l => {
+    l.leaving = true;
+    setTimeout(async () => {
+      const li = $(`#lines li[data-n="${l.n}"]`); l.fading = true;
+      if (li) { li.style.minHeight = 0; li.style.overflow = 'hidden'; await move(li, [{ height: li.offsetHeight + 'px', opacity: 1 }, { height: li.offsetHeight + 'px', opacity: 0, offset: .5 }, { height: 0, opacity: 0 }], 520); }
+      if (!lines.includes(l)) return;
+      lines = lines.filter(x => x !== l);
+      if (!lines.length) drawBill(); else $(`#lines li[data-n="${l.n}"]`)?.remove();
+    }, CROSSED_FOR);
+  });
+}
 function removeLine(n) {
   if (paid) return;
   const line = lines.find(l => l.n === n); if (!line || line.gone) return;
   if (line.butter) line.gone = true; else crossOut(line.step); // butter leaves with its dish
-  sound.cross(); say(`${line.name} removed. Total ${money(total())}.`); refresh(); react('', 'No problem!');
+  sound.cross(); say(`${line.name} removed. Total ${money(total())}.`); refresh(); tidyBill(); react('', 'No problem!');
 }
 // Butter goes on the dish of this step, or else on the last dish that can take it.
 function butterSpot() {
@@ -1333,7 +1436,6 @@ function goTo(i) {
    PART E: DRAWING THE PAGE from the order above
    ------------------------------------------------------------------ */
 const say = t => { $('#say').textContent = t; };
-const LEAF = '<svg class="leaf" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17C1 6 8 2 18 2C18 13 13 18 5 15" fill="#3fa535" stroke="#1d5a16" stroke-width="1.600" stroke-linejoin="round"/><path d="M2 18Q7 11 13 7" stroke="#e6ffd0" stroke-width="1.500" fill="none" stroke-linecap="round"/></svg>';
 const cross = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg>';
 function make(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
 function copyOf(src, cls = '') { const c = newCanvas(src.width, src.height); c.getContext('2d').drawImage(src, 0, 0); c.className = cls; return c; }
@@ -1372,11 +1474,9 @@ function buildCards() {
   const s = MENU[here], box = $('#cards'); box.innerHTML = ''; box.className = '';
   $('#stepTitle').textContent = s.pick;
   $('#where').textContent = `Step ${here + 1} of ${MENU.length}`; box.scrollLeft = box.scrollTop = 0;
-  $('#leafKey').innerHTML = LEAF + ' = vegetarian';
   s.items.forEach(item => {
     const b = make('button', 'card', '<span class="pic"></span><span class="txt"><b></b><span class="about"></span></span><span class="price"></span>');
     b.type = 'button'; b.dataset.id = item.id; b.querySelector('b').textContent = item.name;
-    if (item.veg) b.querySelector('b').insertAdjacentHTML('beforeend', '<span class="only-heard">, vegetarian</span>'), b.querySelector('.pic').innerHTML = LEAF;
     b.querySelector('.about').textContent = item.about; b.querySelector('.price').textContent = money(cents(item.price));
     // paint now if it is ready, or in a moment so the page never freezes
     const show = () => b.querySelector('.pic').append(...platePic(item.id)); artStore[item.id] ? show() : setTimeout(show, 0);
@@ -1426,13 +1526,12 @@ function refresh(newLine, rewritten) {
   // butter button
   const spot = butterSpot(); $('#controls').hidden = !!paid; $('#butterBtn').setAttribute('aria-disabled', !spot);
   $('#butterText').innerHTML = `Extra butter $${BUTTER_PRICE % 1 ? BUTTER_PRICE.toFixed(2) : BUTTER_PRICE}<small></small>`;
-  $('#butterText small').textContent = spot ? 'on ' + spot.name.toLowerCase() : 'for bread, main, lentils';
-  // spice lever
-  const st = spiceStep(), d = st && dishOn(st), lv = st ? spiceOf(st) : lastSpice, dial = $('#spice');
-  $('#lever').classList.toggle('idle', !st); $('#lever').style.setProperty('--at', lv);
-  dial.disabled = !st; dial.value = lv; dial.setAttribute('aria-valuetext', SPICE_LEVELS[lv]);
-  $('#spiceFor').textContent = !st ? 'Spice: mains, lentils, samosa' : d ? `Spice for ${d.name.toLowerCase()}` : st === 'side' ? 'Spice for your samosa' : `Spice for your ${st === 'main' ? 'main' : 'lentils'}`;
-  [...$('.names').children].forEach((n, i) => n.classList.toggle('on', i === lv));
+  $('#butterText small').textContent = spot ? 'on ' + spot.name.toLowerCase() : 'pick a dish first';
+  // spice buttons
+  const st = spiceStep(), d = st && dishOn(st), lv = st ? spiceOf(st) : lastSpice;
+  $('#spice').classList.toggle('idle', !st);
+  $('#spice').setAttribute('aria-label', d ? `Spice for ${d.name.toLowerCase()}` : 'Spice');
+  document.querySelectorAll('#spice button').forEach((b, i) => { b.setAttribute('aria-pressed', !!st && i === lv); b.setAttribute('aria-disabled', !st); });
   drawBill(newLine, rewritten);
 }
 
@@ -1440,6 +1539,7 @@ function drawBill(newLine, rewritten) {
   const ul = $('#lines'), before = new Set([...ul.querySelectorAll('.gone')].map(e => +e.dataset.n));
   ul.innerHTML = lines.length ? '' : '<li class="empty">Nothing here yet.<br>Pick a bread to begin!</li>';
   lines.forEach(l => {
+    if (l.fading) return;
     const li = make('li', l.gone ? 'gone' : ''), words = make('span', 'words'), cost = make('span', 'cost'); li.dataset.n = l.n;
     const a = make(l.gone ? 'del' : 'span'), b = make(l.gone ? 'del' : 'span'); a.textContent = lineText(l); b.textContent = money(l.price);
     if (l.gone) words.append(make('span', 'only-heard', 'Crossed out: ')); words.append(a); cost.append(b); li.append(words, cost);
@@ -1467,23 +1567,10 @@ function writeIn(li, words, cost) { // the pencil runs along and the words appea
 }
 
 /* ---- how each dish arrives ---- */
-function puffs(slot, n = 6) {
-  if (calm.matches) return;
-  for (let i = 0; i < n; i++) { const p = make('i', 'puff'); slot.append(p); const x = 15 + i / n * 70; p.style.cssText = `left:${x}%;top:42%;width:34%`; move(p, [{ transform: 'scale(.3)', opacity: 0 }, { opacity: .95, offset: .25 }, { transform: `translate(${(x - 45) * 1.6}%, -150%) scale(1.9)`, opacity: 0 }], 1000 + i * 90, { easing: 'ease-out' }).then(() => p.remove()); }
-}
 function serve(step, item) {
   const slot = $(`.slot[data-step=${step}]`), f = slot.querySelector('.food'), art = f.querySelector('canvas');
   $('#tray').querySelectorAll('.fx').forEach(e => e.remove()); // tidy up if someone taps quickly
-  if (item.serve === 'tandoor') {
-    sound.sizzle(); sound.clink(.95); if (calm.matches) return;
-    // the oven is two layers, so the roti can rise from between them
-    const at = 'left:2%;top:58%;width:38%', back = make('div', 'fx', `<svg viewBox="0 0 200 150"><defs><radialGradient id="glow"><stop stop-color="#fff6b0"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#7c1f04"/></radialGradient></defs><ellipse cx="100" cy="40" rx="88" ry="28" fill="#8a4319"/><ellipse cx="100" cy="42" rx="70" ry="19" fill="url(#glow)"/></svg>`);
-    const front = make('div', 'fx', `<svg viewBox="0 0 200 150"><defs><linearGradient id="clay"><stop stop-color="#7c3a14"/><stop offset=".3" stop-color="#e59a5c"/><stop offset=".62" stop-color="#b5602c"/><stop offset="1" stop-color="#6b2c0c"/></linearGradient></defs><path d="M12 40Q-6 122 28 142q72 14 144 0 34-20 16-102-1 28-88 28T12 40z" fill="url(#clay)"/><path d="M12 40q0 28 88 28t88-28q0 -2-3-6-3 26-85 26T15 34q-3 4-3 6z" fill="#f0b27a"/>${[50, 100, 150].map(x => flower(x, 105, 15, '#fff4da', '#f2b01e')).join('')}</svg>`);
-    back.style.cssText = front.style.cssText = at; back.style.zIndex = 2; front.style.zIndex = 4; slot.style.zIndex = 3; $('#tray').append(back, front);
-    for (const o of [back, front]) move(o, [{ opacity: 0, transform: 'translateY(25%)' }, { opacity: 1, transform: 'none', offset: .16 }, { opacity: 1, transform: 'none', offset: .74 }, { opacity: 0, transform: 'translateY(18%)' }], 1650).then(() => { o.remove(); slot.style.zIndex = ''; });
-    move(f, [{ transform: 'translateY(28%) scale(.5,.16)', opacity: 0 }, { transform: 'translateY(28%) scale(.55,.2)', opacity: 1, offset: .2 }, { transform: 'translateY(-34%) scale(.72,.66)', offset: .62 }, { transform: 'translateY(-34%) scale(.8)', offset: .72 }, { transform: 'none' }], 1350);
-    setTimeout(() => slot.isConnected && puffs(slot), 620);
-  } else if (item.serve === 'ladle') {
+  if (item.serve === 'ladle') {
     sound.pour(); sound.clink(1.35); if (calm.matches) return;
     const [x, y, w] = SLOTS[step], dark = 'rgba(40,10,0,.25)';
     const l = make('div', 'fx', `<svg viewBox="0 0 200 150" style="overflow:visible"><defs><linearGradient id="lad" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#b9afa4"/><stop offset=".7" stop-color="#f7f0e4"/><stop offset="1" stop-color="#6f655d"/></linearGradient></defs><path d="M82 92Q130 60 192-22" fill="none" stroke="#6f655d" stroke-width="13" stroke-linecap="round"/><path d="M82 90Q130 58 191-24" fill="none" stroke="#f3ecdf" stroke-width="6" stroke-linecap="round"/><path d="M4 86h88q-3 48-44 48T4 86z" fill="url(#lad)"/><ellipse cx="48" cy="86" rx="44" ry="13" fill="#8a8078"/><ellipse cx="48" cy="87" rx="38" ry="9.500" fill="${item.pour}"/><ellipse cx="38" cy="85" rx="16" ry="3" fill="#ffffff66"/></svg>`);
@@ -1499,7 +1586,7 @@ function serve(step, item) {
   }
 }
 
-// Punjabi Hot: a flame in cool sunglasses pops up, and sparks fly.
+// Extra Hot: a flame in cool sunglasses pops up, and sparks fly.
 function fireBurst(step) {
   const slot = $(`.slot[data-step=${step}]`); if (!slot) return;
   sound.fire(); slot.querySelectorAll('.fx').forEach(e => e.remove());
@@ -1511,16 +1598,16 @@ function fireBurst(step) {
   for (let i = 0; i < 12; i++) { const p = make('i', 'spark'), q = i / 12 * TAU; slot.append(p); move(p, [{ transform: 'scale(1.2)' }, { transform: `translate(${Math.cos(q) * 85}px,${Math.sin(q) * 70 - 26}px) scale(.3)`, opacity: 0 }], 700, { easing: 'ease-out', delay: 120, fill: 'backwards' }).then(() => p.remove()); }
 }
 
-/* ---- the owner and the girl react ---- */
+/* ---- the owner and the dhol player react ---- */
 let moodTimer = 0, beatTimer = 0;
 function react(mood, words, long = 1900) {
   const o = $('#owner'); clearTimeout(moodTimer); o.setAttribute('class', mood); $('#bubble').textContent = words;
   move($('#bubble'), [{ transform: 'scale(.8)' }, { transform: 'scale(1.06)', offset: .6 }, { transform: 'none' }], 260);
   moodTimer = setTimeout(() => o.setAttribute('class', ''), long);
 }
-function beat() { // the girl smiles, waves and her parandi swings
-  const g = $('#girl'); clearTimeout(beatTimer); g.setAttribute('class', ''); void g.getBoundingClientRect(); g.setAttribute('class', 'happy');
-  beatTimer = setTimeout(() => g.setAttribute('class', ''), 2300);
+function beat() { // he smiles and plays a few soft hits
+  const g = $('#dholi'); clearTimeout(beatTimer); g.classList.add('happy'); playDhol(BEAT_SHORT, .2);
+  beatTimer = setTimeout(() => g.classList.remove('happy'), 2300);
 }
 
 /* ---- drag and drop with a finger or a mouse. A plain tap still works. ---- */
@@ -1543,7 +1630,7 @@ function dragToDrop(handle, picture, zone, onDrop) {
       zone.classList.remove('ready'); if (!ghost) return; ghost.remove();
       // the browser sends a "click" after a drag that ends on the same button: ignore that one
       const eat = c => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => removeEventListener('click', eat, true), 0);
-      if (q.type === 'pointerup' && over) onDrop();
+      if (q.type === 'pointerup' && over) onDrop(q);
     };
     addEventListener('pointermove', drag); addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
   });
@@ -1555,7 +1642,8 @@ function dragToDrop(handle, picture, zone, onDrop) {
    the person is ever asked.
    ------------------------------------------------------------------ */
 const pay = $('#pay'), DEMO = '<p class="demo">Demo only, no real payment</p>';
-let given = [];
+let given = [], wallet = {}, counting = false, visit = 0; // `visit` tells old timers that the screen has moved on
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
 // Change: keep handing over the biggest bill or coin that still fits.
 function changeFor(amount) {
   const out = [];
@@ -1565,62 +1653,115 @@ function changeFor(amount) {
 function openPay() {
   showBill(false);
   if (!total()) { say('Put something on your platter first.'); $('#lines .empty') && move($('#lines .empty'), [{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 260); return; }
-  given = []; sound.paper(); payChoice(); if (!pay.open) pay.showModal();
+  sound.paper(); payChoice(); if (!pay.open) pay.showModal();
 }
 function payScreen(title, html) {
-  pay.innerHTML = `<div class="payhead"><h2 class="plate" id="payTitle" tabindex="-1"></h2>${DEMO}</div>${html}`; $('#payTitle').textContent = title;
+  visit++; given = []; counting = false;
+  pay.innerHTML = `<div class="payhead"><h2 id="payTitle" tabindex="-1"></h2>${DEMO}</div>${html}`; $('#payTitle').textContent = title;
   if (pay.open) $('#payTitle').focus(); pay.scrollTop = 0;
 }
+pay.addEventListener('close', () => { visit++; });
 function payChoice() {
   payScreen(`Your bill: ${money(total())}`, `<div class="ways">
-    <button type="button" class="btn" id="byCash"><svg viewBox="0 0 130 90" aria-hidden="true"><g transform="rotate(-12 60 50) translate(6 22) scale(.55)">${moneyArt(100)}</g><g transform="rotate(8 60 50) translate(14 18) scale(.55)">${moneyArt(1000)}</g></svg>Cash</button>
-    <button type="button" class="btn" id="byQR"><svg viewBox="0 0 240 240" aria-hidden="true">${fakeQR()}</svg>QR</button></div>
-    <div class="row"><button type="button" class="btn plain" id="shut">Back to platter</button></div>`);
+    <button type="button" class="way" id="byCash"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="22" rx="2.500"/><circle cx="24" cy="24" r="5.500"/><path d="M11 19v10M37 19v10"/></svg><span><b>Cash</b>Pay from your wallet</span></button>
+    <button type="button" class="way" id="byQR"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18V8h10M30 8h10v10M40 30v10H30M18 40H8V30M17 17h5v5h-5zM27 17h4M31 22v3M17 28h3M25 27h6v4M22 32v-2"/></svg><span><b>QR</b>A pretend phone payment</span></button></div>
+    <div class="row"><button type="button" class="quiet" id="shut">Back to platter</button></div>`);
   $('#byCash').onclick = payCash; $('#byQR').onclick = payQR; $('#shut').onclick = () => pay.close();
 }
+
+/* ---- cash: an open wallet, a wooden counter, and the owner's hand ----
+   `given` is the money lying on the counter: what it is worth and its picture. */
+const onCounter = () => given.reduce((sum, m) => sum + m.v, 0);
 function payCash() {
-  given = [];
-  payScreen('Pay with cash', `<div id="notes"></div>
-    <div id="cashbox"><div class="pile" aria-hidden="true"></div><div class="tally"><dl></dl><div class="change"></div></div></div>
-    <div class="row"><button type="button" class="btn plain" id="undo"></button><button type="button" class="btn red" id="stampIt">Stamp my bill</button></div>`);
-  [2000, 1000, 500, 100, 25, 10, 5].forEach(v => {
-    const b = make('button', v < 100 ? 'note round' : 'note', moneyArt(v)); b.type = 'button'; b.setAttribute('aria-label', `Put in ${money(v)}`);
-    b.onclick = () => giveNote(v); dragToDrop(b, () => make('div', '', moneyArt(v)), $('#cashbox'), () => giveNote(v)); $('#notes').append(b);
+  payScreen('Pay with cash', `<dl class="tally" aria-live="off"></dl>
+    <div id="desk"><div id="spot"><p class="hint">Pull money out of the wallet and lay it here</p></div>
+      <div class="drawer" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="till" aria-hidden="true"><b></b></div><div class="hand">${HAND}</div>
+      <div class="wallet"><div class="inside"></div><div class="flap"><div class="coins"></div></div></div></div>
+    <div class="row"><button type="button" class="quiet" id="undo"></button><button type="button" class="quiet main" id="stampIt" hidden>Stamp my bill</button></div>`);
+  [2000, 1000, 500, 100, 25, 10, 5].forEach((v, i) => {
+    wallet[v] = v === 2000 ? Math.max(3, Math.ceil(total() / 2000) + 1) : v < 100 ? 6 : v === 100 ? 6 : 3; // always enough for the bill
+    const b = make('button', v < 100 ? 'coin' : 'note', moneyArt(v)); b.type = 'button'; b.dataset.v = v; b.style.setProperty('--i', i); if (v < 100) b.style.width = COINS[v][3] + 'px';
+    b.setAttribute('aria-label', `Lay down ${money(v)}`); b.onclick = () => layMoney(v);
+    dragToDrop(b, () => make('div', v < 100 ? 'small' : '', moneyArt(v)), $('#spot'), q => layMoney(v, q)); v < 100 ? $('.coins').append(b) : $('.flap').before(b);
   });
-  $('#undo').onclick = () => { if (given.length) { const v = given.pop(); sound.paper(); drawCash(); say(`Took back ${money(v)}.`); } else payChoice(); };
-  $('#stampIt').onclick = () => { const g = given.reduce((a, b) => a + b, 0); if (g < total()) { say(`${money(total() - g)} still to pay.`); return; } finish('cash', g); };
-  drawCash();
+  $('#undo').onclick = () => { if (counting) return; if (given.length) takeBack(given[given.length - 1]); else payChoice(); };
+  drawTally();
 }
-function giveNote(v) {
-  if (given.reduce((a, b) => a + b, 0) >= total()) return;
-  given.push(v); sound.paper(); drawCash();
-  const g = given.reduce((a, b) => a + b, 0), left = total() - g;
-  say(left > 0 ? `${money(g)} given. ${money(left)} still to pay.` : `${money(g)} given. Your change is ${money(-left)}.`);
-  if (left <= 0) { sound.clink(.15); $('#stampIt').focus({ preventScroll: true }); }
+function drawTally(change) {
+  const g = onCounter(), left = total() - g, last = change !== undefined ? ['Change', change] : left > 0 ? ['Still to pay', left] : ['Change', -left];
+  $('.tally').innerHTML = [['Bill', total()], ['You gave', change !== undefined ? total() + change : g], last].map(([a, b]) => `<div><dt>${a}</dt><dd>${money(b)}</dd></div>`).join('');
+  $('.hint').hidden = given.length > 0 || counting;
+  document.querySelectorAll('.wallet button').forEach(b => { const v = +b.dataset.v; b.classList.toggle('empty', !wallet[v]); b.disabled = counting || !wallet[v] || left <= 0; });
+  const u = $('#undo'); u.textContent = given.length ? 'Take back last one' : 'Back'; u.hidden = counting;
 }
-function drawCash() {
-  const g = given.reduce((a, b) => a + b, 0), left = total() - g, pile = $('.pile');
-  pile.innerHTML = given.length ? '' : '<span>Drag money here, or tap it</span>';
-  given.forEach((v, i) => { const d = make('div', v < 100 ? 'c' : '', moneyArt(v)); d.style.transform = `translate(-50%,-50%) translate(${(i * 37) % 31 - 15}px,${(i * 23) % 27 - 13}px) rotate(${(i * 47) % 40 - 20}deg)`; pile.append(d); if (i === given.length - 1) move(d, [{ opacity: 0, translate: '0 -60px' }, { opacity: 1, translate: '0 0' }], 260); });
-  $('.tally dl').innerHTML = `<dt>Bill</dt><dd>${money(total())}</dd><dt>You gave</dt><dd>${money(g)}</dd>` + (left > 0 ? `<dt class="big">To pay</dt><dd class="big">${money(left)}</dd>` : `<dt class="big">Change</dt><dd class="big">${money(-left)}</dd>`);
-  $('.change').innerHTML = left < 0 ? changeFor(-left).map(moneyArt).join('') : '';
-  document.querySelectorAll('.note').forEach(b => { b.disabled = left <= 0; });
-  $('#undo').textContent = given.length ? 'Take back last one' : 'Back'; $('#stampIt').setAttribute('aria-disabled', left > 0);
+// Puts a note or coin at a place on the counter (x and y go from 0 to 1) and slides it in from somewhere else.
+function place(el, v, x, y, turn, from, ms = 480) {
+  const d = $('#desk').getBoundingClientRect(), s = $('#spot').getBoundingClientRect(), wide = v < 100 ? COINS[v][3] : Math.min(150, s.width * .46), high = v < 100 ? wide : wide * .4333;
+  el.style.cssText = `width:${wide}px;left:${s.left - d.left + s.width * x - wide / 2}px;top:${s.top - d.top + s.height * y - high / 2}px;transform:rotate(${turn}deg)`;
+  $('#desk').append(el);
+  const cx = s.left + s.width * x, cy = s.top + s.height * y;
+  return move(el, [{ transform: `translate(${from.x - cx}px,${from.y - cy}px) rotate(0deg)` }, { transform: `translate(${(cx - from.x) * .02}px,${(cy - from.y) * .02}px) rotate(${turn * 1.25}deg)`, offset: .8, easing: 'ease-out' }, { transform: `rotate(${turn}deg)` }], ms, { easing: 'cubic-bezier(.25,.7,.3,1)' });
+}
+const middle = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+function layMoney(v, q) {
+  if (counting || !wallet[v] || onCounter() >= total()) return;
+  const src = $(`.wallet button[data-v="${v}"]`), i = given.length, m = { v, el: make('button', 'cash' + (v < 100 ? ' coin' : ''), moneyArt(v)) };
+  wallet[v]--; given.push(m); m.el.type = 'button'; m.el.setAttribute('aria-label', `Take back ${money(v)}`); m.el.onclick = () => takeBack(m);
+  place(m.el, v, .3 + (i * .19) % .43, .44 + (i * .13) % .34, (i * 47 + 9) % 25 - 12, q ? { x: q.clientX, y: q.clientY } : middle(src));
+  v < 100 ? sound.coin(.2) : sound.paper(); drawTally();
+  const left = total() - onCounter(); say(left > 0 ? `${money(onCounter())} on the counter. ${money(left)} still to pay.` : `${money(onCounter())} on the counter. The owner is taking it.`);
+  if (left <= 0) settle(++visit); else if (src.disabled) $('#payTitle').focus({ preventScroll: true });
+}
+async function takeBack(m) {
+  if (counting || !given.includes(m)) return;
+  visit++; given = given.filter(x => x !== m); wallet[m.v]++; m.el.disabled = true; drawTally();
+  m.v < 100 ? sound.coin() : sound.paper(); say(`Took back ${money(m.v)}. ${money(total() - onCounter())} still to pay.`);
+  if (document.activeElement === m.el || document.activeElement === document.body) $('#undo').focus({ preventScroll: true });
+  const a = middle(m.el), b = middle($(`.wallet button[data-v="${m.v}"]`));
+  await move(m.el, [{}, { transform: `translate(${b.x - a.x}px,${b.y - a.y}px) rotate(0deg)`, opacity: 1, offset: .85 }, { transform: `translate(${b.x - a.x}px,${b.y - a.y}px)`, opacity: 0 }], 380); m.el.remove();
+}
+// Enough money is down: the owner takes it, the drawer opens, the change slides back.
+async function settle(me) {
+  const over = () => me !== visit || !pay.open, change = onCounter() - total(), gave = onCounter(), hand = $('.hand'), drawer = $('.drawer');
+  await wait(1000); if (over()) return; // a moment to change your mind
+  counting = true; drawTally(); given.forEach(m => { m.el.disabled = true; }); $('#payTitle').focus({ preventScroll: true }); $('#payTitle').textContent = 'Thank you, friend!';
+  const s = $('#spot').getBoundingClientRect(), down = s.height * .72;
+  await move(hand, [{ transform: 'translateY(-105%)' }, { transform: `translateY(calc(${down}px - 100%))` }], 520, { fill: 'forwards', easing: 'cubic-bezier(.3,.7,.4,1)' }); if (over()) return;
+  sound.paper();
+  const c = { x: s.left + s.width * .42, y: s.top + s.height * .6 };
+  await Promise.all(given.map((m, i) => { const p = middle(m.el); return move(m.el, [{}, { transform: `translate(${c.x - p.x}px,${c.y - p.y}px) rotate(${(i % 5) * 3 - 6}deg)` }], 260, { fill: 'forwards' }); })); if (over()) return;
+  await Promise.all([move(hand, [{ transform: `translateY(calc(${down}px - 100%))` }, { transform: 'translateY(-105%)' }], 560, { fill: 'forwards', easing: 'ease-in' }),
+    ...given.map((m, i) => { const p = middle(m.el), o = m.el.getAnimations().length ? null : 0; const from = getComputedStyle(m.el).transform; return move(m.el, [{ transform: from }, { transform: `translate(0,${-(down + s.height * .55)}px) ${from}` }], 560, { fill: 'forwards', easing: 'ease-in' }); })]); if (over()) return;
+  given.forEach(m => m.el.remove());
+  sound.drawer(); drawer.classList.add('open'); await wait(calm.matches ? 100 : 420); if (over()) return;
+  const pieces = changeFor(change), notes = pieces.filter(v => v >= 100), coins = pieces.filter(v => v < 100), from = middle(drawer);
+  for (const [i, v] of pieces.entries()) {
+    const el = make('span', 'cash back' + (v < 100 ? ' coin' : ''), moneyArt(v)); el.dataset.v = v; const k = i - notes.length;
+    if (v >= 100) { place(el, v, .27 + i * Math.min(.13, .46 / notes.length), .47 + (i % 2) * .05, (i * 31) % 13 - 6, from, 560); sound.paper(); }
+    else { place(el, v, .22 + k * Math.min(.15, .6 / coins.length), .83, (k * 37) % 40 - 20, from, 560); sound.coin(.3); }
+    await wait(calm.matches ? 0 : 190); if (over()) return;
+  }
+  drawTally(change); $('#payTitle').textContent = change ? 'Here is your change' : 'Exact money, perfect!';
+  say(change ? `Your change is ${money(change)}.` : 'Exact money. No change needed.');
+  await wait(calm.matches ? 100 : 500); if (over()) return; drawer.classList.remove('open');
+  const go = $('#stampIt'); go.hidden = false; go.onclick = () => finish('cash', gave); go.focus({ preventScroll: true });
+  await wait(change ? 3000 : 1600); if (!over()) finish('cash', gave); // stamps by itself if you just watch
 }
 function payQR() {
-  payScreen('Pay by pretend QR', `<div class="qr">${fakeQR()}<div><p><strong>This is only a picture.</strong> It is embroidery, not a real code. There is nothing to scan.</p><p>Your pretend bill is <strong>${money(total())}</strong>.</p></div></div>
-    <div class="row"><button type="button" class="btn plain" id="undo">Back</button><button type="button" class="btn red" id="stampIt">Pretend I paid</button></div>`);
+  payScreen('Pay by pretend QR', `<div class="qr">${fakeQR()}<div><p><strong>This is only a picture.</strong> It is not a real code, and there is nothing to scan.</p><p>Your pretend bill is <strong>${money(total())}</strong>.</p></div></div>
+    <div class="row"><button type="button" class="quiet" id="undo">Back</button><button type="button" class="quiet main" id="stampIt">Pretend I paid</button></div>`);
   $('#undo').onclick = payChoice; $('#stampIt').onclick = () => finish('QR', total());
 }
 function finish(way, gave) {
-  paid = { way, gave, change: gave - total() }; pay.close();
+  if (paid) return;
+  paid = { way, gave, change: gave - total() }; pay.close(); lines = lines.filter(l => !l.gone);
   $('#paidNote').textContent = way === 'cash' ? `Cash ${money(gave)}, change ${money(paid.change)}` : 'Pretend QR, nothing charged';
   $('#nav').hidden = true; $('#stepTitle').textContent = 'Thank you!'; $('#where').textContent = '';
   const box = $('#cards'); box.innerHTML = '<div class="bye"><span class="pic"></span><strong>Come back soon!</strong><p>Your table is always ready.</p></div>'; 
   box.querySelector('.pic').append(copyOf(foodArt('mangolassi')));
-  $('#leafKey').innerHTML = ''; react('happy cheers', 'Thank you! Cheers!', 6000); beat();
+  react('happy cheers', 'Thank you! Cheers!', 6000);
   refresh(); showBill(true);
-  $('#again').focus({ preventScroll: true }); sound.stamp(); setTimeout(() => sound.dhol(), 450);
+  $('#again').focus({ preventScroll: true }); sound.stamp(); $('#dholi').classList.add('happy'); setTimeout(() => playDhol(BEAT_SHORT, .7), 450); beatTimer = setTimeout(() => $('#dholi').classList.remove('happy'), 4000);
   move($('#stamp'), [{ transform: 'translate(-50%,-50%) rotate(-28deg) scale(2.8)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(.94)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) rotate(-15deg) scale(1)' }], 420, { easing: 'ease-in' });
   say(`Bill paid, just pretend. ${way === 'cash' ? `Your change is ${money(paid.change)}. ` : ''}Come back soon!`);
 }
@@ -1634,7 +1775,7 @@ function showBill(open) {
 }
 small.onchange = () => showBill(false);
 function newOrder() {
-  lines = []; paid = null; given = []; spice = {}; lastSpice = 0; $('#nav').hidden = false; $('#cards').style.cssText = ''; goTo(0); react('happy', 'Welcome back!');
+  lines = []; paid = null; spice = {}; lastSpice = 0; $('#nav').hidden = false; $('#cards').style.cssText = ''; goTo(0); react('happy', 'Welcome back!');
   showBill(false); say('New order started. Total $0.00.');
 }
 
@@ -1654,17 +1795,35 @@ $('#seeBill').onclick = () => showBill(true);
 $('#closeBill').onclick = $('#shade').onclick = () => { showBill(false); $('#seeBill').focus({ preventScroll: true }); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('bill-open')) $('#closeBill').click(); });
 
-// The lever: a real slider sits invisibly on top, so pulling, tapping and
-// the arrow keys all work by themselves. We only draw the pretty handle.
-$('.names').innerHTML = SPICE_LEVELS.map(n => `<span>${n}</span>`).join('');
-$('.groove').insertAdjacentHTML('afterend', SPICE_LEVELS.map((_, i) => `<i class="stop" style="left:${12.5 + i * 25}%"></i>`).join(''));
-$('.stick').innerHTML = `<svg viewBox="0 0 54 62"><path d="M27 20V48" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M27 20V48" stroke="#ffd21f" stroke-width="9" stroke-linecap="round"/><path d="M27 24V48" stroke="#ff2f92" stroke-width="9" stroke-dasharray="4 5"/><circle cx="27" cy="19" r="17" fill="#ff2f92" ${LINE}/>${flower(27, 19, 13, '#ffd21f', '#1747b8')}<path d="M16 12q4-7 11-7" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg>`;
-$('#spice').oninput = e => setSpice(+e.target.value);
+SPICE_LEVELS.forEach((n, i) => { const b = make('button', '', n); b.type = 'button'; b.onclick = () => setSpice(i); $('#spice').append(b); });
 
 const decoration = k => { const [w, h, draw] = DECOR[k]; return `<svg class="d-${k}" viewBox="0 0 ${w} ${h}">${draw()}</svg>`; };
 $('#decor').innerHTML = ['umbrella', 'dhol', 'fan'].map(decoration).join(''); $('#truckBox').innerHTML = decoration('truck');
+document.querySelectorAll('.dholi').forEach(d => { d.innerHTML = DHOLI; });
 drawMute(); buildTray(); buildSteps(); buildCards(); refresh();
 new ResizeObserver(paintBed).observe($('#bed'));
+
+/* THE OPENING. Tap the sign: he plays for about 3 seconds while the dhaba
+   appears behind him, then he and the sign move to their places. */
+const behind = ['#steps', '#counter', '#trayArea', '#bill'];
+behind.forEach(q => { $(q).inert = true; }); document.body.classList.add('welcoming'); $('#enter').focus({ preventScroll: true });
+let entered = false;
+async function enter() {
+  if (entered) return; entered = true;
+  const w = $('#welcome'), big = w.querySelector('.dholi'), sign = w.querySelector('.plate');
+  $('#enter').style.visibility = 'hidden'; big.classList.add('happy');
+  const done = playDhol(BEAT);
+  if (!calm.matches) {
+    document.body.classList.add('entering');
+    const go = (el, target) => { const a = el.getBoundingClientRect(), b = target.getBoundingClientRect(); return b.width ? move(el, [{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width},${b.height / a.height})` }], 900, { delay: 1500, fill: 'both', easing: 'cubic-bezier(.5,0,.2,1)' }) : move(el, [{ opacity: 1 }, { opacity: 0 }], 500, { delay: 2300, fill: 'both' }); };
+    move(w.querySelector('.sky'), [{ opacity: 1 }, { opacity: 0 }], 900, { delay: 650, fill: 'both' });
+    ['#bed', '#trayArea', '#counter', '#bill', '#steps'].forEach((q, i) => move($(q), [{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }], 480, { delay: 690 + i * 172, fill: 'backwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+    go(big, $('#dholi')); go(sign, $('h1')); await done; await wait(BEAT[BEAT.length - 1][0] * 1000 + 230);
+  }
+  document.body.classList.remove('welcoming', 'entering'); w.remove(); behind.forEach(q => { $(q).inert = false; }); showBill(false);
+  $('#stepTitle').focus({ preventScroll: true }); react('happy', 'Welcome, friend!'); say('Welcome to Rangla Dhaba. ' + MENU[0].pick + '.');
+}
+$('#welcome').onclick = enter;
 </script>
 
 <style>/* Fonts packed inside this file so it works offline.
