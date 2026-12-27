@@ -1,6 +1,6 @@
 # Rangla Dhaba
 
-Build a Punjabi platter, pull the spice lever, and watch the bill add itself up in dollars. **Demo only, no real payment.**
+Tap the sign to hear the dhol, build a Punjabi platter, choose your spice, and watch the bill add itself up in dollars. Then pay with play money from a leather wallet. **Demo only, no real payment.**
 
 ## Open it
 
@@ -17,7 +17,7 @@ Everything lives in `index.html`:
 1. The menu and prices
 2. The look (CSS)
 3. The page itself (HTML)
-4. The JavaScript, in labelled parts A to G: food painter, painted world (people and decorations), sounds, the order and total, drawing the page, pretend payment, start-up
+4. The JavaScript, in labelled parts A to G: food painter, painted world (people, play money and decorations), sounds and the dhol, the order and total, drawing the page, pretend payment, start-up
 5. The fonts (Bowlby One, Kalam and Baloo Paaji 2, free under the SIL Open Font License 1.1)
 
 Pictures of the finished page are in `screenshots/`.
