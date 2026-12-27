@@ -10,9 +10,9 @@ Double-click `index.html`. It opens in your browser and works without internet.
 
 Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price` (like `3.50`) or the `about` words, save, and refresh the page. `BUTTER_PRICE` is there too. `nonveg: true` puts a dish under the Non-veg tab, and `spicy: true` lets the spice buttons change it.
 
-## No drum sound at the start?
+## The opening
 
-Most browsers keep a page silent until you touch it. Tap or press any key while he is drumming and you will hear the rest of the beat. The dhol only plays in the opening.
+If your browser allows sound, the dhol player starts by himself. Most browsers keep a page silent until you touch it, so then he waits on the sign with "Click anywhere to begin". Your first click, tap or key starts the drumming from the first beat. The dhol only plays in the opening.
 
 ## What is inside
 
