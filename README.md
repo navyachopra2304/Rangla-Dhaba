@@ -14,6 +14,8 @@ Open `index.html` in a text editor. The list called `MENU` is right at the top. 
 
 If your browser allows sound, the dhol player starts by himself. Most browsers keep a page silent until you touch it, so then he waits on the sign with "Click anywhere to begin". Your first click, tap or key starts the drumming from the first beat. The dhol only plays in the opening.
 
+Phones and tablets never wait. The opening starts by itself, silently if the phone blocks sound. Touch the screen while he drums and the sound joins in.
+
 ## What is inside
 
 Everything lives in `index.html`:
