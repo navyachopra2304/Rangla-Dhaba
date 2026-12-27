@@ -1,6 +1,6 @@
 # Rangla Dhaba
 
-Tap the sign to hear the dhol, build a Punjabi platter, choose your spice, and watch the bill add itself up in dollars. Then pay with play money from a leather wallet. **Demo only, no real payment.**
+A dhol player opens the dhaba by himself. Then fill a big Punjabi thali (two appetizers, two curries, dal, bread, rice, a side, a sweet and a drink), choose your spice, and watch the bill add itself up in dollars. Then pay with play money from a leather wallet. **Demo only, no real payment.**
 
 ## Open it
 
@@ -8,7 +8,11 @@ Double-click `index.html`. It opens in your browser and works without internet.
 
 ## Change the menu or prices
 
-Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price` (like `3.50`) or the `about` words, save, and refresh the page. `BUTTER_PRICE` is there too.
+Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price` (like `3.50`) or the `about` words, save, and refresh the page. `BUTTER_PRICE` is there too. `nonveg: true` puts a dish under the Non-veg tab, and `spicy: true` lets the spice buttons change it.
+
+## No drum sound at the start?
+
+Most browsers keep a page silent until you touch it. Tap or press any key while he is drumming and you will hear the rest of the beat. The dhol only plays in the opening.
 
 ## What is inside
 
