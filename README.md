@@ -1,6 +1,6 @@
 # Rangla Dhaba
 
-Build a Punjabi thali and watch the bill add itself up. **Demo only, no real payment.**
+Build a Punjabi platter, pull the spice lever, and watch the bill add itself up in dollars. **Demo only, no real payment.**
 
 ## Open it
 
@@ -8,7 +8,7 @@ Double-click `index.html`. It opens in your browser and works without internet.
 
 ## Change the menu or prices
 
-Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price`, save, and refresh the page.
+Open `index.html` in a text editor. The list called `MENU` is right at the top. Change a `price` (like `3.50`) or the `about` words, save, and refresh the page. `BUTTER_PRICE` is there too.
 
 ## What is inside
 
@@ -17,7 +17,7 @@ Everything lives in `index.html`:
 1. The menu and prices
 2. The look (CSS)
 3. The page itself (HTML)
-4. The JavaScript, in labelled parts A to G: food painter, scenery, sounds, the order and total, drawing the page, pretend payment, start-up
-5. The fonts (Shrikhand, Kalam and Baloo Paaji 2, free under the SIL Open Font License 1.1)
+4. The JavaScript, in labelled parts A to G: food painter, painted world (people and decorations), sounds, the order and total, drawing the page, pretend payment, start-up
+5. The fonts (Bowlby One, Kalam and Baloo Paaji 2, free under the SIL Open Font License 1.1)
 
 Pictures of the finished page are in `screenshots/`.
